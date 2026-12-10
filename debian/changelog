@@ -1,0 +1,7 @@
+vibe-themes (1.0.14) unstable; urgency=medium
+
+  * Add Debian packaging for GTK, Vim, Emacs, Eclipse, and IntelliJ theme apps.
+  * Rename theme group Minor → Persona.
+  * Persona Study portal demo and Trusted Publishing for npm.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Thu, 10 Dec 2026 16:27:25 +0800

@@ -43,6 +43,8 @@
     "refactor-rgb2hsl": "node scripts/refactor-rgb2hsl.mjs",
     "refactor-palette-hsl": "node scripts/refactor-palette-hsl.mjs",
     "sync": "node scripts/sync-from-worldman.mjs",
-    "trusted-publish:configure": "node scripts/configure-trusted-publish.mjs"
+    "trusted-publish:configure": "node scripts/configure-trusted-publish.mjs",
+    "package:debs": "node scripts/package-debs.mjs",
+    "package:vscode:publish": "pnpm --filter vibe-themes-vscode run publish"
   }
 }

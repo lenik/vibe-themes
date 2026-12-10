@@ -1,0 +1,50 @@
+Source: vibe-themes
+Section: misc
+Priority: optional
+Maintainer: Lenik (谢继雷) <lenik@bodz.net>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/lenik/vibe-themes
+Vcs-Git: https://github.com/lenik/vibe-themes.git
+Vcs-Browser: https://github.com/lenik/vibe-themes
+Rules-Requires-Root: no
+
+Package: vibe-themes-gtk
+Architecture: all
+Depends: ${misc:Depends}
+Description: Vibe Themes for GTK 3/4
+ Color themes (Persona, Vibe, Country) installed under /usr/share/themes
+ for GTK 3 and GTK 4 applications.
+
+Package: vibe-themes-vim
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: vim | neovim
+Description: Vibe Themes for Vim / Neovim
+ Color schemes installed under /usr/share/vim/addons/colors so Vim addon
+ managers and Neovim can pick them up.
+
+Package: vibe-themes-emacs
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: emacs
+Description: Vibe Themes for Emacs
+ deftheme color themes installed under
+ /usr/share/emacs/site-lisp/vibe-themes.
+
+Package: vibe-themes-eclipse
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: eclipse
+Description: Vibe Themes Eclipse dropin
+ Eclipse e4 CSS theme plug-in installed as a dropin under
+ /usr/share/eclipse/dropins/vibe-themes.
+
+Package: vibe-themes-intellij
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: intellij-idea-community | intellij-idea-ultimate
+Description: Vibe Themes for IntelliJ IDEA
+ Color scheme plugin files under /usr/share/vibe-themes/intellij.
+ Install via Settings → Plugins → Install Plugin from Disk, or copy into
+ your IDE plugins directory.

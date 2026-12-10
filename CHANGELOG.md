@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Debian packaging (`debian/*`) for `vibe-themes-{gtk,vim,emacs,eclipse,intellij}` (`pnpm run package:debs`).
+- VS Code extension publish helper (`pnpm run package:vscode:publish` → Marketplace + Open VSX).
+
 ## [1.0.14] — 2026-12-10
 
 ### Changed

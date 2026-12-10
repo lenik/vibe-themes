@@ -584,7 +584,10 @@
     "prepackage": "node ../../scripts/sync-vscode-bundle.mjs",
     "package": "vsce package --no-dependencies",
     "build": "pnpm run package",
-    "vscode:prepublish": "node ../../scripts/sync-vscode-bundle.mjs"
+    "vscode:prepublish": "node ../../scripts/sync-vscode-bundle.mjs",
+    "publish": "node ../../scripts/publish-vscode.mjs",
+    "publish:vsce": "vsce publish --no-dependencies",
+    "publish:ovsx": "ovsx publish"
   },
   "dependencies": {
     "vibe-themes": "workspace:*"

@@ -34,3 +34,11 @@ assets/lay*.jpg
 assets/lay*.png
 assets/image.jpg
 assets/image-512a.png
+
+# Debian packaging staging
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
+debian/vibe-themes-*/

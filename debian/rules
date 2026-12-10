@@ -1,0 +1,53 @@
+#!/usr/bin/make -f
+
+export DH_VERBOSE = 1
+
+%:
+	dh $@
+
+# Themes under app/{gtk,vim,emacs,eclipse,intellij} are generated.
+# Prefer a pre-generated tree; otherwise build with Node when available.
+override_dh_auto_build:
+	@if [ -f app/gtk/innocent/index.theme ] && [ -f app/vim/colors/innocent.vim ] \
+		&& [ -d app/emacs/themes ] && [ -f app/eclipse/plugin.xml ] \
+		&& [ -f app/intellij/META-INF/plugin.xml ]; then \
+		echo "Using pre-generated app/ trees"; \
+	elif command -v pnpm >/dev/null 2>&1; then \
+		pnpm run generate:apps; \
+	elif command -v node >/dev/null 2>&1; then \
+		node scripts/generate-apps.mjs; \
+	else \
+		echo "error: app/ themes missing and no pnpm/node to generate them" >&2; \
+		exit 1; \
+	fi
+
+override_dh_auto_install:
+	install -d debian/vibe-themes-gtk/usr/share/themes
+	cp -a app/gtk/. debian/vibe-themes-gtk/usr/share/themes/
+
+	install -d debian/vibe-themes-vim/usr/share/vim/addons/colors
+	cp -a app/vim/colors/. debian/vibe-themes-vim/usr/share/vim/addons/colors/
+	if [ -f app/vim/README.md ]; then \
+		install -d debian/vibe-themes-vim/usr/share/doc/vibe-themes-vim; \
+		install -m 644 app/vim/README.md debian/vibe-themes-vim/usr/share/doc/vibe-themes-vim/README.md; \
+	fi
+
+	install -d debian/vibe-themes-emacs/usr/share/emacs/site-lisp/vibe-themes
+	cp -a app/emacs/themes/. debian/vibe-themes-emacs/usr/share/emacs/site-lisp/vibe-themes/
+	if [ -f app/emacs/README.md ]; then \
+		install -d debian/vibe-themes-emacs/usr/share/doc/vibe-themes-emacs; \
+		install -m 644 app/emacs/README.md debian/vibe-themes-emacs/usr/share/doc/vibe-themes-emacs/README.md; \
+	fi
+
+	install -d debian/vibe-themes-eclipse/usr/share/eclipse/dropins/vibe-themes/eclipse
+	cp -a app/eclipse/. debian/vibe-themes-eclipse/usr/share/eclipse/dropins/vibe-themes/eclipse/
+
+	install -d debian/vibe-themes-intellij/usr/share/vibe-themes/intellij
+	cp -a app/intellij/. debian/vibe-themes-intellij/usr/share/vibe-themes/intellij/
+
+override_dh_auto_test:
+	@true
+
+override_dh_auto_clean:
+	dh_auto_clean
+	# Do not delete generated app/ trees (they are gitignored build products).

@@ -45,6 +45,7 @@
     "sync": "node scripts/sync-from-worldman.mjs",
     "trusted-publish:configure": "node scripts/configure-trusted-publish.mjs",
     "package:debs": "node scripts/package-debs.mjs",
-    "package:vscode:publish": "pnpm --filter vibe-themes-vscode run publish"
+    "package:vscode:publish": "pnpm --filter vibe-themes-vscode run publish",
+    "trusted-publish:vscode": "node scripts/configure-vscode-trusted-publish.mjs"
   }
 }

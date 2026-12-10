@@ -593,7 +593,7 @@
     "vibe-themes": "workspace:*"
   },
   "devDependencies": {
-    "@vscode/vsce": "^3.8.0",
-    "ovsx": "^0.10.12"
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.5.0"
   }
 }

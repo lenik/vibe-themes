@@ -7,3 +7,6 @@ allowBuilds:
   '@vscode/vsce-sign': false
   esbuild: false
   keytar: false
+
+minimumReleaseAgeExclude:
+  - ovsx@1.5.0

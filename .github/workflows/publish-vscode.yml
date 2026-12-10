@@ -1,0 +1,48 @@
+name: Publish VS Code extension
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Marketplace --oidc + Open VSX --trusted-publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install
+      - name: Generate theme assets
+        run: pnpm run generate
+      - name: Sync VS Code extension bundle
+        run: node scripts/sync-vscode-bundle.mjs
+      - name: Package VSIX
+        working-directory: app/vscode
+        run: pnpm exec vsce package --no-dependencies
+      - name: Publish to Visual Studio Marketplace (OIDC)
+        working-directory: app/vscode
+        run: |
+          set -euo pipefail
+          VSIX=$(ls -1 vibe-themes-vscode-*.vsix | sort -V | tail -1)
+          echo "Publishing $VSIX to Marketplace via trusted publishing …"
+          # Do not set VSCE_PAT — --oidc must not fall back to a long-lived token.
+          unset VSCE_PAT || true
+          pnpm exec vsce publish --oidc --packagePath "$VSIX"
+      - name: Publish to Open VSX (OIDC)
+        working-directory: app/vscode
+        run: |
+          set -euo pipefail
+          VSIX=$(ls -1 vibe-themes-vscode-*.vsix | sort -V | tail -1)
+          echo "Publishing $VSIX to Open VSX via trusted publishing …"
+          # Do not set OVSX_PAT — a PAT wins over trusted publishing.
+          unset OVSX_PAT || true
+          pnpm exec ovsx publish --trusted-publishing "$VSIX"

@@ -223,6 +223,13 @@ async function ensurePackage(name, auth) {
 }
 
 async function main() {
+  // Trust APIs only exist on registry.npmjs.org — never npmmirror / other proxies.
+  if (process.env.NPM_CONFIG_REGISTRY && !/registry\.npmjs\.org/.test(process.env.NPM_CONFIG_REGISTRY)) {
+    console.warn(
+      `Ignoring NPM_CONFIG_REGISTRY=${process.env.NPM_CONFIG_REGISTRY} (trust requires ${REGISTRY})`,
+    );
+  }
+
   const token = readNpmToken();
   if (!token) {
     die("No npm token. Run: npm login --auth-type=web --registry https://registry.npmjs.org");
@@ -234,6 +241,7 @@ async function main() {
   };
 
   console.log(`Configuring Trusted Publisher → GitHub ${REPO} / ${WORKFLOW}`);
+  console.log(`Registry: ${REGISTRY}`);
   console.log(`Packages: ${PACKAGES.join(", ")}`);
   if (auth.otp) console.log("NPM_OTP set (will send npm-otp when needed).");
   else console.log("Using web session headers (no OTP unless challenged).");

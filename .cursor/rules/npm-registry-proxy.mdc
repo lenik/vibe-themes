@@ -11,8 +11,11 @@ alwaysApply: true
 
 - npm / pnpm: `https://registry.npmmirror.com`
 
-## Publish / marketplace
+## Publish / marketplace / trusted publishing
 
 - Target: `https://registry.npmjs.org` (and VS Marketplace / Open VSX)
+- `npm trust`, `/-/package/*/trust`, and `npm publish` must hit **registry.npmjs.org** — npmmirror returns 404 for trust APIs
+- Prefer `pnpm run trusted-publish:configure` (hardcodes official registry) over bare `npm trust` when default registry is a mirror
 - If curl/npm hangs: set `HTTPS_PROXY`/`HTTP_PROXY` from the environment rather than retrying bare
 - Never commit tokens; use `~/.identity/*.id`, `VSCE_PAT`, `OVSX_PAT`, `NPM_TOKEN`
+- Bypass-2FA GATs cannot configure Trusted Publishers; use `npm login --auth-type=web`

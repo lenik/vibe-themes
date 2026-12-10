@@ -5,10 +5,25 @@ node_modules/
 themes/
 dist/
 
-# Generated app theme trees (keep apps/README.md via negation after generate)
-apps/eclipse/
-apps/intellij/
-apps/emacs/
+# Generated web runtime (pnpm run generate:web)
+web/themes.css
+web/themes-data.mjs
+web/themes-data.json
+web/browser.mjs
+web/GUIDELINE.md
+
+# Generated app theme trees (README rewritten by generate:apps)
+app/eclipse/
+app/intellij/
+app/emacs/
+app/vim/
+app/gtk/
+
+# Copied into extension for VSIX packaging
+app/vscode/themes/
+app/vscode/assets/
+app/vscode/LICENSE
+app/vscode/*.vsix
 
 # Icon WIP / source composites (ship only image-512.png)
 assets/back*.jpg

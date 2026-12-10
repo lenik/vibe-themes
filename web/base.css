@@ -1,0 +1,408 @@
+/**
+ * vibe-themes web base — semantic surfaces using --vibe-* variables.
+ * Apply a theme first (applyWebTheme / data-vibe-theme + themes.css).
+ */
+
+:root,
+[data-vibe-theme] {
+  color-scheme: light dark;
+  background: var(--vibe-window-bg, #f6f6f6);
+  color: var(--vibe-window-fg, #111);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--vibe-window-bg);
+  color: var(--vibe-window-fg);
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+a {
+  color: var(--vibe-action-fg);
+}
+
+/* ── Surfaces ─────────────────────────────────────────── */
+
+.vibe-window {
+  background: var(--vibe-window-bg);
+  color: var(--vibe-window-fg);
+}
+
+.vibe-surface {
+  background: var(--vibe-surface-bg);
+  color: var(--vibe-window-fg);
+}
+
+.vibe-panel {
+  background: var(--vibe-panel-bg);
+  color: var(--vibe-window-fg);
+}
+
+.vibe-card {
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--vibe-card-bg) 88%, #fff) 0%,
+      var(--vibe-card-bg) 42%,
+      color-mix(in srgb, var(--vibe-card-bg) 92%, var(--vibe-window-shadow)) 100%
+    );
+  color: var(--vibe-window-fg);
+  border: 1px solid color-mix(in srgb, var(--vibe-border) 75%, var(--vibe-card-bg));
+  border-radius: 10px;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+    0 8px 22px color-mix(in srgb, var(--vibe-window-shadow) 18%, transparent);
+}
+
+.vibe-interval {
+  background: var(--vibe-interval-bg);
+  color: var(--vibe-interval-fg);
+}
+
+.vibe-prompt {
+  background: var(--vibe-prompt-bg);
+  color: var(--vibe-prompt-fg);
+  border: 1px solid var(--vibe-border);
+}
+
+.vibe-shadow {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 40%, transparent),
+    0 12px 32px color-mix(in srgb, var(--vibe-window-shadow) 28%, transparent);
+}
+
+/* ── Text ─────────────────────────────────────────────── */
+
+.vibe-muted {
+  color: var(--vibe-muted-fg);
+  opacity: 0.72;
+}
+
+.vibe-list-fg {
+  color: var(--vibe-list-fg);
+}
+
+.vibe-footer {
+  color: var(--vibe-footer-fg);
+  opacity: 0.8;
+}
+
+.vibe-weekday {
+  color: var(--vibe-weekday-header);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.vibe-action {
+  color: var(--vibe-action-fg);
+}
+
+/* ── Borders / selection ──────────────────────────────── */
+
+.vibe-border {
+  border-color: var(--vibe-border);
+}
+
+.vibe-grid-line {
+  border-color: var(--vibe-grid);
+}
+
+.vibe-selected,
+.vibe-selected:hover {
+  background: var(--vibe-selected-bg);
+}
+
+.vibe-today {
+  background: var(--vibe-today-bg);
+}
+
+.vibe-chart {
+  color: var(--vibe-chart-highlight);
+  background: color-mix(in srgb, var(--vibe-chart-highlight) 14%, transparent);
+}
+
+/* ── Quote ────────────────────────────────────────────── */
+
+.vibe-quote {
+  background: var(--vibe-quote-bg);
+  color: var(--vibe-quote-text);
+  border-left: 3px solid var(--vibe-quote-glow);
+  box-shadow: inset 0 0 0 1px var(--vibe-quote-shadow);
+  padding: 0.85rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.vibe-quote cite {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+  font-style: normal;
+}
+
+/* ── Rating ───────────────────────────────────────────── */
+
+.vibe-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.vibe-rating__label {
+  color: var(--vibe-rating-label);
+  font-size: 0.8rem;
+}
+
+.vibe-rating__track {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 999px;
+  background: var(--vibe-rating-track);
+}
+
+.vibe-rating__mark {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--vibe-rating-marker-inactive);
+  border: 1px solid var(--vibe-rating-knob-ring);
+  box-shadow: inset 0 0 0 2px var(--vibe-rating-knob-fill);
+}
+
+.vibe-rating__mark.is-on {
+  background: var(--vibe-rating-marker-active);
+  box-shadow:
+    inset 0 0 0 2px var(--vibe-rating-knob-cover),
+    0 0 0 1px var(--vibe-rating-knob-ring);
+}
+
+/* ── Git status ───────────────────────────────────────── */
+
+.vibe-git-modified { color: var(--vibe-git-modified); }
+.vibe-git-deleted { color: var(--vibe-git-deleted); }
+.vibe-git-untracked { color: var(--vibe-git-untracked); }
+
+.vibe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+}
+
+.vibe-badge--interval {
+  background: var(--vibe-interval-bg);
+  color: var(--vibe-interval-fg);
+}
+
+.vibe-badge--modified {
+  background: color-mix(in srgb, var(--vibe-git-modified) 18%, transparent);
+  color: var(--vibe-git-modified);
+  border-color: color-mix(in srgb, var(--vibe-git-modified) 35%, transparent);
+}
+
+.vibe-badge--deleted {
+  background: color-mix(in srgb, var(--vibe-git-deleted) 18%, transparent);
+  color: var(--vibe-git-deleted);
+  border-color: color-mix(in srgb, var(--vibe-git-deleted) 35%, transparent);
+}
+
+.vibe-badge--untracked {
+  background: color-mix(in srgb, var(--vibe-git-untracked) 18%, transparent);
+  color: var(--vibe-git-untracked);
+  border-color: color-mix(in srgb, var(--vibe-git-untracked) 35%, transparent);
+}
+
+.vibe-badge--today {
+  background: var(--vibe-today-bg);
+  color: var(--vibe-window-fg);
+}
+
+.vibe-badge--action {
+  background: color-mix(in srgb, var(--vibe-action-fg) 18%, transparent);
+  color: var(--vibe-action-fg);
+}
+
+/* ── Chips / tags ─────────────────────────────────────── */
+
+.vibe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--vibe-interval-bg);
+  color: var(--vibe-interval-fg);
+  border: 1px solid var(--vibe-border);
+  font-size: 0.8rem;
+}
+
+.vibe-chip.is-active {
+  background: var(--vibe-selected-bg);
+  color: var(--vibe-window-fg);
+  box-shadow: inset 0 0 0 1px var(--vibe-action-fg);
+}
+
+/* ── Buttons / inputs ─────────────────────────────────── */
+
+.vibe-btn,
+button.vibe-btn {
+  appearance: none;
+  border: 1px solid var(--vibe-border);
+  background: var(--vibe-panel-bg);
+  color: var(--vibe-window-fg);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.vibe-btn:hover {
+  background: var(--vibe-selected-bg);
+}
+
+.vibe-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vibe-btn--primary {
+  background: var(--vibe-action-fg);
+  border-color: transparent;
+  color: var(--vibe-surface-bg);
+}
+
+.vibe-btn--primary:hover {
+  filter: brightness(1.05);
+}
+
+.vibe-btn--ghost {
+  background: transparent;
+}
+
+.vibe-btn--danger {
+  color: var(--vibe-git-deleted);
+  border-color: color-mix(in srgb, var(--vibe-git-deleted) 40%, var(--vibe-border));
+}
+
+.vibe-input,
+.vibe-select,
+.vibe-textarea {
+  background: var(--vibe-surface-bg);
+  color: var(--vibe-window-fg);
+  border: 1px solid var(--vibe-border);
+  border-radius: 4px;
+  padding: 0.4rem 0.55rem;
+  font: inherit;
+}
+
+.vibe-input:focus,
+.vibe-select:focus,
+.vibe-textarea:focus {
+  outline: 2px solid var(--vibe-action-fg);
+  outline-offset: 1px;
+}
+
+.vibe-input.is-invalid,
+.vibe-textarea.is-invalid {
+  border-color: var(--vibe-git-deleted);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vibe-git-deleted) 35%, transparent);
+}
+
+.vibe-input.is-valid {
+  border-color: var(--vibe-git-untracked);
+}
+
+.vibe-field-hint {
+  font-size: 0.78rem;
+  color: var(--vibe-muted-fg);
+  opacity: 0.75;
+}
+
+.vibe-field-error {
+  font-size: 0.78rem;
+  color: var(--vibe-git-deleted);
+}
+
+/* ── Tables ───────────────────────────────────────────── */
+
+.vibe-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--vibe-surface-bg);
+}
+
+.vibe-table th,
+.vibe-table td {
+  border-bottom: 1px solid var(--vibe-grid);
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+}
+
+.vibe-table thead th {
+  background: var(--vibe-panel-bg);
+  color: var(--vibe-weekday-header, var(--vibe-muted-fg));
+  font-weight: 600;
+}
+
+.vibe-table tbody tr:hover {
+  background: var(--vibe-selected-bg);
+}
+
+.vibe-table--dense th,
+.vibe-table--dense td {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.86rem;
+}
+
+.vibe-table tfoot td {
+  background: var(--vibe-interval-bg);
+  color: var(--vibe-interval-fg);
+  font-weight: 600;
+}
+
+/* ── Editor / tokens ──────────────────────────────────── */
+
+.vibe-code,
+.vibe-editor {
+  font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  background: var(--vibe-surface-bg);
+  color: var(--vibe-window-fg);
+}
+
+.vibe-token-comment { color: var(--vibe-token-comment); font-style: italic; }
+.vibe-token-string { color: var(--vibe-token-string); }
+.vibe-token-keyword { color: var(--vibe-token-keyword); font-weight: 600; }
+.vibe-token-control { color: var(--vibe-token-control); font-weight: 600; }
+.vibe-token-function { color: var(--vibe-token-function-def); }
+.vibe-token-function-call { color: var(--vibe-token-function-call); }
+.vibe-token-type { color: var(--vibe-token-type); }
+.vibe-token-type-builtin { color: var(--vibe-token-type-builtin); }
+.vibe-token-number { color: var(--vibe-token-number); }
+.vibe-token-boolean { color: var(--vibe-token-boolean); }
+.vibe-token-variable { color: var(--vibe-token-variable); }
+.vibe-token-parameter { color: var(--vibe-token-parameter); }
+.vibe-token-property { color: var(--vibe-token-property); }
+.vibe-token-constant { color: var(--vibe-token-constant); }
+.vibe-token-operator { color: var(--vibe-token-operator); }
+.vibe-token-punctuation { color: var(--vibe-token-punctuation); }
+.vibe-token-escape { color: var(--vibe-token-escape); }
+.vibe-token-tag { color: var(--vibe-token-tag); }
+.vibe-token-tag-bracket { color: var(--vibe-token-tag-bracket); }
+.vibe-token-attribute { color: var(--vibe-token-attribute); }
+.vibe-token-jsx-component { color: var(--vibe-token-jsx-component); }
+.vibe-token-css-property { color: var(--vibe-token-css-property); }
+.vibe-token-css-class { color: var(--vibe-token-css-class); }
+.vibe-token-css-id { color: var(--vibe-token-css-id); }
+.vibe-token-css-value { color: var(--vibe-token-css-value); }
+.vibe-token-heading { color: var(--vibe-token-heading); font-weight: 700; }
+.vibe-token-quote-text { color: var(--vibe-token-quote-text); }

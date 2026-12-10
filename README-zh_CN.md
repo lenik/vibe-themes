@@ -1,6 +1,15 @@
-# Minor Themes
+# Vibe Themes
 
-一组 VS Code 配色主题，按三组组织：**Minor**（人物／气质外壳）、**Vibe**（影视、终端与氛围）、**Country**（各国传统文化色）。
+共享配色主题，按三组组织：**Minor**（人物／气质外壳）、**Vibe**（影视、终端与氛围）、**Country**（各国传统文化色）。
+
+本仓库为 **pnpm workspace**：
+
+| 包 | 路径 | 角色 |
+|----|------|------|
+| `vibe-themes` | `/` | Node 库 — 目录、色板、`resolveThemeColors`、生成的 VS Code `themes/*.json` |
+| `vibe-themes-vscode` | [`app/vscode/`](app/vscode/) | VS Code / Cursor 扩展（依赖 `vibe-themes`，打包时合入主题） |
+
+其他编辑器包（Emacs、Vim、GTK、Eclipse、IntelliJ）见 [`app/`](app/README.md)。
 
 ## 主题说明
 
@@ -202,39 +211,80 @@
 
 主色渲染外壳；辅色与点缀用于字符串、光标、选区与 Git 标记。
 
-## 安装
+## 安装（VS Code）
 
-**从扩展市场** — 在 VS Code 或 Cursor 中搜索 [Minor Themes](https://marketplace.visualstudio.com/) 并安装。
+**从扩展市场** — 在 VS Code 或 Cursor 中搜索 [Vibe Themes](https://marketplace.visualstudio.com/) 并安装。
 
 **从源码**
 
 ```bash
-git clone https://github.com/lenik/minor-themes.git
-cd minor-themes
+git clone https://github.com/lenik/vibe-themes.git
+cd vibe-themes
 pnpm install
-pnpm run package
+pnpm run package:vscode
 ```
 
-通过 **扩展 → … → 从 VSIX 安装…** 安装生成的 `.vsix`。
+通过 **扩展 → … → 从 VSIX 安装…** 安装 `app/vscode/` 下生成的 `.vsix`。
 
-## 使用
+## Node 库
+
+```bash
+pnpm add vibe-themes
+```
+
+```js
+import {
+  themeCatalog,
+  resolveThemeColors,
+  uiPalettes,
+  tokenPalettes,
+} from "vibe-themes";
+
+const entry = themeCatalog.find((t) => t.id === "dark-innocent");
+const { ui, tokens, isDark } = resolveThemeColors(entry);
+```
+
+生成的 VS Code 主题 JSON 也随包发布在 `vibe-themes/themes/...`。
+
+## Web 指南
+
+屏幕角落的**主题切换图标**；点击后按 **Minor → Vibe → Country** 分组列出，组内先浅色后深色。界面用 `--vibe-*` CSS 变量驱动。
+
+```js
+import {
+  WEB_GUIDELINE,
+  getWebGuidelineMarkdown,
+  applyWebTheme,
+  createThemeSwitcher,
+} from "vibe-themes/web";
+
+console.log(WEB_GUIDELINE);
+console.log(getWebGuidelineMarkdown());
+
+applyWebTheme(document.documentElement, "dark-innocent");
+createThemeSwitcher({ corner: "bottom-right" });
+```
+
+静态资源：`web/base.css`、`web/switcher.css`、`web/themes.css`、`web/GUIDELINE.md`、`web/browser`。演示站：[`demo/`](demo/) — `pnpm run demo`。
+
+## 使用（VS Code）
 
 1. 打开命令面板（`Ctrl+Shift+P` / `Cmd+Shift+P`）。
 2. 运行 **首选项: 颜色主题**。
-3. 在 **Minor Themes** 列表中选择主题。
+3. 在 **Vibe Themes** 列表中选择主题。
 
 ## 开发
 
 ```bash
 pnpm install
 pnpm run sync            # 从 worldman SOP themes 回吸最新色板
-pnpm run generate        # 重新生成 VS Code themes/*.json
-pnpm run generate:apps   # 重新生成 apps/{eclipse,intellij,emacs}/
-pnpm run package         # 打包 .vsix（prepublish 会先 generate）
-pnpm run package:apps    # 打包 Eclipse / IntelliJ / Emacs 到 dist/
+pnpm run generate        # 重新生成 themes/*.json 并同步 app/vscode 清单
+pnpm run generate:apps   # 重新生成 app/{eclipse,intellij,emacs,vim,gtk}/
+pnpm run package:vscode  # 拷贝主题到 app/vscode 并打包 .vsix
+pnpm run package:apps    # 打包 Eclipse / IntelliJ / Emacs / Vim / GTK 到 dist/
 ```
 
-各 IDE 安装说明见 [`apps/README.md`](apps/README.md)。
+各应用安装说明见 [`app/README.md`](app/README.md)。
 
 ## 许可
 

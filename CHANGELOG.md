@@ -1,6 +1,20 @@
 # Changelog
 
-All notable changes to this extension are documented in this file.
+All notable changes to this project are documented in this file.
+
+## [Unreleased]
+
+### Added
+
+- Web guideline: corner theme switcher, CSS variables (`--vibe-*`), `vibe-themes/web` API (`WEB_GUIDELINE`, `getWebGuidelineMarkdown`, `createThemeSwitcher`, `applyWebTheme`).
+- `demo/` multi-scenario web demo (controls, portal, editor, preferences, ERP, dashboard).
+
+### Changed
+
+- Renamed product from **Minor Themes** / `minor-themes` to **Vibe Themes** / `vibe-themes`.
+- Split into a reusable Node library (`vibe-themes`) and VS Code extension (`app/vscode` → `vibe-themes-vscode`).
+- Moved editor packs from `apps/` to `app/`; added Vim and GTK generators.
+- Eclipse / IntelliJ bundle IDs now use `com.lenik.vibe.themes` / `com.lenik.vibe-themes`.
 
 ## [1.0.10] — 2026-09-10
 

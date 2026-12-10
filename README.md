@@ -1,6 +1,15 @@
-# Minor Themes
+# Vibe Themes
 
-A collection of VS Code color themes in three groups: **Minor** (persona / mood shells), **Vibe** (film, terminal, and cultural atmosphere), and **Country** (traditional cultural palettes).
+Shared color themes in three groups: **Minor** (persona / mood shells), **Vibe** (film, terminal, and cultural atmosphere), and **Country** (traditional cultural palettes).
+
+This repo is a **pnpm workspace**:
+
+| Package | Path | Role |
+|---------|------|------|
+| `vibe-themes` | `/` | Node library — catalog, palettes, `resolveThemeColors`, generated VS Code `themes/*.json` |
+| `vibe-themes-vscode` | [`app/vscode/`](app/vscode/) | VS Code / Cursor extension (depends on `vibe-themes`, bundles themes into the VSIX) |
+
+Other editor packs (Emacs, Vim, GTK, Eclipse, IntelliJ) live under [`app/`](app/README.md).
 
 ## Theme guide
 
@@ -202,39 +211,94 @@ Atmosphere themes — retro terminals, film / TV references, painterly quiet, sc
 
 Primary hues tint the shell; secondary and accent colors carry strings, cursor, selection, and git marks.
 
-## Install
+## Install (VS Code)
 
-**From the Marketplace** — search for [Minor Themes](https://marketplace.visualstudio.com/) in VS Code or Cursor, then install.
+**From the Marketplace** — search for [Vibe Themes](https://marketplace.visualstudio.com/) in VS Code or Cursor, then install.
 
 **From source**
 
 ```bash
-git clone https://github.com/lenik/minor-themes.git
-cd minor-themes
+git clone https://github.com/lenik/vibe-themes.git
+cd vibe-themes
 pnpm install
-pnpm run package
+pnpm run package:vscode
 ```
 
-Install the generated `.vsix` via **Extensions → … → Install from VSIX…**.
+Install the generated `.vsix` under `app/vscode/` via **Extensions → … → Install from VSIX…**.
 
-## Usage
+## Node library
+
+```bash
+pnpm add vibe-themes
+```
+
+```js
+import {
+  themeCatalog,
+  resolveThemeColors,
+  uiPalettes,
+  tokenPalettes,
+} from "vibe-themes";
+
+const entry = themeCatalog.find((t) => t.id === "dark-innocent");
+const { ui, tokens, isDark } = resolveThemeColors(entry);
+```
+
+Generated VS Code theme JSON is also published under `vibe-themes/themes/...`.
+
+## Web guideline
+
+Corner **theme switcher** icon; click lists **Minor → Vibe → Country**, lights then darks in each group. Drive UI with `--vibe-*` CSS variables.
+
+```js
+import {
+  WEB_GUIDELINE,
+  getWebGuidelineMarkdown,
+  getWebThemeGroups,
+  applyWebTheme,
+  createThemeSwitcher,
+} from "vibe-themes/web";
+
+// Machine-readable contract + markdown for docs sites
+console.log(WEB_GUIDELINE);
+console.log(getWebGuidelineMarkdown());
+
+applyWebTheme(document.documentElement, "dark-innocent");
+createThemeSwitcher({ corner: "bottom-right" });
+```
+
+Full usage guide: [`web/README.md`](web/README.md).
+
+Ship or link:
+
+- `vibe-themes/web/base.css` — `.vibe-panel`, `.vibe-quote`, `.vibe-git-*`, tokens, …
+- `vibe-themes/web/switcher.css` — switcher chrome
+- `vibe-themes/web/themes.css` — optional `[data-vibe-theme]` stylesheet (`pnpm run generate:web`)
+- `vibe-themes/web/GUIDELINE.md` / `WEB_GUIDELINE` — contract for your docs
+- `vibe-themes/web/browser` — static ESM runtime (no Node deps)
+
+Interactive lab: [`demo/`](demo/) — `pnpm run demo` → http://127.0.0.1:4173/demo/
+
+## Usage (VS Code)
 
 1. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
 2. Run **Preferences: Color Theme**.
-3. Pick a theme from the **Minor Themes** list.
+3. Pick a theme from the **Vibe Themes** list.
 
 ## Development
 
 ```bash
 pnpm install
 pnpm run sync            # pull latest palettes from worldman SOP themes
-pnpm run generate        # regenerate VS Code themes/*.json
-pnpm run generate:apps   # regenerate apps/{eclipse,intellij,emacs}/
-pnpm run package         # build .vsix (runs generate via prepublish)
-pnpm run package:apps    # zip/jar Eclipse, IntelliJ, and Emacs packages into dist/
+pnpm run generate        # themes + vscode manifest + web assets
+pnpm run generate:web    # web/themes.css, browser.mjs, GUIDELINE.md
+pnpm run generate:apps   # regenerate app/{eclipse,intellij,emacs,vim,gtk}/
+pnpm run demo            # generate web assets and serve demo/
+pnpm run package:vscode  # copy themes into app/vscode and build .vsix
+pnpm run package:apps    # zip/jar Eclipse, IntelliJ, Emacs, Vim, GTK into dist/
 ```
 
-See [`apps/README.md`](apps/README.md) for installing themes in Eclipse, IntelliJ IDEA, and Emacs.
+See [`app/README.md`](app/README.md) for installing themes in other apps.
 
 ## License
 

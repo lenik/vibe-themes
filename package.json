@@ -22,7 +22,11 @@
   "license": "GPL",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lenik/vibe-themes.git"
+    "url": "https://github.com/lenik/minor-themes.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   },
   "scripts": {
     "generate": "node scripts/generate-themes.mjs && node scripts/sync-vscode-manifest.mjs && node scripts/generate-web.mjs",
@@ -38,6 +42,7 @@
     "package:vscode": "pnpm --filter vibe-themes-vscode run package",
     "refactor-rgb2hsl": "node scripts/refactor-rgb2hsl.mjs",
     "refactor-palette-hsl": "node scripts/refactor-palette-hsl.mjs",
-    "sync": "node scripts/sync-from-worldman.mjs"
+    "sync": "node scripts/sync-from-worldman.mjs",
+    "trusted-publish:configure": "node scripts/configure-trusted-publish.mjs"
   }
 }

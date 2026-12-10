@@ -1,0 +1,44 @@
+name: Publish npm package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm Trusted Publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      # Trusted Publishing needs npm ≥ 11.5.1 (OIDC detection).
+      - name: Upgrade npm for OIDC publish
+        run: npm install -g npm@latest
+      - run: pnpm install
+      - name: Generate package assets
+        run: pnpm run generate
+      - name: Publish vibe-themes via Trusted Publishing
+        run: |
+          set -euo pipefail
+          # Prefer OIDC (id-token). Optional NODE_AUTH_TOKEN is only a fallback
+          # for packages that do not yet have a Trusted Publisher configured.
+          if [ -n "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "NODE_AUTH_TOKEN present; npm may fall back to token auth."
+          else
+            echo "Using Trusted Publishing OIDC only (no NPM_TOKEN)."
+          fi
+          echo "Publishing vibe-themes ..."
+          npm publish --access public --provenance
+        env:
+          # Optional fallback; Trusted Publisher OIDC is preferred.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

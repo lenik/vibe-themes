@@ -1,0 +1,96 @@
+<header class="scene-head">
+            <div>
+              <h1>ERP business screen</h1>
+              <p>Ribbon, filter chips, dense grid, detail tabs, timeline, totals — status via git colors.</p>
+            </div>
+          </header>
+
+          <div class="erp-shell vibe-shadow">
+            <div class="erp-ribbon">
+              <div class="erp-ribbon-group">
+                <button type="button" class="vibe-btn vibe-btn--primary">New</button>
+                <button type="button" class="vibe-btn">Edit</button>
+                <button type="button" class="vibe-btn vibe-btn--danger">Void</button>
+              </div>
+              <div class="erp-ribbon-group">
+                <button type="button" class="vibe-btn vibe-btn--ghost">Print</button>
+                <button type="button" class="vibe-btn vibe-btn--ghost">Export</button>
+                <button type="button" class="vibe-btn vibe-btn--ghost">Attach</button>
+              </div>
+              <div class="erp-ribbon-group">
+                <span class="vibe-muted">Warehouse</span>
+                <select class="vibe-select"><option>SH-A</option><option>SH-B</option><option>BJ-1</option></select>
+              </div>
+            </div>
+            <div class="erp-filters">
+              <button type="button" class="vibe-chip is-active">Open</button>
+              <button type="button" class="vibe-chip">Credit hold</button>
+              <button type="button" class="vibe-chip">Backorder</button>
+              <button type="button" class="vibe-chip">Closed</button>
+              <span style="flex:1"></span>
+              <input class="vibe-input" type="search" value="SO-1042" placeholder="Search orders…">
+              <select class="vibe-select"><option>This month</option><option selected="">Q1 2026</option></select>
+            </div>
+            <div class="erp-split">
+              <div class="erp-master">
+                <table class="vibe-table vibe-table--dense">
+                  <thead>
+                    <tr><th>Order</th><th>Customer</th><th>Total</th><th>Promise</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="vibe-selected"><td>SO-1042</td><td>Northwind</td><td>12,480</td><td class="vibe-today">Mar 18</td><td><span class="vibe-badge vibe-badge--action">Open</span></td></tr>
+                    <tr><td>SO-1041</td><td>Contoso</td><td>3,210</td><td>Mar 12</td><td><span class="vibe-badge vibe-badge--modified">Hold</span></td></tr>
+                    <tr><td>SO-1040</td><td>Fabrikam</td><td>880</td><td>Mar 09</td><td><span class="vibe-badge vibe-badge--untracked">New</span></td></tr>
+                    <tr><td>SO-1039</td><td>Adventure Works</td><td>21,050</td><td>Mar 22</td><td><span class="vibe-badge vibe-badge--interval">Pick</span></td></tr>
+                    <tr><td>SO-1038</td><td>Tailspin</td><td>640</td><td>Mar 05</td><td><span class="vibe-badge vibe-badge--deleted">Void</span></td></tr>
+                    <tr class="vibe-today"><td>SO-1037</td><td>Wide World</td><td>4,120</td><td>Today</td><td><span class="vibe-badge vibe-badge--today">Due</span></td></tr>
+                    <tr><td>SO-1036</td><td>Litware</td><td>9,990</td><td>Mar 01</td><td><span class="vibe-badge vibe-badge--interval">Packed</span></td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><td colspan="2">Page 1 / 24</td><td colspan="3">Σ open 41,840</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="erp-detail">
+                <div class="erp-detail-head">
+                  <h2>SO-1042 · Northwind <span class="vibe-badge vibe-badge--action">Open</span></h2>
+                  <dl class="erp-meta">
+                    <div><dt>Owner</dt><dd>J. Chen</dd></div>
+                    <div><dt>Warehouse</dt><dd>SH-A</dd></div>
+                    <div><dt>Promise</dt><dd class="vibe-today" style="display:inline-block;padding:0.1rem 0.35rem;border-radius:4px">2026-03-18</dd></div>
+                    <div><dt>Credit</dt><dd class="vibe-git-modified">Watch</dd></div>
+                  </dl>
+                </div>
+                <div class="erp-tabs">
+                  <button type="button" class="erp-tab is-active">Lines</button>
+                  <button type="button" class="erp-tab">Shipments</button>
+                  <button type="button" class="erp-tab">Timeline</button>
+                  <button type="button" class="erp-tab">Notes</button>
+                </div>
+                <div class="erp-detail-body">
+                  <table class="vibe-table vibe-table--dense">
+                    <thead><tr><th>SKU</th><th>Description</th><th>Qty</th><th>Price</th><th>Ext</th><th>Flag</th></tr></thead>
+                    <tbody>
+                      <tr><td>P-201</td><td>Bracket set</td><td>40</td><td>120</td><td>4,800</td><td></td></tr>
+                      <tr class="vibe-selected"><td>P-088</td><td>Seal kit</td><td>12</td><td>85</td><td>1,020</td><td><span class="vibe-badge vibe-badge--modified">Sub</span></td></tr>
+                      <tr><td>P-441</td><td>Cable loom</td><td>6</td><td>410</td><td>2,460</td><td></td></tr>
+                      <tr><td>P-012</td><td>Fastener bag</td><td>200</td><td>2.1</td><td>420</td><td><span class="vibe-badge vibe-badge--untracked">Alt</span></td></tr>
+                      <tr><td>P-900</td><td>Obsolete gasket</td><td>0</td><td>18</td><td>0</td><td><span class="vibe-badge vibe-badge--deleted">Drop</span></td></tr>
+                    </tbody>
+                    <tfoot><tr><td colspan="4">Merchandise</td><td colspan="2">8,700</td></tr></tfoot>
+                  </table>
+                  <h3 style="margin:1rem 0 0.45rem;font-size:0.9rem">Timeline</h3>
+                  <ul class="timeline">
+                    <li><span class="vibe-muted">09:14</span><span>Created by J. Chen · <span class="vibe-badge vibe-badge--untracked">New</span></span></li>
+                    <li><span class="vibe-muted">10:02</span><span>Credit check · <span class="vibe-git-modified">modified terms</span></span></li>
+                    <li><span class="vibe-muted">11:40</span><span>Pick list released · warehouse SH-A</span></li>
+                    <li><span class="vibe-muted">Yesterday</span><span>Customer note: split shipment OK</span></li>
+                  </ul>
+                  <blockquote class="vibe-quote" style="margin-top:0.85rem;font-size:0.88rem">
+                    Prefer morning dock slot; consolidate with SO-1039 if possible.
+                    <cite>— Customer service</cite>
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>

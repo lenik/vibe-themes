@@ -1,0 +1,79 @@
+<header class="scene-head">
+            <div>
+              <h1>Preference page</h1>
+              <p>Searchable settings with toggles, ratings, validation, and theme swatches.</p>
+            </div>
+          </header>
+
+          <div class="prefs-shell vibe-shadow">
+            <nav class="prefs-nav">
+              <div class="vibe-prompt" style="padding:0.35rem;border-radius:6px;margin-bottom:0.45rem">
+                <input class="vibe-input" placeholder="Search settings" style="width:100%;box-sizing:border-box;border:0;background:transparent">
+              </div>
+              <button type="button" class="prefs-link">General</button>
+              <button type="button" class="prefs-link is-active">Appearance</button>
+              <button type="button" class="prefs-link">Editor</button>
+              <button type="button" class="prefs-link">Notifications</button>
+              <button type="button" class="prefs-link">Security</button>
+              <button type="button" class="prefs-link">Integrations</button>
+            </nav>
+            <div class="prefs-main">
+              <div class="prefs-content">
+                <div class="prefs-section">
+                  <h3>Theme &amp; density</h3>
+                  <label class="field">UI density
+                    <select class="vibe-select"><option>Comfortable</option><option selected="">Compact</option><option>Dense</option></select>
+                  </label>
+                  <label class="field">Font scale
+                    <input class="vibe-input" type="number" value="100" min="80" max="140">
+                  </label>
+                  <div class="toggle"><span>Use system color scheme</span><input type="checkbox"></div>
+                  <div class="toggle"><span>Reduce motion</span><input type="checkbox" checked=""></div>
+                  <div class="toggle"><span>High-contrast accents</span><input type="checkbox"></div>
+                  <div class="swatch-row" style="margin-top:0.65rem">
+                    <i class="swatch" style="background:var(--vibe-window-bg)"></i>
+                    <i class="swatch" style="background:var(--vibe-panel-bg)"></i>
+                    <i class="swatch" style="background:var(--vibe-surface-bg)"></i>
+                    <i class="swatch" style="background:var(--vibe-card-bg)"></i>
+                    <i class="swatch" style="background:var(--vibe-action-fg)"></i>
+                    <i class="swatch" style="background:var(--vibe-selected-bg)"></i>
+                    <i class="swatch" style="background:var(--vibe-today-bg)"></i>
+                    <i class="swatch" style="background:var(--vibe-quote-glow)"></i>
+                  </div>
+                </div>
+                <div class="prefs-section">
+                  <h3>Editor chrome</h3>
+                  <div class="toggle"><span>Minimap</span><input type="checkbox" checked=""></div>
+                  <div class="toggle"><span>Breadcrumbs</span><input type="checkbox" checked=""></div>
+                  <div class="toggle"><span>Sticky scroll</span><input type="checkbox"></div>
+                  <label class="field">Tab size
+                    <input class="vibe-input" type="number" value="2">
+                  </label>
+                  <div class="vibe-rating">
+                    <span class="vibe-rating__label">Syntax contrast preference</span>
+                    <span class="vibe-rating__track">
+                      <i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark"></i><i class="vibe-rating__mark"></i>
+                    </span>
+                  </div>
+                </div>
+                <div class="prefs-section">
+                  <h3>Danger zone</h3>
+                  <label class="field">Confirm email to reset
+                    <input class="vibe-input is-invalid" type="email" placeholder="you@example.com">
+                    <span class="vibe-field-error">Required before destructive actions</span>
+                  </label>
+                  <div class="actions">
+                    <button type="button" class="vibe-btn vibe-btn--danger">Reset workspace</button>
+                    <button type="button" class="vibe-btn" disabled="">Export (offline)</button>
+                  </div>
+                </div>
+              </div>
+              <div class="prefs-actions">
+                <span class="vibe-muted">Unsaved appearance changes</span>
+                <div class="actions">
+                  <button type="button" class="vibe-btn">Reset</button>
+                  <button type="button" class="vibe-btn vibe-btn--primary">Apply</button>
+                </div>
+              </div>
+            </div>
+          </div>

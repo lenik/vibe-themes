@@ -1,0 +1,152 @@
+<header class="scene-head">
+            <div>
+              <h1>HTML5 controls</h1>
+              <p>Surfaces, validation, chips, ratings, quotes, calendar — exercising UI role tokens.</p>
+            </div>
+            <div class="row">
+              <span class="vibe-badge vibe-badge--interval">interval</span>
+              <span class="vibe-badge vibe-badge--today">today</span>
+              <span class="vibe-badge vibe-badge--action">action</span>
+              <span class="vibe-badge vibe-badge--modified">modified</span>
+              <span class="vibe-badge vibe-badge--deleted">deleted</span>
+              <span class="vibe-badge vibe-badge--untracked">untracked</span>
+            </div>
+          </header>
+
+          <div class="scene-grid scene-grid--12">
+            <form class="vibe-panel scene-block span-5 vibe-shadow" onsubmit="return false">
+              <h2 class="block-title">Account form <span class="vibe-badge vibe-badge--interval">panelBg</span></h2>
+              <div class="field-inline">
+                <label class="field">Given name
+                  <input class="vibe-input is-valid" type="text" value="Ada">
+                  <span class="vibe-field-hint">Looks good · git-untracked border</span>
+                </label>
+                <label class="field">Family name
+                  <input class="vibe-input" type="text" value="Lovelace">
+                </label>
+              </div>
+              <label class="field">Email
+                <input class="vibe-input is-invalid" type="email" value="ada@">
+                <span class="vibe-field-error">Incomplete address · git-deleted</span>
+              </label>
+              <div class="field-inline">
+                <label class="field">Role
+                  <select class="vibe-select">
+                    <option>Analyst</option>
+                    <option selected="">Engineer</option>
+                    <option>Admin</option>
+                  </select>
+                </label>
+                <label class="field">Start date
+                  <input class="vibe-input" type="date" value="2026-03-09">
+                </label>
+              </div>
+              <label class="field">Timezone
+                <input class="vibe-input" list="tz" placeholder="Search…">
+                <datalist id="tz">
+                  <option value="Asia/Shanghai"></option>
+                  <option value="Europe/London"></option>
+                  <option value="America/New_York"></option>
+                </datalist>
+              </label>
+              <label class="field">Bio
+                <textarea class="vibe-textarea" rows="3">Working across surfaces: panel, card, prompt, quote.</textarea>
+              </label>
+              <div class="field-row">
+                <label><input type="checkbox" checked=""> Newsletter</label>
+                <label><input type="checkbox"> Beta features</label>
+                <label><input type="radio" name="plan" checked=""> Pro</label>
+                <label><input type="radio" name="plan"> Team</label>
+              </div>
+              <label class="field">Satisfaction
+                <input type="range" min="0" max="100" value="78" style="width:100%">
+              </label>
+              <div class="vibe-rating" aria-label="Rating 4 of 5">
+                <span class="vibe-rating__label">Quality</span>
+                <span class="vibe-rating__track">
+                  <i class="vibe-rating__mark is-on"></i>
+                  <i class="vibe-rating__mark is-on"></i>
+                  <i class="vibe-rating__mark is-on"></i>
+                  <i class="vibe-rating__mark is-on"></i>
+                  <i class="vibe-rating__mark"></i>
+                </span>
+              </div>
+              <div class="actions" style="margin-top:0.85rem">
+                <button type="button" class="vibe-btn vibe-btn--primary">Save changes</button>
+                <button type="button" class="vibe-btn">Discard</button>
+                <button type="button" class="vibe-btn vibe-btn--ghost">Preview</button>
+                <button type="button" class="vibe-btn vibe-btn--danger">Delete</button>
+                <button type="button" class="vibe-btn" disabled="">Locked</button>
+              </div>
+            </form>
+
+            <div class="span-7 stack">
+              <div class="vibe-prompt" style="padding:0.55rem 0.75rem;border-radius:8px;display:flex;gap:0.5rem;align-items:center">
+                <span class="vibe-muted">⌘K</span>
+                <input class="vibe-input" style="flex:1;border:0;background:transparent;outline:none" placeholder="Command palette / promptBg…">
+                <span class="vibe-chip">prompt</span>
+              </div>
+
+              <div class="scene-grid scene-grid--2">
+                <div class="vibe-surface scene-block">
+                  <h2 class="block-title">Filters <span class="vibe-chip">chips</span></h2>
+                  <div class="row">
+                    <button type="button" class="vibe-chip is-active">All</button>
+                    <button type="button" class="vibe-chip">Mine</button>
+                    <button type="button" class="vibe-chip">Shared</button>
+                    <button type="button" class="vibe-chip">Archived</button>
+                  </div>
+                  <div class="swatch-row" style="margin-top:0.85rem" title="Role color swatches">
+                    <i class="swatch" style="background:var(--vibe-window-bg)" title="windowBg"></i>
+                    <i class="swatch" style="background:var(--vibe-panel-bg)" title="panelBg"></i>
+                    <i class="swatch" style="background:var(--vibe-surface-bg)" title="surfaceBg"></i>
+                    <i class="swatch" style="background:var(--vibe-card-bg)" title="cardBg"></i>
+                    <i class="swatch" style="background:var(--vibe-interval-bg)" title="intervalBg"></i>
+                    <i class="swatch" style="background:var(--vibe-selected-bg)" title="selectedBg"></i>
+                    <i class="swatch" style="background:var(--vibe-today-bg)" title="todayBg"></i>
+                    <i class="swatch" style="background:var(--vibe-action-fg)" title="actionFg"></i>
+                    <i class="swatch" style="background:var(--vibe-quote-glow)" title="quoteGlow"></i>
+                    <i class="swatch" style="background:var(--vibe-chart-highlight)" title="chartHighlight"></i>
+                  </div>
+                </div>
+                <div class="vibe-card scene-block">
+                  <h2 class="block-title">Calendar <span class="vibe-badge vibe-badge--today">todayBg</span></h2>
+                  <div class="cal">
+                    <div class="dow vibe-weekday">Mo</div><div class="dow vibe-weekday">Tu</div><div class="dow vibe-weekday">We</div><div class="dow vibe-weekday">Th</div><div class="dow vibe-weekday">Fr</div><div class="dow vibe-weekday">Sa</div><div class="dow vibe-weekday">Su</div>
+                    <div class="day is-muted">24</div><div class="day is-muted">25</div><div class="day is-muted">26</div><div class="day is-muted">27</div><div class="day is-muted">28</div><div class="day">1</div><div class="day">2</div>
+                    <div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div>
+                    <div class="day is-today">10</div><div class="day is-selected">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div>
+                  </div>
+                </div>
+              </div>
+
+              <blockquote class="vibe-quote">
+                Themes should feel like rooms, not skins — soft light on paper, ink that stays readable.
+                <cite>— Quote · quoteBg / quoteGlow / quoteText</cite>
+              </blockquote>
+
+              <div class="vibe-surface scene-block">
+                <h2 class="block-title">Stateful table</h2>
+                <table class="vibe-table vibe-table--dense">
+                  <thead>
+                    <tr><th>Resource</th><th>Owner</th><th>Status</th><th>Git</th><th>Score</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="vibe-selected"><td>theme-catalog</td><td>lenik</td><td><span class="vibe-badge vibe-badge--action">Active</span></td><td class="vibe-git-modified">M</td><td>98</td></tr>
+                    <tr><td>web/base.css</td><td>lenik</td><td><span class="vibe-badge vibe-badge--interval">Review</span></td><td class="vibe-git-untracked">?</td><td>91</td></tr>
+                    <tr class="vibe-today"><td>demo/index</td><td>you</td><td><span class="vibe-badge vibe-badge--today">Today</span></td><td class="vibe-git-modified">M</td><td>87</td></tr>
+                    <tr><td>legacy-skin</td><td>—</td><td><span class="vibe-badge vibe-badge--deleted">Removed</span></td><td class="vibe-git-deleted">D</td><td>12</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><td colspan="4">Interval footer</td><td>4 rows</td></tr>
+                  </tfoot>
+                </table>
+                <div class="row" style="margin-top:0.75rem">
+                  <label class="vibe-muted">Load <progress value="0.64" max="1" style="width:8rem;vertical-align:middle"></progress></label>
+                  <label class="vibe-muted">Quota <meter min="0" max="100" optimum="40" value="72" style="width:8rem;vertical-align:middle"></meter></label>
+                  <input type="file">
+                  <input type="color" value="#c47a9a" title="accent picker">
+                </div>
+              </div>
+            </div>
+          </div>

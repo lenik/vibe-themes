@@ -1,0 +1,116 @@
+<header class="scene-head">
+            <div>
+              <h1>Text editor</h1>
+              <p>Explorer, tabs, find prompt, gutter, full token legend, git status bar, minimap.</p>
+            </div>
+          </header>
+
+          <div class="ide vibe-shadow">
+            <aside class="ide-explorer">
+              <div class="app-side-label">Explorer</div>
+              <div class="ide-file"><span>src/</span></div>
+              <div class="ide-file is-active"><span>web/index.mjs</span><span class="vibe-git-modified">M</span></div>
+              <div class="ide-file"><span>web/base.css</span><span class="vibe-git-modified">M</span></div>
+              <div class="ide-file"><span>demo/index.html</span><span class="vibe-git-untracked">U</span></div>
+              <div class="ide-file"><span>package.json</span></div>
+              <div class="app-side-label">Outline</div>
+              <div class="ide-file vibe-token-function">applyWebTheme</div>
+              <div class="ide-file vibe-token-function">createThemeSwitcher</div>
+              <div class="ide-file vibe-token-constant">WEB_GUIDELINE</div>
+            </aside>
+
+            <div class="ide-tabs">
+              <button type="button" class="ide-tab is-active">web/index.mjs <span class="dirty">●</span></button>
+              <button type="button" class="ide-tab">base.css</button>
+              <button type="button" class="ide-tab">ThemePanel.jsx</button>
+              <button type="button" class="ide-tab">styles.css</button>
+            </div>
+
+            <div class="ide-find vibe-prompt">
+              <span class="vibe-muted">Find</span>
+              <input class="vibe-input" value="createThemeSwitcher" style="min-width:12rem">
+              <span class="vibe-muted">Replace</span>
+              <input class="vibe-input" placeholder="" style="min-width:8rem">
+              <button type="button" class="vibe-btn vibe-btn--ghost">Aa</button>
+              <button type="button" class="vibe-btn vibe-btn--ghost">.*</button>
+              <span class="vibe-badge vibe-badge--interval">3 matches</span>
+            </div>
+
+            <div class="ide-body">
+              <div class="ide-gutter">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18</div>
+              <pre class="vibe-editor ide-code"><code><span class="vibe-token-comment">// Node / bundler entry — vibe-themes/web</span>
+<span class="vibe-token-keyword">import</span> {
+  <span class="vibe-token-constant">WEB_GUIDELINE</span><span class="vibe-token-punctuation">,</span>
+  <span class="vibe-token-function">applyWebTheme</span><span class="vibe-token-punctuation">,</span>
+  <span class="vibe-token-function">createThemeSwitcher</span>
+} <span class="vibe-token-keyword">from</span> <span class="vibe-token-string">"vibe-themes/web"</span><span class="vibe-token-punctuation">;</span>
+
+<span class="vibe-token-keyword">const</span> <span class="vibe-token-variable">id</span> <span class="vibe-token-operator">=</span> <span class="vibe-token-string">"dark-innocent"</span><span class="vibe-token-punctuation">;</span>
+<span class="vibe-token-function-call">applyWebTheme</span>(document.documentElement<span class="vibe-token-punctuation">,</span> <span class="vibe-token-variable">id</span>)<span class="vibe-token-punctuation">;</span>
+
+<span class="vibe-token-keyword">export</span> <span class="vibe-token-keyword">function</span> <span class="vibe-token-function">mount</span>(<span class="vibe-token-parameter">root</span>) {
+  <span class="vibe-token-control">if</span> (<span class="vibe-token-operator">!</span><span class="vibe-token-variable">root</span>) <span class="vibe-token-control">return</span> <span class="vibe-token-boolean">false</span><span class="vibe-token-punctuation">;</span>
+  <span class="vibe-token-keyword">const</span> <span class="vibe-token-variable">n</span> <span class="vibe-token-operator">=</span> <span class="vibe-token-number">42</span><span class="vibe-token-punctuation">;</span>
+  <span class="vibe-token-keyword">return</span> <span class="vibe-token-function-call">createThemeSwitcher</span>({ corner: <span class="vibe-token-string">"bottom-right"</span> })<span class="vibe-token-punctuation">;</span>
+}
+
+<span class="vibe-token-comment">/* JSX + CSS token sample */</span>
+<span class="vibe-token-tag-bracket">&lt;</span><span class="vibe-token-jsx-component">ThemePanel</span> <span class="vibe-token-attribute">tone</span><span class="vibe-token-operator">=</span><span class="vibe-token-string">"soft"</span> <span class="vibe-token-tag-bracket">/&gt;</span>
+<span class="vibe-token-css-class">.hero</span> <span class="vibe-token-punctuation">{</span> <span class="vibe-token-css-property">color</span><span class="vibe-token-punctuation">:</span> <span class="vibe-token-css-value">var(--vibe-action-fg)</span><span class="vibe-token-punctuation">;</span> <span class="vibe-token-punctuation">}</span>
+<span class="vibe-token-css-id">#root</span> <span class="vibe-token-punctuation">{</span> <span class="vibe-token-css-property">background</span><span class="vibe-token-punctuation">:</span> <span class="vibe-token-css-value">var(--vibe-window-bg)</span><span class="vibe-token-punctuation">;</span> <span class="vibe-token-punctuation">}</span>
+<span class="vibe-token-heading"># Heading</span>
+<span class="vibe-token-quote-text">&gt; quoted prose uses quote-text token</span>
+<span class="vibe-token-string">"line with </span><span class="vibe-token-escape">\n</span><span class="vibe-token-string"> escape"</span>
+</code></pre>
+            </div>
+
+            <div class="ide-minimap" aria-hidden="true">
+              <i style="background:var(--vibe-token-comment);width:70%"></i>
+              <i style="background:var(--vibe-token-keyword);width:90%"></i>
+              <i style="background:var(--vibe-token-string);width:60%"></i>
+              <i style="background:var(--vibe-token-function-def);width:80%"></i>
+              <i style="background:var(--vibe-token-variable);width:50%"></i>
+              <i style="background:var(--vibe-token-number);width:35%"></i>
+              <i style="background:var(--vibe-token-tag);width:65%"></i>
+              <i style="background:var(--vibe-token-css-property);width:75%"></i>
+              <i style="background:var(--vibe-token-heading);width:55%"></i>
+              <i style="background:var(--vibe-action-fg);width:40%"></i>
+            </div>
+
+            <div class="ide-status">
+              <span><span class="vibe-git-modified">● main</span> · UTF-8 · LF · JavaScript</span>
+              <span>Ln 12, Col 4 · Spaces: 2 · <span class="vibe-git-modified">3 M</span> <span class="vibe-git-untracked">1 U</span> <span class="vibe-git-deleted">0 D</span></span>
+            </div>
+          </div>
+
+          <div class="vibe-panel scene-block" style="margin-top:0.85rem">
+            <h2 class="block-title">Token classes</h2>
+            <div class="token-legend">
+              <span class="vibe-token-comment">comment</span>
+              <span class="vibe-token-string">string</span>
+              <span class="vibe-token-keyword">keyword</span>
+              <span class="vibe-token-control">control</span>
+              <span class="vibe-token-function">function-def</span>
+              <span class="vibe-token-function-call">function-call</span>
+              <span class="vibe-token-type">type</span>
+              <span class="vibe-token-type-builtin">type-builtin</span>
+              <span class="vibe-token-number">number</span>
+              <span class="vibe-token-boolean">boolean</span>
+              <span class="vibe-token-variable">variable</span>
+              <span class="vibe-token-parameter">parameter</span>
+              <span class="vibe-token-property">property</span>
+              <span class="vibe-token-constant">constant</span>
+              <span class="vibe-token-operator">operator</span>
+              <span class="vibe-token-punctuation">punctuation</span>
+              <span class="vibe-token-escape">escape</span>
+              <span class="vibe-token-tag">tag</span>
+              <span class="vibe-token-attribute">attribute</span>
+              <span class="vibe-token-jsx-component">jsx-component</span>
+              <span class="vibe-token-css-property">css-property</span>
+              <span class="vibe-token-css-class">css-class</span>
+              <span class="vibe-token-css-id">css-id</span>
+              <span class="vibe-token-css-value">css-value</span>
+              <span class="vibe-token-heading">heading</span>
+              <span class="vibe-token-quote-text">quote-text</span>
+            </div>
+          </div>

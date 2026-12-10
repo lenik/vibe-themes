@@ -1,0 +1,290 @@
+<div class="stats-lab">
+            <header class="stats-head">
+              <div>
+                <p class="stats-kicker">signal · geometry · measure</p>
+                <h1>Statistics</h1>
+                <p class="stats-lead">Tech charts and modern math art — each stroke is a theme token so palette changes read immediately.</p>
+              </div>
+              <div class="stats-toolbar">
+                <button type="button" class="vibe-chip is-active">Live</button>
+                <button type="button" class="vibe-chip">FFT</button>
+                <button type="button" class="vibe-chip">σ</button>
+                <span class="stats-mono vibe-muted">token pigment</span>
+              </div>
+            </header>
+
+            <div class="stats-swatches" aria-label="Theme chart pigments">
+              <span class="stats-swatch" style="--sw:var(--vibe-chart-highlight)"><i></i>chart</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-action-fg)"><i></i>action</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-git-modified)"><i></i>modified</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-git-untracked)"><i></i>untracked</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-git-deleted)"><i></i>deleted</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-quote-glow)"><i></i>quote</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-today-bg)"><i></i>today</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-interval-fg)"><i></i>interval</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-token-number)"><i></i>number</span>
+              <span class="stats-swatch" style="--sw:var(--vibe-token-function-call)"><i></i>fn</span>
+            </div>
+
+            <div class="stats-metrics">
+              <article class="stats-metric vibe-card vibe-shadow">
+                <span class="stats-mono vibe-muted">∫ throughput</span>
+                <strong>128.4k</strong>
+                <span class="stats-delta vibe-git-untracked">+σ 2.1</span>
+                <svg class="stats-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="stats-spark-fill" d="M0,28 10,24 20,26 30,18 40,20 50,12 60,16 70,8 80,14 90,6 100,10 110,4 120,8 V36 H0 Z"></path>
+                  <path class="stats-spark-line" d="M0,28 10,24 20,26 30,18 40,20 50,12 60,16 70,8 80,14 90,6 100,10 110,4 120,8" fill="none"></path>
+                </svg>
+              </article>
+              <article class="stats-metric vibe-card">
+                <span class="stats-mono vibe-muted">∇ latency</span>
+                <strong>14ms</strong>
+                <span class="stats-delta vibe-git-modified">p99 · 41ms</span>
+                <svg class="stats-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="stats-spark-fill is-alt" d="M0,10 12,14 24,8 36,22 48,12 60,28 72,16 84,20 96,9 108,18 120,12 V36 H0 Z"></path>
+                  <path class="stats-spark-line is-alt" d="M0,10 12,14 24,8 36,22 48,12 60,28 72,16 84,20 96,9 108,18 120,12" fill="none"></path>
+                </svg>
+              </article>
+              <article class="stats-metric vibe-card vibe-today">
+                <span class="stats-mono vibe-muted">ρ density</span>
+                <strong>0.73</strong>
+                <span class="stats-delta">todayBg field</span>
+                <svg class="stats-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="stats-spark-fill is-today" d="M0,22 C20,30 30,8 50,14 S80,4 100,18 120,10 120,10 V36 H0 Z"></path>
+                  <path class="stats-spark-line is-today" d="M0,22 C20,30 30,8 50,14 S80,4 100,18 120,10" fill="none"></path>
+                </svg>
+              </article>
+              <article class="stats-metric vibe-card">
+                <span class="stats-mono vibe-muted">χ² fit</span>
+                <strong>0.982</strong>
+                <span class="stats-delta vibe-chart">R² · quoteGlow</span>
+                <svg class="stats-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="stats-spark-fill is-peak" d="M0,30 15,28 30,26 45,22 60,18 75,12 90,10 105,6 120,4 V36 H0 Z"></path>
+                  <path class="stats-spark-line is-peak" d="M0,30 15,28 30,26 45,22 60,18 75,12 90,10 105,6 120,4" fill="none"></path>
+                </svg>
+              </article>
+            </div>
+
+            <div class="stats-grid">
+              <figure class="stats-panel vibe-panel span-7">
+                <figcaption>
+                  <h2>Fourier envelope</h2>
+                  <span class="stats-mono vibe-muted">harmonics · chart / action / modified / quote</span>
+                </figcaption>
+                <svg class="stats-svg" viewBox="0 0 640 220" role="img" aria-label="Fourier waveform chart">
+                  <defs>
+                    <linearGradient id="statsWaveFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--vibe-chart-highlight)" stop-opacity="0.5"></stop>
+                      <stop offset="55%" stop-color="var(--vibe-action-fg)" stop-opacity="0.12"></stop>
+                      <stop offset="100%" stop-color="var(--vibe-quote-glow)" stop-opacity="0"></stop>
+                    </linearGradient>
+                    <linearGradient id="statsWaveStroke" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="var(--vibe-chart-highlight)"></stop>
+                      <stop offset="45%" stop-color="var(--vibe-action-fg)"></stop>
+                      <stop offset="100%" stop-color="var(--vibe-quote-glow)"></stop>
+                    </linearGradient>
+                    <pattern id="statsGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M40 0 H0 V40" fill="none" stroke="var(--vibe-grid)" stroke-width="1"></path>
+                    </pattern>
+                  </defs>
+                  <rect width="640" height="220" fill="url(#statsGrid)" opacity="0.55"></rect>
+                  <line x1="0" y1="110" x2="640" y2="110" stroke="var(--vibe-grid)" stroke-dasharray="4 6"></line>
+                  <path fill="url(#statsWaveFill)" d="M0,140 C40,60 80,180 120,100 S200,40 240,120 320,200 360,90 440,30 480,110 560,170 600,80 640,100 V220 H0 Z"></path>
+                  <path class="stats-stroke-ghost" fill="none" stroke="var(--vibe-git-modified)" stroke-width="1.6" stroke-dasharray="5 7" d="M0,120 C50,90 90,150 140,110 S230,70 280,130 360,160 410,100 500,60 560,120 640,90"></path>
+                  <path fill="none" stroke="var(--vibe-git-untracked)" stroke-width="1.3" stroke-opacity="0.85" d="M0,150 C60,130 100,170 160,140 S260,90 320,130 420,180 480,120 560,100 640,130"></path>
+                  <path class="stats-stroke-main" fill="none" stroke="url(#statsWaveStroke)" stroke-width="2.6" d="M0,140 C40,60 80,180 120,100 S200,40 240,120 320,200 360,90 440,30 480,110 560,170 600,80 640,100"></path>
+                  <g class="stats-dots">
+                    <circle cx="120" cy="100" r="3.5" fill="var(--vibe-chart-highlight)"></circle>
+                    <circle cx="240" cy="120" r="3.5" fill="var(--vibe-action-fg)"></circle>
+                    <circle cx="360" cy="90" r="3.5" fill="var(--vibe-git-modified)"></circle>
+                    <circle cx="480" cy="110" r="3.5" fill="var(--vibe-quote-glow)"></circle>
+                    <circle cx="600" cy="80" r="3.5" fill="var(--vibe-git-untracked)"></circle>
+                  </g>
+                </svg>
+              </figure>
+
+              <figure class="stats-panel vibe-card span-5">
+                <figcaption>
+                  <h2>Polar rose</h2>
+                  <span class="stats-mono vibe-muted">r = a cos(kθ) · petals = tokens</span>
+                </figcaption>
+                <svg class="stats-svg stats-svg--square" viewBox="0 0 260 260" role="img" aria-label="Polar rose">
+                  <defs>
+                    <radialGradient id="statsRoseFill" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="var(--vibe-quote-glow)" stop-opacity="0.55"></stop>
+                      <stop offset="55%" stop-color="var(--vibe-chart-highlight)" stop-opacity="0.28"></stop>
+                      <stop offset="100%" stop-color="var(--vibe-action-fg)" stop-opacity="0.08"></stop>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="130" cy="130" r="108" fill="none" stroke="var(--vibe-grid)"></circle>
+                  <circle cx="130" cy="130" r="72" fill="none" stroke="var(--vibe-interval-fg)" stroke-opacity="0.35" stroke-dasharray="3 5"></circle>
+                  <circle cx="130" cy="130" r="36" fill="none" stroke="var(--vibe-grid)"></circle>
+                  <line x1="22" y1="130" x2="238" y2="130" stroke="var(--vibe-grid)"></line>
+                  <line x1="130" y1="22" x2="130" y2="238" stroke="var(--vibe-grid)"></line>
+                  <path class="stats-rose" fill="url(#statsRoseFill)" stroke="var(--vibe-chart-highlight)" stroke-width="2" d="M130,130
+                       C158,78 208,78 208,130 C208,182 158,182 130,130
+                       C182,158 182,208 130,208 C78,208 78,158 130,130
+                       C102,182 52,182 52,130 C52,78 102,78 130,130
+                       C78,102 78,52 130,52 C182,52 182,102 130,130 Z"></path>
+                  <path fill="none" stroke="var(--vibe-action-fg)" stroke-width="1.6" d="M130,52 C170,70 190,100 190,130"></path>
+                  <path fill="none" stroke="var(--vibe-git-modified)" stroke-width="1.6" d="M190,130 C190,170 160,200 130,208"></path>
+                  <path fill="none" stroke="var(--vibe-git-untracked)" stroke-width="1.6" d="M130,208 C100,200 70,170 70,130"></path>
+                  <path fill="none" stroke="var(--vibe-quote-glow)" stroke-width="1.6" d="M70,130 C70,100 90,70 130,52"></path>
+                  <circle cx="130" cy="130" r="4" fill="var(--vibe-token-number)"></circle>
+                </svg>
+              </figure>
+
+              <figure class="stats-panel vibe-surface span-4">
+                <figcaption>
+                  <h2>Lissajous orbit</h2>
+                  <span class="stats-mono vibe-muted">fn · chart · number</span>
+                </figcaption>
+                <svg class="stats-svg stats-svg--square" viewBox="0 0 240 240" role="img" aria-label="Lissajous curve">
+                  <rect x="12" y="12" width="216" height="216" rx="4" fill="none" stroke="var(--vibe-grid)"></rect>
+                  <path class="stats-orbit" fill="none" stroke="var(--vibe-token-function-call)" stroke-width="2.2" d="M120,40 C180,40 200,80 200,120 C200,180 160,200 120,200 C60,200 40,160 40,120 C40,70 80,50 120,70 C160,90 170,130 150,160 C130,190 90,180 80,140 C70,100 100,80 140,90 C175,98 185,140 160,165"></path>
+                  <path fill="none" stroke="var(--vibe-chart-highlight)" stroke-width="1.4" stroke-opacity="0.85" d="M50,120 C50,70 90,40 140,50 C190,60 200,110 180,150 C160,190 100,195 70,160 C45,130 70,90 120,85"></path>
+                  <path fill="none" stroke="var(--vibe-git-deleted)" stroke-width="1.1" stroke-dasharray="3 5" opacity="0.75" d="M70,70 C110,50 170,60 190,110 C205,150 170,190 120,185 C80,180 55,140 65,100"></path>
+                  <circle class="stats-orbit-dot" cx="160" cy="165" r="5" fill="var(--vibe-token-number)"></circle>
+                  <circle cx="80" cy="140" r="3.5" fill="var(--vibe-git-modified)"></circle>
+                </svg>
+              </figure>
+
+              <figure class="stats-panel vibe-panel span-4">
+                <figcaption>
+                  <h2>Radar spectrum</h2>
+                  <span class="stats-mono vibe-muted">three series · theme triad</span>
+                </figcaption>
+                <svg class="stats-svg stats-svg--square" viewBox="0 0 240 240" role="img" aria-label="Radar chart">
+                  <g fill="none" stroke="var(--vibe-grid)" stroke-width="1">
+                    <polygon points="120,30 198,75 198,165 120,210 42,165 42,75"></polygon>
+                    <polygon points="120,55 178,88 178,152 120,185 62,152 62,88"></polygon>
+                    <polygon points="120,80 158,102 158,138 120,160 82,138 82,102"></polygon>
+                    <line x1="120" y1="120" x2="120" y2="30"></line><line x1="120" y1="120" x2="198" y2="75"></line>
+                    <line x1="120" y1="120" x2="198" y2="165"></line><line x1="120" y1="120" x2="120" y2="210"></line>
+                    <line x1="120" y1="120" x2="42" y2="165"></line><line x1="120" y1="120" x2="42" y2="75"></line>
+                  </g>
+                  <polygon points="120,48 175,95 168,155 120,175 70,148 58,95" fill="var(--vibe-chart-highlight)" fill-opacity="0.26" stroke="var(--vibe-chart-highlight)" stroke-width="2"></polygon>
+                  <polygon points="120,70 155,100 150,145 120,155 88,140 80,105" fill="var(--vibe-action-fg)" fill-opacity="0.16" stroke="var(--vibe-action-fg)" stroke-width="1.5"></polygon>
+                  <polygon points="120,90 145,110 140,135 120,145 100,132 95,112" fill="var(--vibe-git-untracked)" fill-opacity="0.2" stroke="var(--vibe-git-untracked)" stroke-width="1.4"></polygon>
+                  <g fill="var(--vibe-window-fg)" font-size="9" font-family="IBM Plex Mono, monospace" class="stats-axis-labels">
+                    <text x="120" y="22" text-anchor="middle">CPU</text>
+                    <text x="210" y="78">I/O</text>
+                    <text x="210" y="172">RAM</text>
+                    <text x="120" y="228" text-anchor="middle">NET</text>
+                    <text x="28" y="172" text-anchor="end">GPU</text>
+                    <text x="28" y="78" text-anchor="end">DISK</text>
+                  </g>
+                </svg>
+              </figure>
+
+              <figure class="stats-panel vibe-card span-4">
+                <figcaption>
+                  <h2>Arc gauges</h2>
+                  <span class="stats-mono vibe-muted">chart · action · number · quote</span>
+                </figcaption>
+                <div class="stats-gauges">
+                  <svg viewBox="0 0 120 78" aria-label="API gauge 78 percent">
+                    <path d="M10,68 A50,50 0 0 1 110,68" fill="none" stroke="var(--vibe-grid)" stroke-width="8" stroke-linecap="round"></path>
+                    <path d="M10,68 A50,50 0 0 1 98,28" fill="none" stroke="var(--vibe-chart-highlight)" stroke-width="8" stroke-linecap="round"></path>
+                    <text x="60" y="62" text-anchor="middle" class="stats-gauge-val">78%</text>
+                    <text x="60" y="74" text-anchor="middle" class="stats-gauge-lab">API</text>
+                  </svg>
+                  <svg viewBox="0 0 120 78" aria-label="Workers gauge 54 percent">
+                    <path d="M10,68 A50,50 0 0 1 110,68" fill="none" stroke="var(--vibe-grid)" stroke-width="8" stroke-linecap="round"></path>
+                    <path d="M10,68 A50,50 0 0 1 78,20" fill="none" stroke="var(--vibe-action-fg)" stroke-width="8" stroke-linecap="round"></path>
+                    <text x="60" y="62" text-anchor="middle" class="stats-gauge-val">54%</text>
+                    <text x="60" y="74" text-anchor="middle" class="stats-gauge-lab">Workers</text>
+                  </svg>
+                  <svg viewBox="0 0 120 78" aria-label="Storage gauge 63 percent">
+                    <path d="M10,68 A50,50 0 0 1 110,68" fill="none" stroke="var(--vibe-grid)" stroke-width="8" stroke-linecap="round"></path>
+                    <path d="M10,68 A50,50 0 0 1 88,22" fill="none" stroke="var(--vibe-token-number)" stroke-width="8" stroke-linecap="round"></path>
+                    <text x="60" y="62" text-anchor="middle" class="stats-gauge-val">63%</text>
+                    <text x="60" y="74" text-anchor="middle" class="stats-gauge-lab">Store</text>
+                  </svg>
+                  <svg viewBox="0 0 120 78" aria-label="Queue gauge 41 percent">
+                    <path d="M10,68 A50,50 0 0 1 110,68" fill="none" stroke="var(--vibe-grid)" stroke-width="8" stroke-linecap="round"></path>
+                    <path d="M10,68 A50,50 0 0 1 62,22" fill="none" stroke="var(--vibe-quote-glow)" stroke-width="8" stroke-linecap="round"></path>
+                    <text x="60" y="62" text-anchor="middle" class="stats-gauge-val">41%</text>
+                    <text x="60" y="74" text-anchor="middle" class="stats-gauge-lab">Queue</text>
+                  </svg>
+                </div>
+              </figure>
+
+              <figure class="stats-panel vibe-panel span-5">
+                <figcaption>
+                  <h2>Field heatmap</h2>
+                  <span class="stats-mono vibe-muted">banded pigments · interval → deleted</span>
+                </figcaption>
+                <div class="stats-heat" aria-hidden="true">
+                  <i style="--o:.18"></i><i style="--o:.32"></i><i style="--o:.48"></i><i style="--o:.28"></i><i style="--o:.62"></i><i style="--o:.4"></i><i style="--o:.22"></i><i style="--o:.55"></i>
+                  <i style="--o:.35"></i><i style="--o:.7"></i><i style="--o:.85"></i><i style="--o:.5"></i><i style="--o:.38"></i><i style="--o:.92"></i><i style="--o:.6"></i><i style="--o:.3"></i>
+                  <i style="--o:.25"></i><i style="--o:.45"></i><i style="--o:.58"></i><i style="--o:.78"></i><i style="--o:.95"></i><i style="--o:.72"></i><i style="--o:.42"></i><i style="--o:.2"></i>
+                  <i style="--o:.4"></i><i style="--o:.55"></i><i style="--o:.33"></i><i style="--o:.48"></i><i style="--o:.68"></i><i style="--o:.88"></i><i style="--o:.75"></i><i style="--o:.5"></i>
+                  <i style="--o:.22"></i><i style="--o:.3"></i><i style="--o:.52"></i><i style="--o:.65"></i><i style="--o:.42"></i><i style="--o:.58"></i><i style="--o:.8"></i><i style="--o:.35"></i>
+                  <i style="--o:.15"></i><i style="--o:.28"></i><i style="--o:.4"></i><i style="--o:.55"></i><i style="--o:.7"></i><i style="--o:.45"></i><i style="--o:.32"></i><i style="--o:.25"></i>
+                </div>
+                <div class="stats-heat-legend">
+                  <span class="vibe-badge vibe-badge--interval">interval</span>
+                  <span class="vibe-badge vibe-badge--today">today</span>
+                  <span class="vibe-badge vibe-badge--action">action</span>
+                  <span class="vibe-badge vibe-badge--modified">mod</span>
+                  <span class="vibe-badge vibe-badge--untracked">new</span>
+                </div>
+              </figure>
+
+              <figure class="stats-panel vibe-surface span-7">
+                <figcaption>
+                  <h2>Scatter constellation</h2>
+                  <span class="stats-mono vibe-muted">clusters · chart / action / git / quote</span>
+                </figcaption>
+                <svg class="stats-svg" viewBox="0 0 560 200" role="img" aria-label="Scatter plot with trend">
+                  <defs>
+                    <pattern id="statsDotsGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r="0.8" fill="var(--vibe-grid)"></circle>
+                    </pattern>
+                    <linearGradient id="statsTrend" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0%" stop-color="var(--vibe-interval-fg)"></stop>
+                      <stop offset="50%" stop-color="var(--vibe-action-fg)"></stop>
+                      <stop offset="100%" stop-color="var(--vibe-quote-glow)"></stop>
+                    </linearGradient>
+                  </defs>
+                  <rect width="560" height="200" fill="url(#statsDotsGrid)"></rect>
+                  <line x1="36" y1="172" x2="540" y2="28" stroke="url(#statsTrend)" stroke-width="2" stroke-dasharray="6 5"></line>
+                  <g fill="var(--vibe-chart-highlight)">
+                    <circle cx="60" cy="150" r="4"></circle><circle cx="95" cy="138" r="3.5"></circle><circle cx="130" cy="145" r="5"></circle>
+                    <circle cx="165" cy="118" r="4"></circle><circle cx="200" cy="125" r="3"></circle>
+                  </g>
+                  <g fill="var(--vibe-action-fg)">
+                    <circle cx="235" cy="98" r="4.5"></circle><circle cx="270" cy="108" r="3.5"></circle><circle cx="305" cy="82" r="5"></circle>
+                    <circle cx="340" cy="90" r="3"></circle>
+                  </g>
+                  <g fill="var(--vibe-git-modified)">
+                    <circle cx="375" cy="68" r="4"></circle><circle cx="410" cy="74" r="5.5"></circle><circle cx="445" cy="52" r="3.5"></circle>
+                  </g>
+                  <g fill="var(--vibe-git-untracked)">
+                    <circle cx="480" cy="58" r="4"></circle><circle cx="515" cy="40" r="5"></circle>
+                  </g>
+                  <g fill="var(--vibe-quote-glow)">
+                    <circle cx="110" cy="160" r="3.5"></circle><circle cx="250" cy="70" r="3.5"></circle><circle cx="390" cy="95" r="3.5"></circle>
+                  </g>
+                  <g fill="var(--vibe-git-deleted)" opacity="0.9">
+                    <circle cx="180" cy="155" r="3"></circle><circle cx="420" cy="120" r="3"></circle><circle cx="500" cy="30" r="3.5"></circle>
+                  </g>
+                </svg>
+              </figure>
+
+              <aside class="stats-formula vibe-quote vibe-shadow span-12">
+                <p>
+                  <span class="stats-mono">f(θ) = a·cos(kθ)</span>
+                  <span class="stats-formula-sep">·</span>
+                  painted with
+                  <code class="stats-mono">chart</code>
+                  <code class="stats-mono">action</code>
+                  <code class="stats-mono">git-*</code>
+                  <code class="stats-mono">quoteGlow</code>
+                  <code class="stats-mono">today / interval</code>
+                  <code class="stats-mono">token-*</code>
+                </p>
+              </aside>
+            </div>
+          </div>

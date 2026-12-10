@@ -1,0 +1,163 @@
+:root {
+  --lab-chrome: 2.75rem;
+  font-family: Outfit, "Segoe UI", system-ui, sans-serif;
+  color: #1a1410;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3efe8;
+  padding-top: var(--lab-chrome);
+}
+
+.lab-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: var(--lab-chrome);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.lab-bar a {
+  margin-left: auto;
+  color: inherit;
+}
+
+.lab-runway {
+  min-height: 70vh;
+  padding: 4rem 1.5rem;
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  background: #ebe4da;
+}
+
+.lab-runway--after {
+  background: #dfe3ea;
+}
+
+.lab-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.lab-runway h1,
+.lab-block h1,
+.lab-gallery-head h2 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lab-pin {
+  position: relative;
+}
+
+.lab-block {
+  min-height: 70vh;
+  padding: 4rem 1.5rem;
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+}
+
+.lab-block--a {
+  background: #e8a598;
+}
+
+.lab-block--b {
+  background: #7db7b0;
+}
+
+/* ~50vh gallery sitting between real context blocks */
+.lab-gallery {
+  width: min(920px, calc(100% - 2rem));
+  margin: 1.25rem auto;
+  height: min(50vh, 28rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.lab-gallery.is-locked {
+  outline: 2px solid #c45;
+}
+
+.lab-gallery-head {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.lab-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.65rem;
+}
+
+.lab-shift {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  will-change: transform;
+}
+
+.lab-shift article {
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  display: grid;
+  place-items: end start;
+  padding: 0.65rem;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 45%),
+    linear-gradient(135deg, #6b5b7a, #c45 60%, #e8a598);
+}
+
+.lab-hud {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 30;
+  max-width: 20rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(20, 16, 12, 0.88);
+  color: #f7f1ea;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.lab-hud em {
+  font-style: normal;
+  opacity: 0.75;
+}
+
+.lab-hud .ok {
+  color: #8dffb0;
+}
+
+.lab-hud .fail {
+  color: #ff8d8d;
+}

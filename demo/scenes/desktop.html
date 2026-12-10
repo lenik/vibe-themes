@@ -1,0 +1,180 @@
+<header class="scene-head">
+            <div>
+              <h1>Shell App</h1>
+              <p>Classic desktop chrome: menubar, sidebar, work desk, daily checklist, activity log, docs shelf.</p>
+            </div>
+            <div class="row">
+              <span class="vibe-badge vibe-badge--today">Sprint 12</span>
+              <span class="vibe-badge vibe-badge--interval">Team North</span>
+            </div>
+          </header>
+
+          <div class="app-frame vibe-shadow">
+            <div class="app-menubar">
+              <strong>Northwind Desk</strong>
+              <a href="#">File</a><a href="#">Edit</a><a href="#">View</a><a href="#">Tools</a><a href="#">Help</a>
+              <span style="flex:1"></span>
+              <span class="vibe-prompt" style="padding:0.2rem 0.55rem;border-radius:6px;font-size:0.8rem">Search people, docs, tasks…</span>
+              <span class="vibe-badge vibe-badge--action">5 due</span>
+            </div>
+            <aside class="app-side">
+              <div class="app-side-label">Workspace</div>
+              <a class="app-nav-link is-active" href="#">Work desk <span class="vibe-badge vibe-badge--today">live</span></a>
+              <a class="app-nav-link" href="#">Daily tasks <span class="vibe-badge vibe-badge--modified">4</span></a>
+              <a class="app-nav-link" href="#">Activity log</a>
+              <a class="app-nav-link" href="#">Briefing</a>
+              <div class="app-side-label">Library</div>
+              <a class="app-nav-link" href="#">Documents <span class="vibe-badge vibe-badge--untracked">12</span></a>
+              <a class="app-nav-link" href="#">Meetings</a>
+              <a class="app-nav-link" href="#">Archives</a>
+              <div class="app-side-label">People</div>
+              <a class="app-nav-link" href="#"><span class="desk-dot" style="background:var(--vibe-quote-glow)"></span> Ada L.</a>
+              <a class="app-nav-link is-active" href="#"><span class="desk-dot" style="background:var(--vibe-action-fg)"></span> Mei Chen</a>
+              <a class="app-nav-link" href="#"><span class="desk-dot" style="background:var(--vibe-git-modified)"></span> Sam Ortiz</a>
+              <a class="app-nav-link" href="#"><span class="desk-dot" style="background:var(--vibe-interval-fg)"></span> Rio Park</a>
+              <a class="app-nav-link" href="#"><span class="desk-dot" style="background:var(--vibe-git-untracked)"></span> Jon Hale</a>
+              <a class="app-nav-link" href="#"><span class="desk-dot" style="background:var(--vibe-chart-highlight)"></span> Nora V.</a>
+            </aside>
+            <div class="app-body">
+              <div class="breadcrumb">Desk / People / <strong>Mei Chen</strong> / Sprint 12</div>
+
+              <div class="desk-hero vibe-prompt">
+                <div class="desk-avatar vibe-card" aria-hidden="true">MC</div>
+                <div>
+                  <div class="row" style="justify-content:space-between;align-items:flex-start">
+                    <div>
+                      <h2 style="margin:0 0 0.2rem;font-size:1.25rem">Mei Chen <span class="vibe-badge vibe-badge--interval">Designer</span></h2>
+                      <p class="vibe-muted" style="margin:0">Owns shell polish &amp; docs · Color Rhetoric channel · Quiet Forms squad.</p>
+                    </div>
+                    <div class="actions">
+                      <button type="button" class="vibe-btn vibe-btn--primary">Log hour</button>
+                      <button type="button" class="vibe-btn">Open profile</button>
+                      <button type="button" class="vibe-btn vibe-btn--ghost">Message</button>
+                    </div>
+                  </div>
+                  <div class="row" style="margin-top:0.65rem">
+                    <div class="vibe-rating">
+                      <span class="vibe-rating__label">Focus score</span>
+                      <span class="vibe-rating__track">
+                        <i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark"></i>
+                      </span>
+                    </div>
+                    <span class="vibe-chip is-active">On duty</span>
+                    <span class="vibe-chip">Remote</span>
+                    <span class="vibe-badge vibe-badge--today">Review Fri</span>
+                    <span class="vibe-muted">Manager: J. Ink</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scene-grid scene-grid--12">
+                <article class="vibe-card scene-block span-4">
+                  <h2 class="block-title">Today’s tasks <span class="vibe-badge vibe-badge--today">Mar 9</span></h2>
+                  <ul class="desk-tasks vibe-list-fg">
+                    <li class="is-done"><label><input type="checkbox" checked=""> Re-read <em>Desk Handbook</em> §3</label><span class="vibe-badge vibe-badge--interval">45m</span></li>
+                    <li><label><input type="checkbox"> Annotate shell samples</label><span class="vibe-badge vibe-badge--modified">lab</span></li>
+                    <li><label><input type="checkbox"> Drill review: contrast pairs</label><span class="vibe-badge vibe-badge--action">review</span></li>
+                    <li><label><input type="checkbox"> Doc hold: <em>Letters Pack</em></label><span class="vibe-badge vibe-badge--untracked">docs</span></li>
+                    <li class="is-blocked"><label><input type="checkbox" disabled=""> Peer review (waiting Sam)</label><span class="vibe-badge vibe-badge--deleted">blocked</span></li>
+                  </ul>
+                  <div class="actions" style="margin-top:0.75rem">
+                    <button type="button" class="vibe-btn vibe-btn--primary">Start next</button>
+                    <button type="button" class="vibe-btn vibe-btn--ghost">Reschedule</button>
+                  </div>
+                </article>
+
+                <article class="vibe-surface scene-block span-8">
+                  <h2 class="block-title">Activity log <span class="vibe-muted" style="font-weight:400">last 7 sessions</span></h2>
+                  <table class="vibe-table vibe-table--dense">
+                    <thead>
+                      <tr><th>When</th><th>Focus</th><th>Hours</th><th>Mode</th><th>Outcome</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr class="vibe-today"><td>Today 09:20</td><td>Warm shell vs. ink weight</td><td>1.5</td><td><span class="vibe-chip">desk</span></td><td><span class="vibe-badge vibe-badge--today">In progress</span></td></tr>
+                      <tr class="vibe-selected"><td>Yesterday</td><td>Quote glow for diary margins</td><td>2.0</td><td><span class="vibe-chip is-active">sync</span></td><td><span class="vibe-badge vibe-badge--action">Passed</span></td></tr>
+                      <tr><td>Mar 7</td><td>Night reading pass</td><td>1.0</td><td><span class="vibe-chip">solo</span></td><td><span class="vibe-git-modified">Needs rewrite</span></td></tr>
+                      <tr><td>Mar 6</td><td>Docs: stationery history</td><td>2.5</td><td><span class="vibe-chip">library</span></td><td><span class="vibe-badge vibe-badge--untracked">Notes filed</span></td></tr>
+                      <tr><td>Mar 5</td><td>Mock review — distractors</td><td>1.2</td><td><span class="vibe-chip">review</span></td><td><span class="vibe-badge vibe-badge--deleted">Retake</span></td></tr>
+                      <tr><td>Mar 4</td><td>Compare Mei ↔ Nora</td><td>0.8</td><td><span class="vibe-chip">peer</span></td><td><span class="vibe-badge vibe-badge--interval">Logged</span></td></tr>
+                    </tbody>
+                    <tfoot>
+                      <tr><td colspan="2">Week total</td><td colspan="3">9.0 h · target 10 h</td></tr>
+                    </tfoot>
+                  </table>
+                </article>
+
+                <article class="vibe-panel scene-block span-5">
+                  <h2 class="block-title">Briefing pack <span class="vibe-badge vibe-badge--action">Friday</span></h2>
+                  <div class="stack">
+                    <div class="notif"><i class="notif-dot"></i><div><strong>Soft-contrast pairs</strong><div class="vibe-muted">Shell ↔ ink · 12 flash cards</div></div></div>
+                    <div class="notif"><i class="notif-dot" style="background:var(--vibe-git-modified)"></i><div><strong>Night reading keys</strong><div class="vibe-muted">Umber shadow · honey-gold</div></div></div>
+                    <div class="notif"><i class="notif-dot" style="background:var(--vibe-quote-glow)"></i><div><strong>Quote etiquette</strong><div class="vibe-muted">quoteGlow vs. interval</div></div></div>
+                  </div>
+                  <div class="row" style="margin-top:0.75rem">
+                    <button type="button" class="vibe-btn vibe-btn--primary">Open packet</button>
+                    <button type="button" class="vibe-btn">Print</button>
+                  </div>
+                  <blockquote class="vibe-quote" style="margin:0.85rem 0 0;font-size:0.88rem">
+                    A good desk review is quiet paper with ink that still sings.
+                    <cite>— Brief · J. Ink</cite>
+                  </blockquote>
+                </article>
+
+                <article class="vibe-card scene-block span-7">
+                  <h2 class="block-title">Document shelf <span class="vibe-badge vibe-badge--untracked">Shared</span></h2>
+                  <div class="lib-grid">
+                    <div class="lib-item vibe-surface">
+                      <span class="vibe-weekday">Doc</span>
+                      <strong>Letters Pack</strong>
+                      <span class="vibe-muted">Epistolary drafts · due Mar 12</span>
+                      <span class="vibe-badge vibe-badge--today">Ready</span>
+                    </div>
+                    <div class="lib-item vibe-surface">
+                      <span class="vibe-weekday">Doc</span>
+                      <strong>Desk Handbook</strong>
+                      <span class="vibe-muted">Core text · §1–4 annotated</span>
+                      <span class="vibe-badge vibe-badge--interval">Checked out</span>
+                    </div>
+                    <div class="lib-item vibe-surface">
+                      <span class="vibe-weekday">Ref</span>
+                      <strong>Quiet Forms atlas</strong>
+                      <span class="vibe-muted">Light/dark pair plates</span>
+                      <span class="vibe-badge vibe-badge--action">Reserve</span>
+                    </div>
+                    <div class="lib-item vibe-surface">
+                      <span class="vibe-weekday">Media</span>
+                      <strong>Sync tape · Mei vs Nora</strong>
+                      <span class="vibe-muted">48 min · booth 3</span>
+                      <span class="vibe-badge vibe-badge--modified">Queued</span>
+                    </div>
+                  </div>
+                  <div class="vibe-prompt" style="margin-top:0.75rem;padding:0.45rem 0.65rem;border-radius:6px;display:flex;gap:0.5rem;align-items:center">
+                    <span class="vibe-muted">Catalog</span>
+                    <input class="vibe-input" style="flex:1;border:0;background:transparent" placeholder="Search documents…" value="stationery">
+                    <button type="button" class="vibe-btn vibe-btn--ghost">Go</button>
+                  </div>
+                </article>
+
+                <article class="vibe-interval scene-block span-12">
+                  <h2 class="block-title" style="color:inherit">Team snapshot</h2>
+                  <table class="vibe-table vibe-table--dense">
+                    <thead>
+                      <tr><th>Person</th><th>Lead</th><th>Today</th><th>Week hrs</th><th>Review</th><th>Docs</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Ada L.</td><td>Mist</td><td>Breathing drills</td><td>7.5</td><td>Wed</td><td>2</td><td><span class="vibe-badge vibe-badge--interval">Steady</span></td></tr>
+                      <tr class="vibe-selected"><td>Mei Chen</td><td>Ink</td><td>Contrast lab</td><td>9.0</td><td>Fri</td><td>3</td><td><span class="vibe-badge vibe-badge--action">Focus</span></td></tr>
+                      <tr><td>Sam Ortiz</td><td>Sun</td><td>Critique pass</td><td>6.0</td><td>Thu</td><td>1</td><td><span class="vibe-badge vibe-badge--modified">Rework</span></td></tr>
+                      <tr class="vibe-today"><td>Rio Park</td><td>Field</td><td>Practical drill</td><td>8.2</td><td>Today</td><td>0</td><td><span class="vibe-badge vibe-badge--today">Review day</span></td></tr>
+                      <tr><td>Jon Hale</td><td>Dawn</td><td>Morning lift</td><td>10.1</td><td>Mon</td><td>4</td><td><span class="vibe-git-untracked">Ahead</span></td></tr>
+                      <tr><td>Nora V.</td><td>Orchid</td><td>Evening seminar</td><td>5.4</td><td>Fri</td><td>—</td><td><span class="vibe-badge vibe-badge--deleted">Away</span></td></tr>
+                    </tbody>
+                  </table>
+                </article>
+              </div>
+            </div>
+            <footer class="app-footer vibe-footer">
+              <span>Northwind Desk · docs open until 22:00</span>
+              <span>Mei Chen · <span class="vibe-git-modified">2 tasks open</span> · <span class="vibe-git-untracked">1 new doc</span> · <span class="vibe-git-deleted">0 overdue</span></span>
+            </footer>
+          </div>

@@ -23,7 +23,7 @@ pnpm --filter vibe-themes-demo start
 
 Portal “atmosphere” galleries (Personas / Library) use **GSAP ScrollTrigger**: the **window scrollbar** pins the 1.5-row frame at mid-viewport and scrubs the grid; the rest of the page stays put until the scrub finishes.
 
-Moon icon (bottom-right): **Minor → Vibe → Country**, lights then darks. Hover a theme to preview; click to keep.
+Moon icon (bottom-right): **Persona → Vibe → Country**, lights then darks. Hover a theme to preview; click to keep.
 
 ## Scenarios
 

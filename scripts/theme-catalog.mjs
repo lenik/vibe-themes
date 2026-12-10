@@ -1,206 +1,206 @@
 /**
  * Theme registry synced from worldman SOP catalog.tsv.
- * Ordered by group: minor → vibe → country.
+ * Ordered by group: persona → vibe → country.
  */
 export const themeCatalog = [
   {
     "id": "innocent",
     "label": "Innocent",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Innocent",
     "paletteKey": "innocent",
-    "file": "minor/innocent-color-theme.json",
+    "file": "persona/innocent-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-innocent",
     "label": "Dark Innocent",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Innocent",
     "paletteKey": "darkInnocent",
-    "file": "minor/dark-innocent-color-theme.json",
+    "file": "persona/dark-innocent-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-maiden",
     "label": "Light Maiden",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Maiden",
     "paletteKey": "maiden",
-    "file": "minor/light-maiden-color-theme.json",
+    "file": "persona/light-maiden-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-maiden",
     "label": "Dark Maiden",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Maiden",
     "paletteKey": "darkMaiden",
-    "file": "minor/dark-maiden-color-theme.json",
+    "file": "persona/dark-maiden-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-lgbtq",
     "label": "Light LGBTQ",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "LGBTQ",
     "paletteKey": "lgbtq",
-    "file": "minor/light-lgbtq-color-theme.json",
+    "file": "persona/light-lgbtq-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-lgbtq",
     "label": "Dark LGBTQ",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "LGBTQ",
     "paletteKey": "darkLgbtq",
-    "file": "minor/dark-lgbtq-color-theme.json",
+    "file": "persona/dark-lgbtq-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-lesbian",
     "label": "Light Lesbian",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Lesbian",
     "paletteKey": "lesbian",
-    "file": "minor/light-lesbian-color-theme.json",
+    "file": "persona/light-lesbian-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-lesbian",
     "label": "Dark Lesbian",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Lesbian",
     "paletteKey": "darkLesbian",
-    "file": "minor/dark-lesbian-color-theme.json",
+    "file": "persona/dark-lesbian-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-lady",
     "label": "Light Lady",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Lady",
     "paletteKey": "lady",
-    "file": "minor/light-lady-color-theme.json",
+    "file": "persona/light-lady-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-lady",
     "label": "Dark Lady",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Lady",
     "paletteKey": "darkLady",
-    "file": "minor/dark-lady-color-theme.json",
+    "file": "persona/dark-lady-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-gal",
     "label": "Light Gal",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Gal",
     "paletteKey": "gal",
-    "file": "minor/light-gal-color-theme.json",
+    "file": "persona/light-gal-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-gal",
     "label": "Dark Gal",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Gal",
     "paletteKey": "darkGal",
-    "file": "minor/dark-gal-color-theme.json",
+    "file": "persona/dark-gal-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-tomboy",
     "label": "Light Tomboy",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Tomboy",
     "paletteKey": "tomboy",
-    "file": "minor/light-tomboy-color-theme.json",
+    "file": "persona/light-tomboy-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-tomboy",
     "label": "Dark Tomboy",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Tomboy",
     "paletteKey": "darkTomboy",
-    "file": "minor/dark-tomboy-color-theme.json",
+    "file": "persona/dark-tomboy-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-gym-bro",
     "label": "Light Gym Bro",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Gym-Bro",
     "paletteKey": "gymBro",
-    "file": "minor/light-gym-bro-color-theme.json",
+    "file": "persona/light-gym-bro-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-gym-bro",
     "label": "Dark Gym Bro",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Gym-Bro",
     "paletteKey": "darkGymBro",
-    "file": "minor/dark-gym-bro-color-theme.json",
+    "file": "persona/dark-gym-bro-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-femboy",
     "label": "Light Femboy",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Femboy",
     "paletteKey": "femboy",
-    "file": "minor/light-femboy-color-theme.json",
+    "file": "persona/light-femboy-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-femboy",
     "label": "Dark Femboy",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Femboy",
     "paletteKey": "darkFemboy",
-    "file": "minor/dark-femboy-color-theme.json",
+    "file": "persona/dark-femboy-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
     "id": "light-moe-girl",
     "label": "Light Moe Girl",
     "type": "light",
-    "group": "minor",
+    "group": "persona",
     "family": "Moe-Girl",
     "paletteKey": "moeGirl",
-    "file": "minor/light-moe-girl-color-theme.json",
+    "file": "persona/light-moe-girl-color-theme.json",
     "uiTheme": "vs"
   },
   {
     "id": "dark-moe-girl",
     "label": "Dark Moe Girl",
     "type": "dark",
-    "group": "minor",
+    "group": "persona",
     "family": "Moe-Girl",
     "paletteKey": "darkMoeGirl",
-    "file": "minor/dark-moe-girl-color-theme.json",
+    "file": "persona/dark-moe-girl-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
@@ -1126,4 +1126,4 @@ export const themeCatalog = [
 ];
 
 /** @type {readonly string[]} */
-export const themeGroups = ["minor","vibe","country"];
+export const themeGroups = ["persona","vibe","country"];

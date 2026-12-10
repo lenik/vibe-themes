@@ -4,17 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
-### Added
-
-- Web guideline: corner theme switcher, CSS variables (`--vibe-*`), `vibe-themes/web` API (`WEB_GUIDELINE`, `getWebGuidelineMarkdown`, `createThemeSwitcher`, `applyWebTheme`).
-- `demo/` multi-scenario web demo (controls, portal, editor, preferences, ERP, dashboard).
+## [1.0.14] — 2026-12-10
 
 ### Changed
 
-- Renamed product from **Minor Themes** / `minor-themes` to **Vibe Themes** / `vibe-themes`.
-- Split into a reusable Node library (`vibe-themes`) and VS Code extension (`app/vscode` → `vibe-themes-vscode`).
-- Moved editor packs from `apps/` to `app/`; added Vim and GTK generators.
-- Eclipse / IntelliJ bundle IDs now use `com.lenik.vibe.themes` / `com.lenik.vibe-themes`.
+- Renamed theme group **Minor** → **Persona** end-to-end (`themes/persona/`, catalog `group: "persona"`, switcher label, docs, portal “Academy of Personas”). Worldman sync still reads upstream `minor/` and maps it locally.
+- Persona Study demo portal: editorial scroll order, modular `scenes/portal/*`, GSAP atmosphere pins, Trusted Publishing workflow for `lenik/vibe-themes`.
 
 ## [1.0.10] — 2026-09-10
 
@@ -24,10 +19,10 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-- Reorganized themes into **Minor / Vibe / Country** groups end-to-end:
-  - Generated JSON under `themes/{minor,vibe,country}/`
+- Reorganized themes into **Persona / Vibe / Country** groups end-to-end:
+  - Generated JSON under `themes/{persona,vibe,country}/`
   - Token palettes split into `*-token-palettes.mjs` per group
-  - Manifest and `theme-catalog.mjs` ordered minor → vibe → country
+  - Manifest and `theme-catalog.mjs` ordered persona → vibe → country
 - README (EN/ZH) documents the three-group layout.
 
 All notable changes to this extension are documented in this file.
@@ -37,14 +32,14 @@ All notable changes to this extension are documented in this file.
 ### Added
 
 - Synced full palette set from worldman SOP `themes/` (UI + syntax tokens): **112** registered themes.
-- Minor: **Lady**, **Gal**, **Tomboy**, **Gym Bro**, **Femboy**, **Moe Girl** (light/dark).
+- Persona: **Lady**, **Gal**, **Tomboy**, **Gym Bro**, **Femboy**, **Moe Girl** (light/dark).
 - Vibe: **Liaozhai**, **Game of Thrones**, plus **Aroma**.
 - Country: expanded from 15 to **39** regions (France, Korea, Arab, Bengal, Hebrew, Swahili, …), each light/dark.
 - `pnpm run sync` → `scripts/sync-from-worldman.mjs` to re-pull palettes from the SOP path.
 
 ### Changed
 
-- Workbench palettes live in `scripts/minor-ui-palettes.mjs`, `vibe-ui-palettes.mjs`, and `country-palettes.mjs` (no longer inlined in `generate-themes.mjs`).
+- Workbench palettes live in `scripts/persona-ui-palettes.mjs`, `vibe-ui-palettes.mjs`, and `country-palettes.mjs` (no longer inlined in `generate-themes.mjs`).
 - Theme registry driven by `scripts/theme-catalog.mjs` (from worldman `catalog.tsv`).
 - README theme guides (English and Chinese) regenerated from SOP catalog prose.
 - Contrast-tuned foregrounds from worldman (e.g. near-black / near-white body text where SOP updated them).

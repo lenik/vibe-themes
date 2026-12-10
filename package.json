@@ -1,7 +1,7 @@
 {
   "name": "vibe-themes",
-  "version": "1.0.13",
-  "description": "Shared color themes in three groups: Minor (persona), Vibe (atmosphere), and Country (cultural palettes).",
+  "version": "1.0.14",
+  "description": "Shared color themes in three groups: Persona, Vibe (atmosphere), and Country (cultural palettes).",
   "type": "module",
   "main": "./src/index.mjs",
   "exports": {

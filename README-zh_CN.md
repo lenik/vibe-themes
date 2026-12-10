@@ -1,6 +1,6 @@
 # Vibe Themes
 
-共享配色主题，按三组组织：**Minor**（人物／气质外壳）、**Vibe**（影视、终端与氛围）、**Country**（各国传统文化色）。
+共享配色主题，按三组组织：**Persona**（人物／气质外壳）、**Vibe**（影视、终端与氛围）、**Country**（各国传统文化色）。
 
 本仓库为 **pnpm workspace**：
 
@@ -13,9 +13,9 @@
 
 ## 主题说明
 
-各主题色板位于 `scripts/`（从 worldman SOP themes 目录回吸同步），与 [UiTheme](https://github.com/lenik) 项目共用。浅色/深色成对主题为 **各自独立手写** 的 palette，并非由彼此推导。生成的主题 JSON 在 `themes/{minor,vibe,country}/`；扩展清单按同一分组顺序注册。
+各主题色板位于 `scripts/`（从 worldman SOP themes 目录回吸同步），与 [UiTheme](https://github.com/lenik) 项目共用。浅色/深色成对主题为 **各自独立手写** 的 palette，并非由彼此推导。生成的主题 JSON 在 `themes/{persona,vibe,country}/`；扩展清单按同一分组顺序注册。
 
-## Minor
+## Persona
 
 柔和人物气质与身份外壳 — 粉彩、骄傲旗帜点缀、角色情绪。
 
@@ -248,7 +248,7 @@ const { ui, tokens, isDark } = resolveThemeColors(entry);
 
 ## Web 指南
 
-屏幕角落的**主题切换图标**；点击后按 **Minor → Vibe → Country** 分组列出，组内先浅色后深色。界面用 `--vibe-*` CSS 变量驱动。
+屏幕角落的**主题切换图标**；点击后按 **Persona → Vibe → Country** 分组列出，组内先浅色后深色。界面用 `--vibe-*` CSS 变量驱动。
 
 ```js
 import {

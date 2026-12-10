@@ -10,7 +10,7 @@ import { dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildTokenColorRules, tokenPalettes } from "./token-palettes.mjs";
 import { countryPalettes } from "./country-palettes.mjs";
-import { uiPalettes as minorUi } from "./minor-ui-palettes.mjs";
+import { uiPalettes as personaUi } from "./persona-ui-palettes.mjs";
 import { uiPalettes as vibeUi } from "./vibe-ui-palettes.mjs";
 import { themeCatalog, themeGroups } from "./theme-catalog.mjs";
 import {
@@ -27,7 +27,7 @@ const themesDir = join(__dirname, "..", "themes");
 
 /** @type {Record<string, RawPalette>} */
 const palettes = {
-  ...minorUi,
+  ...personaUi,
   ...vibeUi,
   ...countryPalettes,
 };

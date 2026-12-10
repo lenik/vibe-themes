@@ -1,9 +1,9 @@
 {
   "name": "vibe-themes-vscode",
   "displayName": "Vibe Themes",
-  "description": "VS Code color themes in three groups: Minor (persona), Vibe (atmosphere), and Country (cultural palettes).",
+  "description": "VS Code color themes in three groups: Persona, Vibe (atmosphere), and Country (cultural palettes).",
   "icon": "assets/image-512.png",
-  "version": "1.0.10",
+  "version": "1.0.14",
   "publisher": "Lenik",
   "license": "GPL",
   "repository": {
@@ -21,102 +21,102 @@
       {
         "label": "Innocent",
         "uiTheme": "vs",
-        "path": "./themes/minor/innocent-color-theme.json"
+        "path": "./themes/persona/innocent-color-theme.json"
       },
       {
         "label": "Dark Innocent",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-innocent-color-theme.json"
+        "path": "./themes/persona/dark-innocent-color-theme.json"
       },
       {
         "label": "Light Maiden",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-maiden-color-theme.json"
+        "path": "./themes/persona/light-maiden-color-theme.json"
       },
       {
         "label": "Dark Maiden",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-maiden-color-theme.json"
+        "path": "./themes/persona/dark-maiden-color-theme.json"
       },
       {
         "label": "Light LGBTQ",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-lgbtq-color-theme.json"
+        "path": "./themes/persona/light-lgbtq-color-theme.json"
       },
       {
         "label": "Dark LGBTQ",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-lgbtq-color-theme.json"
+        "path": "./themes/persona/dark-lgbtq-color-theme.json"
       },
       {
         "label": "Light Lesbian",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-lesbian-color-theme.json"
+        "path": "./themes/persona/light-lesbian-color-theme.json"
       },
       {
         "label": "Dark Lesbian",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-lesbian-color-theme.json"
+        "path": "./themes/persona/dark-lesbian-color-theme.json"
       },
       {
         "label": "Light Lady",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-lady-color-theme.json"
+        "path": "./themes/persona/light-lady-color-theme.json"
       },
       {
         "label": "Dark Lady",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-lady-color-theme.json"
+        "path": "./themes/persona/dark-lady-color-theme.json"
       },
       {
         "label": "Light Gal",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-gal-color-theme.json"
+        "path": "./themes/persona/light-gal-color-theme.json"
       },
       {
         "label": "Dark Gal",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-gal-color-theme.json"
+        "path": "./themes/persona/dark-gal-color-theme.json"
       },
       {
         "label": "Light Tomboy",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-tomboy-color-theme.json"
+        "path": "./themes/persona/light-tomboy-color-theme.json"
       },
       {
         "label": "Dark Tomboy",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-tomboy-color-theme.json"
+        "path": "./themes/persona/dark-tomboy-color-theme.json"
       },
       {
         "label": "Light Gym Bro",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-gym-bro-color-theme.json"
+        "path": "./themes/persona/light-gym-bro-color-theme.json"
       },
       {
         "label": "Dark Gym Bro",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-gym-bro-color-theme.json"
+        "path": "./themes/persona/dark-gym-bro-color-theme.json"
       },
       {
         "label": "Light Femboy",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-femboy-color-theme.json"
+        "path": "./themes/persona/light-femboy-color-theme.json"
       },
       {
         "label": "Dark Femboy",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-femboy-color-theme.json"
+        "path": "./themes/persona/dark-femboy-color-theme.json"
       },
       {
         "label": "Light Moe Girl",
         "uiTheme": "vs",
-        "path": "./themes/minor/light-moe-girl-color-theme.json"
+        "path": "./themes/persona/light-moe-girl-color-theme.json"
       },
       {
         "label": "Dark Moe Girl",
         "uiTheme": "vs-dark",
-        "path": "./themes/minor/dark-moe-girl-color-theme.json"
+        "path": "./themes/persona/dark-moe-girl-color-theme.json"
       },
       {
         "label": "MS-DOS",

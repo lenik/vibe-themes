@@ -1,6 +1,6 @@
 # Vibe Themes
 
-Shared color themes in three groups: **Minor** (persona / mood shells), **Vibe** (film, terminal, and cultural atmosphere), and **Country** (traditional cultural palettes).
+Shared color themes in three groups: **Persona** (persona / mood shells), **Vibe** (film, terminal, and cultural atmosphere), and **Country** (traditional cultural palettes).
 
 This repo is a **pnpm workspace**:
 
@@ -13,9 +13,9 @@ Other editor packs (Emacs, Vim, GTK, Eclipse, IntelliJ) live under [`app/`](app/
 
 ## Theme guide
 
-Each palette is defined under `scripts/` (synced from the worldman SOP themes catalog) and shared with the [UiTheme](https://github.com/lenik) project. Light/dark pairs are **separate hand-crafted palettes** — not derived from one another. Generated theme JSON lives in `themes/{minor,vibe,country}/`; the extension manifest lists them in that same group order.
+Each palette is defined under `scripts/` (synced from the worldman SOP themes catalog) and shared with the [UiTheme](https://github.com/lenik) project. Light/dark pairs are **separate hand-crafted palettes** — not derived from one another. Generated theme JSON lives in `themes/{persona,vibe,country}/`; the extension manifest lists them in that same group order.
 
-## Minor
+## Persona
 
 Soft persona and identity shells — pastels, pride accents, and character moods.
 
@@ -248,7 +248,7 @@ Generated VS Code theme JSON is also published under `vibe-themes/themes/...`.
 
 ## Web guideline
 
-Corner **theme switcher** icon; click lists **Minor → Vibe → Country**, lights then darks in each group. Drive UI with `--vibe-*` CSS variables.
+Corner **theme switcher** icon; click lists **Persona → Vibe → Country**, lights then darks in each group. Drive UI with `--vibe-*` CSS variables.
 
 ```js
 import {

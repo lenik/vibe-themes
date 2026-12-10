@@ -1,5 +1,5 @@
 /**
- * Web theme catalog: Minor → Vibe → Country; lights then darks within each group.
+ * Web theme catalog: Persona → Vibe → Country; lights then darks within each group.
  */
 
 import { themeCatalog, themeGroups } from "../../scripts/theme-catalog.mjs";
@@ -7,7 +7,7 @@ import { themeCatalog, themeGroups } from "../../scripts/theme-catalog.mjs";
 /** @typedef {{ id: string, label: string, type: "light"|"dark", group: string, family: string }} WebThemeEntry */
 
 const GROUP_LABELS = {
-  minor: "Minor",
+  persona: "Persona",
   vibe: "Vibe",
   country: "Country",
 };

@@ -1,6 +1,6 @@
 /**
- * Minor UI (UiTheme roles) — HSL strings.
- * Synced from worldman SOP themes/minor/ui-palettes.mjs.
+ * Persona UI (UiTheme roles) — HSL strings.
+ * Synced from worldman SOP themes/minor/ui-palettes.mjs (local group: persona).
  */
 export const uiPalettes = {
   innocent: {

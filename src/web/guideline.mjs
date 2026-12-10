@@ -6,7 +6,7 @@ export const WEB_GUIDELINE = {
   version: 1,
   title: "Vibe Themes — Web guideline",
   summary:
-    "Drive the UI with CSS variables from a chosen theme. Offer a corner theme-switcher icon that lists Minor → Vibe → Country, lights then darks within each group.",
+    "Drive the UI with CSS variables from a chosen theme. Offer a corner theme-switcher icon that lists Persona → Vibe → Country, lights then darks within each group.",
   cssVariables: {
     prefix: "--vibe-",
     tokenPrefix: "--vibe-token-",
@@ -19,7 +19,7 @@ export const WEB_GUIDELINE = {
     placement: "screen-corner",
     defaultCorner: "bottom-right",
     interaction: "click-icon-opens-grouped-list; hover-item-previews-theme; click-item-commits",
-    groupOrder: ["minor", "vibe", "country"],
+    groupOrder: ["persona", "vibe", "country"],
     withinGroupOrder: ["light", "dark"],
     persistence: "localStorage",
   },

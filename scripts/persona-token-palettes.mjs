@@ -1,6 +1,6 @@
 /**
- * Minor syntax token palettes.
- * Synced from worldman SOP themes/minor/token-palettes.mjs.
+ * Persona syntax token palettes.
+ * Synced from worldman SOP themes/minor/token-palettes.mjs (local group: persona).
  */
 
 /** @typedef {{
@@ -34,7 +34,7 @@
  * }} TokenPalette */
 
 /** @type {Record<string, TokenPalette>} */
-export const minorTokenPalettes = {
+export const personaTokenPalettes = {
   "innocent-color-theme.json": {
     comment: "hsl(288, 8%, 53%)",
     string: "hsl(216, 17%, 44%)",

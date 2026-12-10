@@ -76,7 +76,7 @@ getWebGuidelineMarkdown();
 Rules encoded there:
 
 1. Drive UI with `--vibe-*` / `--vibe-token-*`
-2. Corner switcher icon → grouped list **Minor → Vibe → Country**
+2. Corner switcher icon → grouped list **Persona → Vibe → Country**
 3. Within each group: **lights first, then darks**
 
 ## Variable → class cheat sheet

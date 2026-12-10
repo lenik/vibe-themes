@@ -1,10 +1,10 @@
 /**
  * Aggregated syntax token palettes + VS Code tokenColors builder.
- * Palette data lives in minor/vibe/country-token-palettes.mjs (synced from SOP).
+ * Palette data lives in persona/vibe/country-token-palettes.mjs (synced from SOP).
  */
 
 import { parseColor } from "./color-utils.mjs";
-import { minorTokenPalettes } from "./minor-token-palettes.mjs";
+import { personaTokenPalettes } from "./persona-token-palettes.mjs";
 import { vibeTokenPalettes } from "./vibe-token-palettes.mjs";
 import { countryTokenPalettes } from "./country-token-palettes.mjs";
 
@@ -40,7 +40,7 @@ import { countryTokenPalettes } from "./country-token-palettes.mjs";
 
 /** @type {Record<string, TokenPalette>} */
 export const tokenPalettes = {
-  ...minorTokenPalettes,
+  ...personaTokenPalettes,
   ...vibeTokenPalettes,
   ...countryTokenPalettes,
 };

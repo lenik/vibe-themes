@@ -4,7 +4,7 @@
 
 import { basename } from "node:path";
 import { countryPalettes } from "./country-palettes.mjs";
-import { uiPalettes as minorUi } from "./minor-ui-palettes.mjs";
+import { uiPalettes as personaUi } from "./persona-ui-palettes.mjs";
 import { uiPalettes as vibeUi } from "./vibe-ui-palettes.mjs";
 import { tokenPalettes } from "./token-palettes.mjs";
 import { hslToHex, parseColor, hexToRgb } from "./color-utils.mjs";
@@ -18,7 +18,7 @@ const HSL_STRING_RE =
 
 /** @type {Record<string, Record<string, string | [number, number, number]>>} */
 const uiPalettes = {
-  ...minorUi,
+  ...personaUi,
   ...vibeUi,
   ...countryPalettes,
 };

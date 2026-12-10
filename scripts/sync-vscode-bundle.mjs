@@ -27,7 +27,7 @@ function run(cmd, args) {
   if (r.status !== 0) process.exit(r.status ?? 1);
 }
 
-if (!existsSync(srcThemes) || !existsSync(join(srcThemes, "minor"))) {
+if (!existsSync(srcThemes) || !existsSync(join(srcThemes, "persona"))) {
   console.log("Generating themes/ …");
   run(process.execPath, [join(__dirname, "generate-themes.mjs")]);
   run(process.execPath, [join(__dirname, "sync-vscode-manifest.mjs")]);

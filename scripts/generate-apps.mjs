@@ -355,7 +355,7 @@ function writeIntellij(catalog) {
   <version>${PKG_VERSION}</version>
   <vendor email="pub.lenik@bodz.net" url="https://github.com/lenik/vibe-themes">Lenik</vendor>
   <description><![CDATA[
-    <p>Vibe Themes — color schemes in three groups: Minor, Vibe, and Country.</p>
+    <p>Vibe Themes — color schemes in three groups: Persona, Vibe, and Country.</p>
     <p>Generated from the same palettes as the VS Code extension.</p>
   ]]></description>
   <change-notes><![CDATA[

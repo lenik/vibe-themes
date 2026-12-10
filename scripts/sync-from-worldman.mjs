@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Pull latest UI + token palettes from worldman SOP themes into this repo.
- * Themes are organized as minor → vibe → country (matching README groups).
+ * Themes are organized as persona → vibe → country (matching README groups).
+ * Upstream worldman still uses the folder/group id `minor`; we map it to `persona`.
  * Usage: node scripts/sync-from-worldman.mjs [worldman-themes-dir]
  */
 
@@ -14,7 +15,12 @@ const root = join(__dirname, "..");
 const wmRoot =
   process.argv[2] || "/home/cursor/soptools/suite/worldman/themes";
 
-const GROUP_ORDER = ["minor", "vibe", "country"];
+/** Local group order / ids */
+const GROUP_ORDER = ["persona", "vibe", "country"];
+/** worldman catalog group id → local group id */
+const WM_GROUP_TO_LOCAL = { minor: "persona", vibe: "vibe", country: "country" };
+/** local group id → worldman folder name */
+const LOCAL_TO_WM_DIR = { persona: "minor", vibe: "vibe", country: "country" };
 
 /** @param {string} path */
 function readTsv(path) {
@@ -37,7 +43,7 @@ function themeBaseName(id) {
 }
 
 /**
- * Path relative to themes/ — e.g. minor/innocent-color-theme.json
+ * Path relative to themes/ — e.g. persona/innocent-color-theme.json
  * @param {string} group
  * @param {string} id
  */
@@ -97,21 +103,24 @@ const TOKEN_TYPEDEF = `/** @typedef {{
  * }} TokenPalette */
 `;
 
-const catalogRaw = readTsv(join(wmRoot, "catalog.tsv"));
+const catalogRaw = readTsv(join(wmRoot, "catalog.tsv")).map((r) => ({
+  ...r,
+  group: WM_GROUP_TO_LOCAL[r.group] || r.group,
+}));
 const byGroup = {
-  minor: catalogRaw.filter((r) => r.group === "minor"),
+  persona: catalogRaw.filter((r) => r.group === "persona"),
   vibe: catalogRaw.filter((r) => r.group === "vibe"),
   country: catalogRaw.filter((r) => r.group === "country"),
 };
-/** Catalog in stable group order: minor → vibe → country */
+/** Catalog in stable group order: persona → vibe → country */
 const catalog = GROUP_ORDER.flatMap((g) => byGroup[g]);
 
 copyPaletteModule(
   join(wmRoot, "minor/ui-palettes.mjs"),
-  join(root, "scripts/minor-ui-palettes.mjs"),
+  join(root, "scripts/persona-ui-palettes.mjs"),
   `/**
- * Minor UI (UiTheme roles) — HSL strings.
- * Synced from worldman SOP themes/minor/ui-palettes.mjs.
+ * Persona UI (UiTheme roles) — HSL strings.
+ * Synced from worldman SOP themes/minor/ui-palettes.mjs (local group: persona).
  */`,
 );
 copyPaletteModule(
@@ -153,7 +162,7 @@ ${defs}
   console.log(`wrote scripts/country-palettes.mjs (${byGroup.country.length} defs)`);
 }
 
-const { tokenPalettes: minorTok } = await import(join(wmRoot, "minor/token-palettes.mjs"));
+const { tokenPalettes: personaTok } = await import(join(wmRoot, "minor/token-palettes.mjs"));
 const { tokenPalettes: vibeTok } = await import(join(wmRoot, "vibe/token-palettes.mjs"));
 const { tokenPalettes: countryTok } = await import(join(wmRoot, "country/token-palettes.mjs"));
 
@@ -161,7 +170,7 @@ const { tokenPalettes: countryTok } = await import(join(wmRoot, "country/token-p
 function tokenEntriesFor(rows) {
   return rows.map((r) => {
     const src =
-      minorTok[r.paletteKey] || vibeTok[r.paletteKey] || countryTok[r.paletteKey];
+      personaTok[r.paletteKey] || vibeTok[r.paletteKey] || countryTok[r.paletteKey];
     if (!src) throw new Error(`Missing token palette for ${r.paletteKey}`);
     return `  ${JSON.stringify(themeBaseName(r.id))}: {\n${formatPalette(src)}\n  },`;
   });
@@ -190,12 +199,12 @@ ${tokenEntriesFor(rows).join("\n")}
 }
 
 writeTokenGroup(
-  "minor",
-  "minorTokenPalettes",
-  byGroup.minor,
+  "persona",
+  "personaTokenPalettes",
+  byGroup.persona,
   `/**
- * Minor syntax token palettes.
- * Synced from worldman SOP themes/minor/token-palettes.mjs.
+ * Persona syntax token palettes.
+ * Synced from worldman SOP themes/minor/token-palettes.mjs (local group: persona).
  */`,
 );
 writeTokenGroup(
@@ -232,7 +241,7 @@ writeFileSync(
   join(root, "scripts/theme-catalog.mjs"),
   `/**
  * Theme registry synced from worldman SOP catalog.tsv.
- * Ordered by group: minor → vibe → country.
+ * Ordered by group: persona → vibe → country.
  */
 export const themeCatalog = ${JSON.stringify(themeCatalog, null, 2)};
 
@@ -248,15 +257,19 @@ console.log(
 
 const pkgPath = join(root, "package.json");
 const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
-pkg.contributes.themes = themeCatalog.map((t) => ({
-  label: t.label,
-  uiTheme: t.uiTheme,
-  path: `./themes/${t.file}`,
-}));
+if (pkg.contributes?.themes) {
+  pkg.contributes.themes = themeCatalog.map((t) => ({
+    label: t.label,
+    uiTheme: t.uiTheme,
+    path: `./themes/${t.file}`,
+  }));
+}
 pkg.description =
-  "VS Code color themes in three groups: Minor (persona), Vibe (atmosphere), and Country (cultural palettes).";
+  "Shared color themes in three groups: Persona, Vibe (atmosphere), and Country (cultural palettes).";
 if (!pkg.scripts.sync) {
   pkg.scripts.sync = "node scripts/sync-from-worldman.mjs";
 }
 writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
 console.log(`updated package.json (${themeCatalog.length} themes)`);
+
+void LOCAL_TO_WM_DIR;

@@ -21,7 +21,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const REGISTRY = "https://registry.npmjs.org";
-const REPO = "lenik/minor-themes";
+const REPO = "lenik/vibe-themes";
 const WORKFLOW = "publish.yml";
 const PERMISSIONS = ["createPackage", "createStagedPackage", "manageDistTags"];
 const UA = "vibe-themes-configure-trusted-publish";

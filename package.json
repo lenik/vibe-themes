@@ -1,6 +1,6 @@
 {
   "name": "vibe-themes",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Shared color themes in three groups: Minor (persona), Vibe (atmosphere), and Country (cultural palettes).",
   "type": "module",
   "main": "./src/index.mjs",
@@ -22,7 +22,7 @@
   "license": "GPL",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lenik/minor-themes.git"
+    "url": "git+https://github.com/lenik/vibe-themes.git"
   },
   "publishConfig": {
     "access": "public",

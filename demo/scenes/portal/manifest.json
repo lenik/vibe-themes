@@ -1,0 +1,17 @@
+{
+  "parts": [
+    "00-shell-open.html",
+    "01-nav.html",
+    "02-body-open.html",
+    "03-hero.html",
+    "04-board-open.html",
+    "05-pin-residence.html",
+    "06-pin-hall.html",
+    "07-pin-library.html",
+    "08-pin-yard.html",
+    "09-pin-study.html",
+    "10-board-close.html",
+    "11-footer.html",
+    "12-shell-close.html"
+  ]
+}

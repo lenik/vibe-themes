@@ -27,11 +27,11 @@ Moon icon (bottom-right): **Minor → Vibe → Country**, lights then darks. Hov
 
 ## Scenarios
 
-Tab content lives in `./scenes/<id>.html`. The URL hash is `#<tab>` (and `#portal/<section>` inside Portal). Refresh keeps the current tab.
+Tab content lives in `./scenes/<id>.html`, or a modular folder `./scenes/<id>/` with `manifest.json` + HTML parts (Portal). The URL hash is `#<tab>` (and `#portal/<section>` inside Portal). Refresh keeps the current tab.
 
 | Tab | File | Exercises |
 |-----|------|-----------|
-| Portal | `scenes/portal.html` | Persona Study **website**; offline `media/` + `fonts/`; departments, cohort, academics tabs |
+| Portal | `scenes/portal/` | Persona Study **website**; offline `media/` + `fonts/`; headlines → 5 atmos galleries with woven blocks → enroll |
 | HTML5 controls | `scenes/controls.html` | form validation, chips, rating, quote, calendar, swatches, stateful table, prompt |
 | Shell App | `scenes/desktop.html` | Classic desktop chrome: people desk, tasks, activity log, docs |
 | Text editor | `scenes/editor.html` | explorer, tabs, find prompt, gutter, full token legend, minimap, status |

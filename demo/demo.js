@@ -348,11 +348,31 @@ function wireViewSwitchers(root) {
   }
 }
 
-async function ensureScene(id) {
-  if (loaded.has(id)) return loaded.get(id);
+async function loadSceneHtml(id) {
+  // Modular scenes: scenes/<id>/manifest.json lists ordered HTML parts.
+  const manifestRes = await fetch(`./scenes/${id}/manifest.json`, { cache: "no-cache" });
+  if (manifestRes.ok) {
+    const manifest = await manifestRes.json();
+    const parts = Array.isArray(manifest?.parts) ? manifest.parts : [];
+    if (!parts.length) throw new Error(`Scene ${id} manifest has no parts`);
+    const chunks = await Promise.all(
+      parts.map(async (name) => {
+        const res = await fetch(`./scenes/${id}/${name}`, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`Failed to load scene part ${id}/${name}: ${res.status}`);
+        return res.text();
+      }),
+    );
+    return chunks.join("");
+  }
+
   const res = await fetch(`./scenes/${id}.html`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`Failed to load scene ${id}: ${res.status}`);
-  const html = await res.text();
+  return res.text();
+}
+
+async function ensureScene(id) {
+  if (loaded.has(id)) return loaded.get(id);
+  const html = await loadSceneHtml(id);
   const section = document.createElement("section");
   section.className = "demo-scene";
   section.id = `scene-${id}`;

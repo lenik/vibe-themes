@@ -2,13 +2,13 @@
 /**
  * Configure Trusted Publishing for vibe-themes-vscode on both markets.
  *
- * Marketplace and Open VSX register policies in their web UIs (no public
- * create API). This script:
- *   1. Prints the exact values to enter
- *   2. Tries the Marketplace federatedcredentials API when a schema is known
- *   3. Opens the two settings pages
+ * Marketplace: creates a GitHub Actions federatedcredentials policy via API
+ *   (VSCE_PAT / ~/.identity/azure-devops.id).
  *
- * Register against workflow: publish-vscode.yml (repo lenik/vibe-themes)
+ * Open VSX: registration is session-only (OAuth). This script prints the exact
+ * POST body for /user/namespace/{ns}/trusted-publishing/create and opens the UI.
+ *
+ * Workflow file (must exist on default branch): publish-vscode.yml
  *
  *   node scripts/configure-vscode-trusted-publish.mjs
  */
@@ -19,6 +19,7 @@ import { spawnSync } from "node:child_process";
 
 const REPO_OWNER = "lenik";
 const REPO_NAME = "vibe-themes";
+const REPOSITORY = `${REPO_OWNER}/${REPO_NAME}`;
 const WORKFLOW = "publish-vscode.yml";
 const PUBLISHER = "Lenik";
 const OVSX_NAMESPACE = "lenik";
@@ -27,6 +28,7 @@ const POLICY_NAME = "vibe-themes publish-vscode";
 
 const MARKETPLACE_MANAGE = `https://marketplace.visualstudio.com/manage/publishers/${PUBLISHER}`;
 const OVSX_TRUSTED = "https://open-vsx.org/user-settings/trusted-publishers";
+const OVSX_CREATE = `https://open-vsx.org/user/namespace/${OVSX_NAMESPACE}/trusted-publishing/create`;
 
 function readIdentity(name) {
   const p = join(homedir(), ".identity", name);
@@ -42,9 +44,9 @@ function openUrl(url) {
   }
 }
 
-async function tryMarketplaceFederatedCredential(pat) {
+async function configureMarketplace(pat) {
   if (!pat) {
-    console.log("Marketplace API: no ~/.identity/azure-devops.id — skip API attempt.");
+    console.log("Marketplace: no VSCE_PAT / ~/.identity/azure-devops.id — skip.");
     return false;
   }
   const auth = Buffer.from(`:${pat}`).toString("base64");
@@ -58,117 +60,140 @@ async function tryMarketplaceFederatedCredential(pat) {
       Accept: "application/json;api-version=7.2-preview.1",
     },
   });
-  const listedBody = await listed.text();
-  console.log(`Marketplace list federatedcredentials → HTTP ${listed.status}`);
-  if (listed.ok) {
+  const listedText = await listed.text();
+  if (!listed.ok) {
+    console.log(`Marketplace list → HTTP ${listed.status}: ${listedText.slice(0, 240)}`);
+    return false;
+  }
+  const listedData = JSON.parse(listedText);
+  const values = listedData.value || [];
+  const wanted = values.find((v) => {
     try {
-      const data = JSON.parse(listedBody);
-      const values = data.value || data;
-      if (Array.isArray(values) && values.length) {
-        console.log(`Already has ${values.length} federated credential(s):`);
-        console.log(JSON.stringify(values, null, 2));
-        return true;
-      }
+      const c = JSON.parse(v.criteria || "{}");
+      return c.repository === REPOSITORY && c.workflow === WORKFLOW;
     } catch {
-      console.log(listedBody.slice(0, 400));
+      return false;
     }
+  });
+  if (wanted) {
+    console.log(`✓ Marketplace policy already present (key ${wanted.key}).`);
+    console.log(`  criteria: ${wanted.criteria}`);
+    return true;
   }
 
-  // Documented UI fields; API body still evolving — try the shape that matches the manage form.
-  const candidates = [
-    {
-      name: POLICY_NAME,
-      policy: {
-        gitHubActionsCriteria: {
-          repositoryOwner: REPO_OWNER,
-          repositoryName: REPO_NAME,
-          workflowFilename: WORKFLOW,
-        },
-      },
+  const body = {
+    name: POLICY_NAME,
+    type: "GitHubActions",
+    // Criteria is a JSON *string*. Fields: repository (owner/name), workflow, optional environment.
+    criteria: JSON.stringify({
+      repository: REPOSITORY,
+      workflow: WORKFLOW,
+    }),
+  };
+  const created = await fetch(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      Accept: "application/json;api-version=7.2-preview.1",
+      "Content-Type": "application/json",
     },
-    {
-      name: POLICY_NAME,
-      policy: {
-        Criteria: {
-          RepositoryOwner: REPO_OWNER,
-          RepositoryName: REPO_NAME,
-          WorkflowFilename: WORKFLOW,
-        },
-      },
-    },
-  ];
-
-  for (const body of candidates) {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: `Basic ${auth}`,
-        Accept: "application/json;api-version=7.2-preview.1",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
-    });
-    const text = await res.text();
-    console.log(`Marketplace create attempt → HTTP ${res.status}: ${text.slice(0, 240)}`);
-    if (res.ok || res.status === 201) {
-      console.log("✓ Marketplace Trusted Publishing policy created via API.");
-      return true;
-    }
+    body: JSON.stringify(body),
+  });
+  const createdText = await created.text();
+  if (created.ok || created.status === 201) {
+    console.log(`✓ Marketplace Trusted Publishing policy created (HTTP ${created.status}).`);
+    console.log(createdText);
+    return true;
   }
-  console.log(
-    "Marketplace API create failed — use the Trusted Publishing page in the manage UI.",
-  );
+  console.log(`✗ Marketplace create → HTTP ${created.status}: ${createdText.slice(0, 400)}`);
   return false;
 }
 
+function ovsxRegistrationBody() {
+  return {
+    namespace: OVSX_NAMESPACE,
+    extension: EXTENSION,
+    provider: "github",
+    registration: {
+      owner: REPO_OWNER,
+      repository: REPO_NAME,
+      workflow: WORKFLOW,
+    },
+  };
+}
+
 async function checkOpenVsxExtension() {
-  const res = await fetch(
-    `https://open-vsx.org/api/${OVSX_NAMESPACE}/${EXTENSION}`,
-    { headers: { Accept: "application/json" } },
-  );
+  const res = await fetch(`https://open-vsx.org/api/${OVSX_NAMESPACE}/${EXTENSION}`, {
+    headers: { Accept: "application/json" },
+  });
   if (!res.ok) {
-    console.log(`Open VSX: extension ${OVSX_NAMESPACE}.${EXTENSION} not found (HTTP ${res.status}).`);
-    return;
+    console.log(`Open VSX: ${OVSX_NAMESPACE}.${EXTENSION} not found (HTTP ${res.status}).`);
+    return false;
   }
   const data = await res.json();
   console.log(
     `Open VSX: ${data.namespace}.${data.name}@${data.version} is live (required before registering).`,
   );
+  return true;
 }
 
-function printChecklist() {
+async function tryOpenVsxCreate(pat) {
+  // User endpoints require an OAuth session; PATs are rejected (401/403).
+  // Attempt anyway so a future registry change is picked up; on failure print curl for a logged-in session.
+  const body = ovsxRegistrationBody();
+  const headers = {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  };
+  if (pat) headers.Authorization = `Bearer ${pat}`;
+
+  const res = await fetch(OVSX_CREATE, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  });
+  const text = await res.text();
+  if (res.ok || res.status === 201) {
+    console.log(`✓ Open VSX trusted publisher registered (HTTP ${res.status}).`);
+    console.log(text);
+    return true;
+  }
+  console.log(`Open VSX API create → HTTP ${res.status} (expected without browser session).`);
+  console.log(`  Register in UI: ${OVSX_TRUSTED}`);
+  console.log("  Or POST while logged in:");
+  console.log(`  curl -X POST '${OVSX_CREATE}' -H 'Content-Type: application/json' \\`);
+  console.log(`    -H 'Cookie: SESSION=…' -d '${JSON.stringify(body)}'`);
+  return false;
+}
+
+function printSummary() {
   console.log(`
-=== Values to enter on both markets ===
-  Repository owner : ${REPO_OWNER}
-  Repository       : ${REPO_NAME}
-  Workflow file    : ${WORKFLOW}
-  Environment      : (leave empty)
-  Extension        : ${OVSX_NAMESPACE}.${EXTENSION}
-  Marketplace pub  : ${PUBLISHER}
+=== vibe-themes-vscode trusted publishing ===
+  Repo / workflow : ${REPOSITORY} / ${WORKFLOW}
+  Marketplace pub : ${PUBLISHER}
+  Open VSX        : ${OVSX_NAMESPACE}.${EXTENSION}
 
-Marketplace:
-  ${MARKETPLACE_MANAGE}
-  → Trusted Publishing → Create
-  Policy name: ${POLICY_NAME}
-
-Open VSX:
-  ${OVSX_TRUSTED}
-  → namespace ${OVSX_NAMESPACE} → GitHub Actions
-  Extension: ${EXTENSION}
-
-Workflow: .github/workflows/${WORKFLOW}
-  uses vsce publish --oidc + ovsx publish --trusted-publishing
+  Workflow: .github/workflows/${WORKFLOW}
+    vsce publish --oidc
+    ovsx publish --trusted-publishing
 `);
 }
 
 async function main() {
-  printChecklist();
-  await checkOpenVsxExtension();
+  printSummary();
   const vsPat = process.env.VSCE_PAT || readIdentity("azure-devops.id");
-  await tryMarketplaceFederatedCredential(vsPat);
-  console.log("Opening manage pages …");
-  openUrl(MARKETPLACE_MANAGE);
-  openUrl(OVSX_TRUSTED);
+  const ovsxPat = process.env.OVSX_PAT || readIdentity("open-vsx.id");
+
+  const mkt = await configureMarketplace(vsPat);
+  await checkOpenVsxExtension();
+  const ovsx = await tryOpenVsxCreate(ovsxPat);
+
+  if (!ovsx) openUrl(OVSX_TRUSTED);
+  if (!mkt) openUrl(MARKETPLACE_MANAGE);
+
+  if (!mkt || !ovsx) {
+    process.exitCode = mkt ? 0 : 1;
+  }
 }
 
 main().catch((err) => {

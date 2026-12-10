@@ -41,6 +41,18 @@ jobs:
         working-directory: app/vscode
         run: |
           set -euo pipefail
+          # Open VSX trusted publishing matches publisher ↔ namespace case-sensitively
+          # (namespace is "lenik"; Marketplace publisher id stays "Lenik").
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("package.json")
+          d = json.loads(p.read_text())
+          d["publisher"] = "lenik"
+          p.write_text(json.dumps(d, indent=2) + "\n")
+          print("publisher rewritten to", d["publisher"], "for Open VSX pack")
+          PY
+          pnpm exec vsce package --no-dependencies
           VSIX=$(ls -1 vibe-themes-vscode-*.vsix | sort -V | tail -1)
           echo "Publishing $VSIX to Open VSX via trusted publishing …"
           # Do not set OVSX_PAT — a PAT wins over trusted publishing.

@@ -19,3 +19,6 @@ alwaysApply: true
 - If curl/npm hangs: set `HTTPS_PROXY`/`HTTP_PROXY` from the environment rather than retrying bare
 - Never commit tokens; use `~/.identity/*.id`, `VSCE_PAT`, `OVSX_PAT`, `NPM_TOKEN`
 - Bypass-2FA GATs cannot configure Trusted Publishers; use `npm login --auth-type=web`
+- VS Code extension markets: `pnpm run trusted-publish:vscode`
+  - Marketplace policy via federatedcredentials API (`repository`=`owner/name`, `workflow`=`publish-vscode.yml`)
+  - Open VSX trusted publisher is **session/OAuth only** (PAT → 403); register at https://open-vsx.org/user-settings/trusted-publishers

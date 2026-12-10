@@ -1,40 +1,65 @@
 #!/usr/bin/env node
 /**
  * Configure npm Trusted Publishing (GitHub Actions OIDC) for vibe-themes.
+ * Same flow as skel01: web-login session + npm-auth-type=web (POST → 201, no OTP).
  *
- * Trust POST succeeds with a publish-capable token and returns 201 — no OTP
- * header required (OTP is only needed for stage approve / some account actions).
- * Bypass-2FA GATs are rejected by npm for this endpoint; use a non-bypass GAT
- * or a web session token in that case.
- *
- * Usage:
+ * Preferred:
+ *   npm login --auth-type=web --registry https://registry.npmjs.org
  *   node scripts/configure-trusted-publish.mjs
- *   NPM_TOKEN=… node scripts/configure-trusted-publish.mjs
+ *
+ * Optional authenticator TOTP only if the registry demands npm-otp:
+ *   NPM_OTP=123456 node scripts/configure-trusted-publish.mjs
+ *
+ * Notes:
+ * - Trust POST body must be a JSON array of configs.
+ * - Bypass-2FA GATs are rejected; use the web session in ~/.npmrc instead.
+ * - Passkey doneUrl OTPs are single-use; never reuse a failed OTP (causes 429).
  */
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
 
 const REGISTRY = "https://registry.npmjs.org";
 const REPO = "lenik/minor-themes";
 const WORKFLOW = "publish.yml";
-const PACKAGE = "vibe-themes";
 const PERMISSIONS = ["createPackage", "createStagedPackage", "manageDistTags"];
+const UA = "vibe-themes-configure-trusted-publish";
 
-function readNpmToken() {
-  if (process.env.NPM_TOKEN) return process.env.NPM_TOKEN.trim();
-  if (process.env.NODE_AUTH_TOKEN) return process.env.NODE_AUTH_TOKEN.trim();
-  const npmrcPath = process.env.NPM_CONFIG_USERCONFIG || join(homedir(), ".npmrc");
+const PACKAGES = ["vibe-themes"];
+
+function die(msg) {
+  console.error(msg);
+  process.exit(1);
+}
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+function readTokenFromNpmrc(npmrcPath) {
   if (!existsSync(npmrcPath)) return null;
   const text = readFileSync(npmrcPath, "utf8");
-  const m =
-    text.match(/\/\/registry\.npmjs\.org\/:_authToken=(.+)/) ||
-    text.match(/\/\/registry\.npmjs\.org\/:_authToken\s*=\s*(.+)/) ||
-    text.match(/_authToken=(.+)/);
+  const m = text.match(/\/\/registry\.npmjs\.org\/:_authToken=(\S+)/);
   return m ? m[1].trim() : null;
 }
 
-function desired() {
+function readNpmToken() {
+  // Prefer ~/.npmrc web session over env GATs (env often holds bypass-2FA tokens).
+  const candidates = [
+    process.env.NPM_CONFIG_USERCONFIG,
+    join(homedir(), ".npmrc"),
+  ].filter(Boolean);
+  for (const path of candidates) {
+    const token = readTokenFromNpmrc(path);
+    if (token) return token;
+  }
+  if (process.env.NPM_TOKEN) return process.env.NPM_TOKEN.trim();
+  if (process.env.NODE_AUTH_TOKEN) return process.env.NODE_AUTH_TOKEN.trim();
+  return null;
+}
+
+function desiredConfig() {
   return {
     type: "github",
     claims: {
@@ -49,87 +74,182 @@ function matchesDesired(cfg) {
   return (
     cfg?.type === "github" &&
     cfg?.claims?.repository === REPO &&
-    (cfg?.claims?.workflow_ref?.file === WORKFLOW ||
-      cfg?.claims?.workflowFilename === WORKFLOW ||
-      cfg?.claims?.workflow_filename === WORKFLOW)
+    cfg?.claims?.workflow_ref?.file === WORKFLOW
   );
 }
 
-async function npmFetch(path, { method = "GET", token, body } = {}) {
+function authHeaders(auth, { withBody = false } = {}) {
   const headers = {
     Accept: "application/json",
-    Authorization: `Bearer ${token}`,
+    Authorization: `Bearer ${auth.token}`,
+    "User-Agent": UA,
+    "npm-auth-type": "web",
+    "npm-command": "trust",
   };
-  if (body !== undefined) headers["Content-Type"] = "application/json";
-  const res = await fetch(`${REGISTRY}${path}`, {
+  if (withBody) headers["Content-Type"] = "application/json";
+  if (auth.otp) headers["npm-otp"] = auth.otp;
+  return headers;
+}
+
+function parseJson(text) {
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { message: text };
+  }
+}
+
+function extractChallenge(data, headers) {
+  // Do NOT scrape npm-notice for URLs — deprecation notices (gh.io/…) are not auth challenges.
+  const authUrl = data?.authUrl || data?.auth_url || null;
+  const doneUrl = data?.doneUrl || data?.done_url || data?.statusUrl || null;
+  if (!authUrl && !doneUrl) return null;
+  return { authUrl, doneUrl };
+}
+
+function isOtpFailure(status, data) {
+  const msg = JSON.stringify(data || {});
+  return (
+    status === 401 ||
+    status === 403 ||
+    status === 429 ||
+    /OTP verification failed|one-time password|npm-otp|2fa/i.test(msg)
+  );
+}
+
+function isBypassGat(data) {
+  return /bypass two-factor|bypass_2fa|bypass2fa/i.test(JSON.stringify(data || {}));
+}
+
+async function rawTrust(method, packageName, auth, body) {
+  const res = await fetch(`${REGISTRY}/-/package/${encodeURIComponent(packageName)}/trust`, {
     method,
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: authHeaders(auth, { withBody: body !== undefined }),
+    body: body === undefined ? undefined : JSON.stringify(Array.isArray(body) ? body : [body]),
   });
   const text = await res.text();
-  let data;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    data = { raw: text };
+  return {
+    ok: res.ok,
+    status: res.status,
+    data: parseJson(text),
+    headers: Object.fromEntries(res.headers.entries()),
+  };
+}
+
+async function resolvePasskeyOtp(challenge) {
+  if (!challenge?.doneUrl) {
+    die("npm asked for 2FA but returned no doneUrl; set NPM_OTP=… and re-run.");
   }
-  return { res, data, text, notice: res.headers.get("npm-notice") || "" };
+  if (challenge.authUrl) {
+    console.log("Open this URL and complete npm 2FA / passkey:");
+    console.log(challenge.authUrl);
+    try {
+      spawnSync("xdg-open", [challenge.authUrl], { stdio: "ignore" });
+    } catch {
+      /* ignore */
+    }
+  }
+  console.log("Waiting for passkey / web auth …");
+  for (let i = 0; i < 90; i++) {
+    await sleep(2000);
+    const res = await fetch(challenge.doneUrl, {
+      headers: { Accept: "application/json", "User-Agent": UA },
+    });
+    const text = await res.text();
+    const data = parseJson(text);
+    const otp = data?.token || data?.otp || data?.code || text.match?.(/\b\d{6,16}\b/)?.[0];
+    if (otp) {
+      console.log("Got temporary OTP from web auth.");
+      return String(otp);
+    }
+    if (i % 15 === 14) console.log(`still waiting (${(i + 1) * 2}s) …`);
+  }
+  die("Timed out waiting for web auth.");
+}
+
+async function withAuthRetry(label, auth, operation) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const result = await operation();
+    if (result.ok || result.status === 201 || result.status === 409 || result.status === 404) {
+      return result;
+    }
+
+    if (isBypassGat(result.data)) {
+      die(
+        `${label}: bypass-2FA GAT rejected.\n` +
+          "Run: npm login --auth-type=web --registry https://registry.npmjs.org",
+      );
+    }
+
+    const challenge = extractChallenge(result.data, result.headers);
+    if (challenge) {
+      auth.otp = await resolvePasskeyOtp(challenge);
+      continue;
+    }
+
+    if (auth.otp && isOtpFailure(result.status, result.data)) {
+      console.log(`${label}: OTP rejected (HTTP ${result.status}); dropping OTP and retrying with web session …`);
+      auth.otp = "";
+      await sleep(1500);
+      continue;
+    }
+
+    return result;
+  }
+  die(`${label}: auth retry limit exceeded`);
+}
+
+async function ensurePackage(name, auth) {
+  const desired = desiredConfig();
+
+  const listed = await withAuthRetry(`${name} list`, auth, () => rawTrust("GET", name, auth));
+  if (listed.ok && Array.isArray(listed.data) && listed.data.some(matchesDesired)) {
+    return { name, ok: true, status: "already configured" };
+  }
+
+  const created = await withAuthRetry(`${name} create`, auth, () =>
+    rawTrust("POST", name, auth, [desired]),
+  );
+
+  if (created.ok || created.status === 201) {
+    if (auth.otp && String(auth.otp).length >= 16) auth.otp = "";
+    return { name, ok: true, status: "configured" };
+  }
+  if (created.status === 409) {
+    return { name, ok: true, status: "conflict (exists)" };
+  }
+  return { name, ok: false, step: "create", status: created.status, data: created.data };
 }
 
 async function main() {
   const token = readNpmToken();
   if (!token) {
-    console.error("No npm token. Set NPM_TOKEN or //registry.npmjs.org/:_authToken in npmrc.");
-    process.exit(1);
+    die("No npm token. Run: npm login --auth-type=web --registry https://registry.npmjs.org");
   }
 
-  const enc = encodeURIComponent(PACKAGE);
-  console.log(`Configuring Trusted Publisher → GitHub ${REPO} / ${WORKFLOW}`);
-  console.log(`Package: ${PACKAGE} (POST, no OTP)`);
-
-  const list = await npmFetch(`/-/package/${enc}/trust`, { token });
-  if (list.res.ok) {
-    const existing = Array.isArray(list.data) ? list.data : [];
-    if (existing.some(matchesDesired)) {
-      console.log(`✓ ${PACKAGE}: already configured`);
-      return;
-    }
-  } else if (list.res.status !== 404) {
-    const bypass = /bypass two-factor|bypass_2fa|bypass2fa/i.test(`${list.text} ${list.notice}`);
-    if (bypass) {
-      console.error(
-        "This token is a bypass-2FA GAT; npm refuses trust read/write with it.\n" +
-          "Use a non-bypass publish GAT (POST returns 201, no OTP) or a web login token.",
-      );
-      process.exit(1);
-    }
-  }
-
-  // API expects an array body; 201 Created on success — no OTP.
-  const created = await npmFetch(`/-/package/${enc}/trust`, {
-    method: "POST",
+  const auth = {
     token,
-    body: [desired()],
-  });
+    otp: process.env.NPM_OTP?.trim() || "",
+  };
 
-  if (created.res.status === 201 || created.res.ok) {
-    console.log(`✓ ${PACKAGE}: configured (HTTP ${created.res.status})`);
-    console.log("Future publishes: GitHub release / workflow_dispatch → .github/workflows/publish.yml");
-    return;
-  }
-  if (created.res.status === 409) {
-    console.log(`✓ ${PACKAGE}: already configured (conflict)`);
-    return;
+  console.log(`Configuring Trusted Publisher → GitHub ${REPO} / ${WORKFLOW}`);
+  console.log(`Packages: ${PACKAGES.join(", ")}`);
+  if (auth.otp) console.log("NPM_OTP set (will send npm-otp when needed).");
+  else console.log("Using web session headers (no OTP unless challenged).");
+
+  const results = [];
+  for (const name of PACKAGES) {
+    const r = await ensurePackage(name, auth);
+    results.push(r);
+    if (r.ok) console.log(`✓ ${name}: ${r.status}`);
+    else console.error(`✗ ${name}: ${r.step} HTTP ${r.status}`, r.data);
+    await sleep(300);
   }
 
-  const bypass = /bypass two-factor|bypass_2fa|bypass2fa/i.test(`${created.text} ${created.notice}`);
-  console.error(`✗ ${PACKAGE}: HTTP ${created.res.status}`, created.data);
-  if (bypass) {
-    console.error(
-      "Bypass-2FA GAT blocked. Use a non-bypass publish token — trust POST works without OTP and returns 201.",
-    );
-  }
-  process.exit(1);
+  const failed = results.filter((r) => !r.ok);
+  if (failed.length) die(`\n${failed.length} package(s) failed.`);
+  console.log("\nAll packages have Trusted Publisher configured.");
 }
 
 main().catch((err) => {

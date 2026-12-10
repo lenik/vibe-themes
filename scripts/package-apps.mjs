@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Package generated app themes into dist/.
- * Run: node scripts/package-apps.mjs [eclipse|intellij|emacs|all]
+ * Run: node scripts/package-apps.mjs [eclipse|intellij|emacs|vim|gtk|all]
  */
 
 import { mkdirSync, existsSync, rmSync } from "node:fs";
@@ -28,12 +28,14 @@ function run(cmd, args, opts = {}) {
 
 function ensureGenerated() {
   const markers = [
-    join(root, "apps/eclipse/plugin.xml"),
-    join(root, "apps/intellij/META-INF/plugin.xml"),
-    join(root, "apps/emacs/themes"),
+    join(root, "app/eclipse/plugin.xml"),
+    join(root, "app/intellij/META-INF/plugin.xml"),
+    join(root, "app/emacs/themes"),
+    join(root, "app/vim/colors"),
+    join(root, "app/gtk"),
   ];
   if (markers.some((p) => !existsSync(p))) {
-    console.log("Generating apps/ …");
+    console.log("Generating app/ …");
     run(process.execPath, [join(__dirname, "generate-apps.mjs")]);
   }
 }
@@ -43,7 +45,6 @@ function whichJar() {
     const r = spawnSync(c, ["--version"], { stdio: "ignore" });
     if (r.status === 0) return c;
   }
-  // fallback: zip is enough for jar (zip format)
   return null;
 }
 
@@ -53,44 +54,61 @@ ensureGenerated();
 const jarCmd = whichJar();
 
 if (target === "all" || target === "eclipse") {
-  const out = join(dist, "minor-themes-eclipse.jar");
+  const out = join(dist, "vibe-themes-eclipse.jar");
   if (existsSync(out)) rmSync(out);
   if (jarCmd) {
-    run(jarCmd, ["cf", out, "-C", "apps/eclipse", "."]);
+    run(jarCmd, ["cf", out, "-C", "app/eclipse", "."]);
   } else {
-    run("zip", ["-qr", out, "."], { cwd: join(root, "apps/eclipse") });
+    run("zip", ["-qr", out, "."], { cwd: join(root, "app/eclipse") });
   }
   console.log(`Wrote ${out}`);
 }
 
 if (target === "all" || target === "intellij") {
-  const out = join(dist, "minor-themes-intellij.jar");
+  const out = join(dist, "vibe-themes-intellij.jar");
   if (existsSync(out)) rmSync(out);
   if (jarCmd) {
-    // Include META-INF + colors only (plugin classpath); keep icls/ out of jar
     run(jarCmd, [
       "cf",
       out,
       "-C",
-      "apps/intellij",
+      "app/intellij",
       "META-INF",
       "-C",
-      "apps/intellij",
+      "app/intellij",
       "colors",
     ]);
   } else {
     run("zip", ["-qr", out, "META-INF", "colors"], {
-      cwd: join(root, "apps/intellij"),
+      cwd: join(root, "app/intellij"),
     });
   }
   console.log(`Wrote ${out}`);
 }
 
 if (target === "all" || target === "emacs") {
-  const out = join(dist, "minor-themes-emacs.zip");
+  const out = join(dist, "vibe-themes-emacs.zip");
   if (existsSync(out)) rmSync(out);
   run("zip", ["-qr", out, "themes", "README.md"], {
-    cwd: join(root, "apps/emacs"),
+    cwd: join(root, "app/emacs"),
+  });
+  console.log(`Wrote ${out}`);
+}
+
+if (target === "all" || target === "vim") {
+  const out = join(dist, "vibe-themes-vim.zip");
+  if (existsSync(out)) rmSync(out);
+  run("zip", ["-qr", out, "colors", "README.md"], {
+    cwd: join(root, "app/vim"),
+  });
+  console.log(`Wrote ${out}`);
+}
+
+if (target === "all" || target === "gtk") {
+  const out = join(dist, "vibe-themes-gtk.zip");
+  if (existsSync(out)) rmSync(out);
+  run("zip", ["-qr", out, "."], {
+    cwd: join(root, "app/gtk"),
   });
   console.log(`Wrote ${out}`);
 }

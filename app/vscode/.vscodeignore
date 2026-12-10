@@ -1,0 +1,12 @@
+.vscode/**
+node_modules/**
+**/*.map
+*.vsix
+*.tar.gz
+*.gz
+.gitignore
+assets/back*
+assets/front*
+assets/lay*
+assets/image.jpg
+assets/image-512a.png

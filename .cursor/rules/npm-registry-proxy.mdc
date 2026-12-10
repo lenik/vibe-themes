@@ -1,0 +1,18 @@
+---
+description: Use CN mirrors / proxy when npmjs.org is blocked; never commit tokens
+alwaysApply: true
+---
+
+# npm registry, mirrors, and proxies
+
+`registry.npmjs.org` is often slow or blocked here. Prefer Chinese mirrors for **installs**; use the official registry (via `HTTPS_PROXY` if needed) only when **publishing** or verifying published packages.
+
+## Installs
+
+- npm / pnpm: `https://registry.npmmirror.com`
+
+## Publish / marketplace
+
+- Target: `https://registry.npmjs.org` (and VS Marketplace / Open VSX)
+- If curl/npm hangs: set `HTTPS_PROXY`/`HTTP_PROXY` from the environment rather than retrying bare
+- Never commit tokens; use `~/.identity/*.id`, `VSCE_PAT`, `OVSX_PAT`, `NPM_TOKEN`

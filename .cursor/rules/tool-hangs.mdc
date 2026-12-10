@@ -1,0 +1,35 @@
+---
+description: Avoid Cursor tool hangs/aborts observed in this workspace; recover fast
+alwaysApply: true
+---
+
+# Tool hangs and aborts (~50s)
+
+## What we observed (2026-12-10)
+
+After a long vibe-themes session, **every** tool aborted before useful work — including trivial ones:
+
+- `Shell` with `echo ok; date` → aborted (~52s)
+- `Read` of a 44-line file / terminal `1.txt` → aborted (~52–53s)
+- `Glob` for `.cursor/rules/*` → aborted
+
+So the bottleneck was **not** a slow command (no network, no large scan). It was the **Cursor tool host / agent bridge wedged**. **Restarting Cursor** restored normal latency (Shell ~200ms again).
+
+Earlier in the same day, **network** calls without timeouts also felt like hangs (`curl` to npmjs/marketplace/ovsx, `npm view`, marketplace GraphQL) especially when `HTTPS_PROXY` was unset and npmjs was flaky. Those are different from the total tool-abort failure mode.
+
+## Slow / hang sources to assume
+
+1. **Wedged tool host** — all tools abort at ~50s with no stdout. Fix: restart Cursor; stop retrying the same call.
+2. **Outbound HTTPS without timeout** — `curl`/`npm`/`vsce`/`ovsx`/marketplace APIs. Always use `--connect-timeout` / `--max-time`, or a proxy (`HTTPS_PROXY`) when registry.npmjs.org stalls. Prefer npmmirror for installs (see npm-registry-proxy rule / skel01).
+3. **Reading huge binaries via Read** — never `Read` `*.vsix`, large `.tgz`, or multi‑MB dumps; use `Shell` (`ls`, `tar -tzf`, `unzip -l`).
+4. **Unbounded Shell** — long `pnpm`/`dpkg-buildpackage`/`find` without `block_until_ms` awareness; prefer short probes first.
+5. **Heavy parallel batches** — many MCP browser + Shell + Read calls together when the host is already unhappy. Serialize when tools start aborting.
+6. **Huge tree walks** — `Glob`/`rg` over `node_modules`, generated `app/gtk`, or whole `/home/lenik` without caps.
+
+## Agent behavior (must follow)
+
+- If **two consecutive** tool calls abort with no output: **stop**, tell the user the tool host is wedged, ask for a Cursor restart. Do not keep firing tools.
+- Prefer one small `Shell` probe (`echo ok`) after a restart before big work.
+- Network: `--connect-timeout 5 --max-time 20` on curl; never wait forever on marketplace/npm.
+- Do not `Read` VSIX/tarball contents; list/pack only.
+- When publishing/deprecating extensions, keep steps small and sequential.

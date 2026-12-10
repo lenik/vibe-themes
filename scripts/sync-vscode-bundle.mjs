@@ -39,5 +39,7 @@ cpSync(srcThemes, dstThemes, { recursive: true });
 mkdirSync(dstAssets, { recursive: true });
 copyFileSync(srcIcon, join(dstAssets, "image-512.png"));
 copyFileSync(join(root, "LICENSE"), join(ext, "LICENSE"));
+copyFileSync(join(root, "README.md"), join(ext, "README.md"));
+copyFileSync(join(root, "CHANGELOG.md"), join(ext, "CHANGELOG.md"));
 
-console.log(`Synced themes + icon + LICENSE → ${ext}`);
+console.log(`Synced themes + icon + LICENSE + README + CHANGELOG → ${ext}`);

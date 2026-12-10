@@ -1,0 +1,26 @@
+{
+  "name": "minor-themes",
+  "displayName": "Minor Themes (\u2192 Vibe Themes)",
+  "description": "Deprecated: renamed to Vibe Themes. Install Lenik.vibe-themes-vscode instead.",
+  "version": "1.0.15",
+  "publisher": "Lenik",
+  "license": "GPL",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lenik/vibe-themes.git"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "extensionDependencies": [
+    "Lenik.vibe-themes-vscode"
+  ],
+  "extensionPack": [
+    "Lenik.vibe-themes-vscode"
+  ],
+  "contributes": {},
+  "icon": "assets/image-512.png"
+}

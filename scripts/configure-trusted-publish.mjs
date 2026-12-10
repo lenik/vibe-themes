@@ -2,24 +2,24 @@
 /**
  * Configure npm Trusted Publishing (GitHub Actions OIDC) for vibe-themes.
  *
- * Prefers the npm CLI (`npm trust github`, npm ≥ 11.15). Bypass-2FA GATs cannot
- * create trust relationships — use a web/OTP session instead (same as skel01).
+ * Trust POST succeeds with a publish-capable token and returns 201 — no OTP
+ * header required (OTP is only needed for stage approve / some account actions).
+ * Bypass-2FA GATs are rejected by npm for this endpoint; use a non-bypass GAT
+ * or a web session token in that case.
  *
  * Usage:
  *   node scripts/configure-trusted-publish.mjs
  *   NPM_TOKEN=… node scripts/configure-trusted-publish.mjs
- *   # or after npm login --auth-type=web:
- *   npm trust github vibe-themes --file publish.yml --repo lenik/minor-themes --allow-publish --allow-stage-publish -y
  */
-import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { join } from "node:path";
 
+const REGISTRY = "https://registry.npmjs.org";
 const REPO = "lenik/minor-themes";
 const WORKFLOW = "publish.yml";
 const PACKAGE = "vibe-themes";
-const REGISTRY = "https://registry.npmjs.org";
+const PERMISSIONS = ["createPackage", "createStagedPackage", "manageDistTags"];
 
 function readNpmToken() {
   if (process.env.NPM_TOKEN) return process.env.NPM_TOKEN.trim();
@@ -34,78 +34,105 @@ function readNpmToken() {
   return m ? m[1].trim() : null;
 }
 
-function run(cmd, args, env = {}) {
-  console.log(`$ ${cmd} ${args.join(" ")}`);
-  const res = spawnSync(cmd, args, {
-    stdio: "inherit",
-    env: { ...process.env, ...env },
-  });
-  return res.status ?? 1;
+function desired() {
+  return {
+    type: "github",
+    claims: {
+      repository: REPO,
+      workflow_ref: { file: WORKFLOW },
+    },
+    permissions: PERMISSIONS,
+  };
 }
 
-function withNpmjsAuth(fn) {
-  const token = readNpmToken();
-  const tmp = join(tmpdir(), `vibe-themes-npmrc-${process.pid}`);
-  const lines = [`registry=${REGISTRY}`];
-  if (token) lines.push(`//registry.npmjs.org/:_authToken=${token}`);
-  writeFileSync(tmp, `${lines.join("\n")}\n`);
+function matchesDesired(cfg) {
+  return (
+    cfg?.type === "github" &&
+    cfg?.claims?.repository === REPO &&
+    (cfg?.claims?.workflow_ref?.file === WORKFLOW ||
+      cfg?.claims?.workflowFilename === WORKFLOW ||
+      cfg?.claims?.workflow_filename === WORKFLOW)
+  );
+}
+
+async function npmFetch(path, { method = "GET", token, body } = {}) {
+  const headers = {
+    Accept: "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const res = await fetch(`${REGISTRY}${path}`, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await res.text();
+  let data;
   try {
-    return fn({
-      NPM_CONFIG_USERCONFIG: tmp,
-      npm_config_registry: REGISTRY,
-      NPM_CONFIG_REGISTRY: REGISTRY,
-      ...(token ? { NPM_TOKEN: token, NODE_AUTH_TOKEN: token } : {}),
-    });
-  } finally {
-    try {
-      unlinkSync(tmp);
-    } catch {
-      /* ignore */
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = { raw: text };
+  }
+  return { res, data, text, notice: res.headers.get("npm-notice") || "" };
+}
+
+async function main() {
+  const token = readNpmToken();
+  if (!token) {
+    console.error("No npm token. Set NPM_TOKEN or //registry.npmjs.org/:_authToken in npmrc.");
+    process.exit(1);
+  }
+
+  const enc = encodeURIComponent(PACKAGE);
+  console.log(`Configuring Trusted Publisher → GitHub ${REPO} / ${WORKFLOW}`);
+  console.log(`Package: ${PACKAGE} (POST, no OTP)`);
+
+  const list = await npmFetch(`/-/package/${enc}/trust`, { token });
+  if (list.res.ok) {
+    const existing = Array.isArray(list.data) ? list.data : [];
+    if (existing.some(matchesDesired)) {
+      console.log(`✓ ${PACKAGE}: already configured`);
+      return;
+    }
+  } else if (list.res.status !== 404) {
+    const bypass = /bypass two-factor|bypass_2fa|bypass2fa/i.test(`${list.text} ${list.notice}`);
+    if (bypass) {
+      console.error(
+        "This token is a bypass-2FA GAT; npm refuses trust read/write with it.\n" +
+          "Use a non-bypass publish GAT (POST returns 201, no OTP) or a web login token.",
+      );
+      process.exit(1);
     }
   }
-}
 
-function main() {
-  console.log(`Configuring Trusted Publisher → GitHub ${REPO} / ${WORKFLOW}`);
-  console.log(`Package: ${PACKAGE}`);
-  console.log(
-    "Note: bypass-2FA GATs cannot call trust APIs. Prefer:\n" +
-      "  npm login --auth-type=web --registry https://registry.npmjs.org\n" +
-      "then re-run this script (or the npm trust command below).\n",
-  );
+  // API expects an array body; 201 Created on success — no OTP.
+  const created = await npmFetch(`/-/package/${enc}/trust`, {
+    method: "POST",
+    token,
+    body: [desired()],
+  });
 
-  const code = withNpmjsAuth((env) =>
-    run(
-      "npm",
-      [
-        "trust",
-        "github",
-        PACKAGE,
-        "--file",
-        WORKFLOW,
-        "--repo",
-        REPO,
-        "--allow-publish",
-        "--allow-stage-publish",
-        "-y",
-      ],
-      env,
-    ),
-  );
-
-  if (code !== 0) {
-    console.error(
-      "\nTrusted Publisher not configured. After web/OTP login, run:\n" +
-        `  npm trust github ${PACKAGE} --file ${WORKFLOW} --repo ${REPO} --allow-publish --allow-stage-publish -y\n` +
-        "Then approve any staged release:\n" +
-        "  npm stage list\n" +
-        "  npm stage approve <stage-id>\n",
-    );
-    process.exit(code || 1);
+  if (created.res.status === 201 || created.res.ok) {
+    console.log(`✓ ${PACKAGE}: configured (HTTP ${created.res.status})`);
+    console.log("Future publishes: GitHub release / workflow_dispatch → .github/workflows/publish.yml");
+    return;
+  }
+  if (created.res.status === 409) {
+    console.log(`✓ ${PACKAGE}: already configured (conflict)`);
+    return;
   }
 
-  console.log("\nTrusted Publisher configured.");
-  console.log("Future publishes: GitHub release / workflow_dispatch → .github/workflows/publish.yml");
+  const bypass = /bypass two-factor|bypass_2fa|bypass2fa/i.test(`${created.text} ${created.notice}`);
+  console.error(`✗ ${PACKAGE}: HTTP ${created.res.status}`, created.data);
+  if (bypass) {
+    console.error(
+      "Bypass-2FA GAT blocked. Use a non-bypass publish token — trust POST works without OTP and returns 201.",
+    );
+  }
+  process.exit(1);
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -31,6 +31,12 @@ app/intellij/
 app/emacs/
 app/vim/
 app/gtk/
+app/kate/
+app/helix/
+app/bat/
+app/latex/
+app/office/
+app/opendocument/
 
 # Copied into extension for VSIX packaging
 app/vscode/themes/

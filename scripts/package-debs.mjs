@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Build Architecture: all .deb packages for app/{gtk,vim,emacs,eclipse,intellij}.
+ * Build Architecture: all .deb packages for
+ * app/{gtk,vim,emacs,eclipse,intellij,kate,helix,bat}.
  * Artifacts land in dist/*.deb (and debian/../../*.deb from dpkg-buildpackage).
  *
  *   node scripts/package-debs.mjs

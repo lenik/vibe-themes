@@ -4,10 +4,38 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.15] — 2026-12-11
+
 ### Added
 
 - Debian packaging (`debian/*`) for `vibe-themes-{gtk,vim,emacs,eclipse,intellij}` (`pnpm run package:debs`).
 - VS Code extension publish helper (`pnpm run package:vscode:publish` → Marketplace + Open VSX).
+- **Festival** group (after Vibe): Jan–Dec months as seasonal light/dark pairs.
+- **Web + Biz** styleclass palettes: `webPalettes` / `bizPalettes`, CSS vars `--vibe-web-*` and `--vibe-biz-*`.
+- Persona hormone-tone families: **Tycoon**, **Rugged**, **Agent**, **Heir**, **Lolita** (light/dark).
+- Vibe: **Windows 95** and **MS-DOS** light/dark pairs; **OSX** light/dark; **Resident Evil** (dark); **Ballet**; **Perfume / Makeup / Watermelon / Grape / Tomato / 杨枝甘露**.
+- Home locale switcher: English / 简体中文 / 日本語 — chrome, catalog/docs/switcher labels, portal nav/hero.
+- Theme switcher scheme filter is exact (dark-only themes only under dark; light-only only under light).
+- Vibe: Only Yesterday is light-only; Game of Thrones is dark-only.
+- Switcher / catalog labels drop Light / Dark / Country prefixes.
+- Lookfeel / composite previews for each theme id on the home Docs pages.
+
+### Changed
+
+- Theme docs upgraded to full **design-language briefs** (pillars, color roles, product-line fit, do/don’t, materials, mood references); home Catalog surfaces the same.
+- Group order is now **Persona → Vibe → Festival → Country**.
+- Renamed styleclass set **erp → biz** (`--vibe-biz-*`, `BIZ_STYLECLASSES`).
+- `pnpm run sync` is an **optional** worldman re-pull (not required for day-to-day edits); remaps months into Festival.
+- **Country** trimmed to populous / distinctive families only (`scripts/country-keep.mjs`) — no longer aligned to zfr i18n tiers (122 themes).
+- Removed named festival extras and prior persona extras (Scholar / Hacker / Artist / Zen / Noir / Cottage / Y2K).
+- Per-theme SVG icons (`getThemeIconSvg` / `web/icons-data.*`).
+- Theme switcher: fixed palette FAB; one-row toolbar (search + light/dark toggle + list/icon toggle); compact lists; preview sticks across icon/row gaps. Light/dark filter is exclusive (default light).
+- Replaced `index/` + old `demo/` with flagship [`home/`](home/) (React + Tailwind + vibe-themes): Studio, Catalog, Docs, Demo.
+- Design docs under [`docs/`](docs/) (Markdown → `generate:docs` → home Docs); **one file per theme id** in `docs/themes/{group}/{id}.md` → `themes.json`; Catalog left pane for groups.
+- Theme switcher panel: width fits **8 icons/row**; fixed frame height across list/icon modes.
+- Switcher FAB / toolbar use **Lucide** monochrome stroke icons (`currentColor`); theme tiles use Lucide marks tinted with theme colors.
+- Preview label shows on the active group header (`PERSONA · Light Lesbian`), not the site topbar.
+- Docs navigation no longer applies the selected theme to the site chrome — only the corner switcher changes theme; lookfeel embeds stay in page content.
 
 ## [1.0.14] — 2026-12-10
 

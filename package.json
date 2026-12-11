@@ -60,7 +60,8 @@
     "package:vscode:publish": "pnpm --filter vibe-themes-vscode run publish",
     "trusted-publish:vscode": "node scripts/configure-vscode-trusted-publish.mjs",
     "versions:check": "node scripts/sync-versions.mjs",
-    "versions:sync": "node scripts/sync-versions.mjs --write"
+    "versions:sync": "node scripts/sync-versions.mjs --write",
+    "package": "pnpm pack --pack-destination dist"
   },
   "devDependencies": {
     "lucide-static": "0.511.0"

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "name": "vibe-themes-demo",
+  "framework": null,
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm run generate:web && pnpm run generate:index && pnpm run generate:docs && pnpm --filter vibe-themes-home run build",
+  "outputDirectory": "home/dist",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|media/|scenes/|fonts/|favicon\\.png).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+

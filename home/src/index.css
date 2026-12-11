@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@import "vibe-themes/web/base.css";
+@import "vibe-themes/web/switcher.css";
+@import "./styles/fonts.css";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-sans: "Sora", "Segoe UI", "Helvetica Neue", sans-serif;
+  --color-vibe-window: var(--vibe-window-bg);
+  --color-vibe-surface: var(--vibe-surface-bg);
+  --color-vibe-panel: var(--vibe-panel-bg);
+  --color-vibe-card: var(--vibe-card-bg);
+  --color-vibe-fg: var(--vibe-window-fg);
+  --color-vibe-muted: var(--vibe-muted-fg);
+  --color-vibe-action: var(--vibe-action-fg);
+  --color-vibe-interval: var(--vibe-interval-fg);
+  --color-vibe-border: var(--vibe-border);
+  --color-vibe-selected: var(--vibe-selected-bg);
+  --color-vibe-shadow: var(--vibe-window-shadow);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--vibe-window-bg);
+    color: var(--vibe-window-fg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--vibe-action-fg) 28%, transparent);
+  }
+}
+
+/* Figma-like canvas grid */
+.fig-canvas {
+  background-color: color-mix(in srgb, var(--vibe-window-bg) 92%, var(--vibe-panel-bg));
+  background-image:
+    radial-gradient(
+      color-mix(in srgb, var(--vibe-border) 55%, transparent) 0.7px,
+      transparent 0.7px
+    );
+  background-size: 18px 18px;
+}
+
+.fig-frame {
+  outline: 1px solid color-mix(in srgb, var(--vibe-border) 70%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #fff 35%, transparent),
+    0 24px 64px color-mix(in srgb, var(--vibe-window-shadow) 22%, transparent);
+}
+
+.fig-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vibe-muted-fg);
+  opacity: 0.78;
+}
+
+@keyframes fig-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fig-rise {
+  animation: fig-rise 0.55s ease both;
+}
+
+.fig-rise-delay-1 {
+  animation-delay: 0.08s;
+}
+.fig-rise-delay-2 {
+  animation-delay: 0.16s;
+}
+.fig-rise-delay-3 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig-rise {
+    animation: none;
+  }
+}
+
+/* Docs prose (from compiled Markdown) */
+.docs-prose {
+  line-height: 1.55;
+}
+.docs-prose > :first-child {
+  margin-top: 0;
+}
+.docs-prose h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+.docs-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.5rem;
+}
+.docs-prose h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
+}
+.docs-prose p,
+.docs-prose ul,
+.docs-prose ol,
+.docs-prose table {
+  margin: 0.65rem 0;
+}
+.docs-prose ul,
+.docs-prose ol {
+  padding-left: 1.25rem;
+}
+.docs-prose li + li {
+  margin-top: 0.25rem;
+}
+.docs-prose a {
+  color: var(--vibe-action-fg);
+}
+.docs-prose code {
+  font-size: 0.86em;
+  padding: 0.08rem 0.28rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--vibe-panel-bg) 80%, var(--vibe-border));
+}
+.docs-prose pre {
+  overflow: auto;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: var(--vibe-panel-bg);
+  border: 1px solid color-mix(in srgb, var(--vibe-border) 70%, transparent);
+  font-size: 0.8rem;
+}
+.docs-prose pre code {
+  padding: 0;
+  background: transparent;
+}
+.docs-table-wrap {
+  overflow: auto;
+  margin: 0.75rem 0;
+}
+.docs-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.docs-prose th,
+.docs-prose td {
+  border: 1px solid color-mix(in srgb, var(--vibe-border) 75%, transparent);
+  padding: 0.4rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+.docs-prose th {
+  background: var(--vibe-panel-bg);
+  font-weight: 600;
+}
+
+/* Locale FAB — sits left of the vibe theme switcher (bottom-right). */
+.vibe-locale-switcher {
+  position: fixed;
+  z-index: 9999;
+  bottom: 1.25rem;
+  right: calc(1.25rem + 2.5rem + 0.55rem);
+  font-family: var(--font-sans);
+}
+
+.vibe-locale-switcher__fab {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--vibe-border, #ccc);
+  background: var(--vibe-panel-bg, #fff);
+  color: var(--vibe-window-fg, #111);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--vibe-window-shadow, #000) 28%, transparent);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.vibe-locale-switcher__fab:hover {
+  transform: scale(1.04);
+  background: var(--vibe-selected-bg, #eee);
+}
+
+.vibe-locale-switcher__code {
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.vibe-locale-switcher__menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.45rem);
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  min-width: 8.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--vibe-border, #ccc);
+  background: var(--vibe-surface-bg, #fff);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--vibe-window-shadow, #000) 30%, transparent);
+}
+
+.vibe-locale-switcher__option {
+  appearance: none;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.vibe-locale-switcher__option:hover {
+  background: color-mix(in srgb, var(--vibe-selected-bg, #eee) 85%, transparent);
+}
+
+.vibe-locale-switcher__option.is-active {
+  background: var(--vibe-selected-bg, #eee);
+  color: var(--vibe-action-fg, #666);
+  font-weight: 600;
+}

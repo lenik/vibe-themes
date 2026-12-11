@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe-theme="country-indonesia">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indonesia (Light) — lookfeel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vibe-window-bg: #F8F6F2;
+      --vibe-window-fg: #000000;
+      --vibe-window-shadow: #817065;
+      --vibe-panel-bg: #F1EEE9;
+      --vibe-surface-bg: #FDFDFC;
+      --vibe-muted-fg: #5a4548;
+      --vibe-action-fg: #A83524;
+      --vibe-prompt-bg: #FDFDFC;
+      --vibe-interval-bg: #DEEDE4;
+      --vibe-interval-fg: #2E6B4D;
+      --vibe-quote-bg: #FDFDFC;
+      --vibe-quote-glow: #A83524;
+      --vibe-quote-text: #422E24;
+      --vibe-card-bg: #FDFDFC;
+      --vibe-selected-bg: #DEEDE4;
+      --vibe-today-bg: #DEEDE4;
+      --vibe-border: #CFC8BF;
+      --vibe-weekday-header: #2E6B4D;
+      --vibe-chart-highlight: #A83524;
+      --font-display:"Cinzel",Georgia,serif;--font-body:"Plus Jakarta Sans",system-ui,sans-serif;
+    }
+    
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--vibe-window-bg);color:var(--vibe-window-fg);font-family:var(--font-body)}
+.bt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh}
+.bt-cloth{position:relative;padding:3rem 2rem;display:flex;flex-direction:column;justify-content:space-between;color:var(--vibe-window-bg);background:
+  radial-gradient(circle at 50% 50%,transparent 0 .35rem,color-mix(in srgb,var(--vibe-window-bg) 25%,transparent) .35rem .5rem,transparent .5rem) 0 0/2.4rem 2.4rem,
+  radial-gradient(circle at 0 0,transparent 0 .35rem,color-mix(in srgb,var(--vibe-window-bg) 25%,transparent) .35rem .5rem,transparent .5rem) 0 0/2.4rem 2.4rem,
+  var(--vibe-action-fg)}
+.bt-cloth small{font-size:.68rem;letter-spacing:.35em;text-transform:uppercase}
+.bt-cloth h1{margin:.8rem 0 0;font:700 clamp(2.4rem,5vw,3.8rem)/1.1 var(--font-display);padding:1rem 1.2rem;background:var(--vibe-window-bg);color:var(--vibe-chart-highlight)}
+.bt-cloth p{margin:0;padding:1rem 1.2rem;max-width:22rem;background:var(--vibe-window-bg);color:var(--vibe-muted-fg);line-height:1.75;font-size:.9rem}
+.bt-flow{padding:3rem clamp(1.4rem,5vw,4rem)}
+.bt-flow h2{margin:0 0 2rem;font:600 .8rem var(--font-display);letter-spacing:.4em;text-transform:uppercase;color:var(--vibe-action-fg)}
+.bt-st{position:relative;padding:0 0 2rem 2.6rem;border-left:2px solid var(--vibe-border);margin-left:.8rem}
+.bt-st::before{content:"";position:absolute;left:-.62rem;top:.2rem;width:1.1rem;height:1.1rem;transform:rotate(45deg);background:var(--vibe-action-fg);border:2px solid var(--vibe-window-bg)}
+.bt-st:nth-child(3)::before{background:var(--vibe-interval-fg)}.bt-st:nth-child(4)::before{background:var(--vibe-weekday-header)}.bt-st:nth-child(5)::before{background:var(--vibe-chart-highlight)}
+.bt-st b{display:block;font:600 1.3rem var(--font-display);color:var(--vibe-window-fg)}
+.bt-st em{display:block;margin:.2rem 0 .5rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-style:normal;color:var(--vibe-action-fg)}
+.bt-st p{margin:0;font-size:.92rem;line-height:1.85;color:var(--vibe-muted-fg)}
+.bt-motif{margin-top:.5rem;padding:1.3rem 1.5rem;background:var(--vibe-quote-bg);color:var(--vibe-quote-text);font:400 1rem/1.8 var(--font-body)}
+.bt-motif b{font-family:var(--font-display);color:var(--vibe-chart-highlight)}
+@media(max-width:800px){.bt{grid-template-columns:1fr}.bt-cloth{min-height:22rem}}
+
+  </style>
+</head>
+<body>
+
+<div class="bt">
+  <aside class="bt-cloth"><div><small>Kauman · Yogyakarta · sejak 1952</small><h1>Batik Tulis<br>Kauman</h1></div><p>Setiap garis lilin ditulis dengan canting; setiap kain membutuhkan sebulan dan kesabaran seorang ibu. No two cloths here are ever the same.</p></aside>
+  <main class="bt-flow">
+    <h2>Dari lilin ke warna</h2>
+    <div class="bt-st"><b>Nyanting</b><em>step 1 · wax writing</em><p>Hot wax flows from a copper canting. A hand-drawn kawung or parang motif holds the first colour out of the cloth.</p></div>
+    <div class="bt-st"><b>Nyolet</b><em>step 2 · first dye</em><p>Indigo vat, three dips, each overnight. The wax stays white; the rest drinks colour.</p></div>
+    <div class="bt-st"><b>Nglorod</b><em>step 3 · boil off</em><p>The wax melts away in a boiling bath, and the pattern appears — pale, exact, a little irregular on purpose.</p></div>
+    <div class="bt-st"><b>Njemur</b><em>step 4 · shade-dry</em><p>Hung in the courtyard in soft light. A cloth is never dried in the sun; it would fade its memory.</p></div>
+    <div class="bt-motif"><b>Parang</b> — diagonal blades of a sword-wave, once reserved for the royal court. Today anyone may wear it, but few can resist standing straighter.</div>
+  </main>
+</div>
+</body>
+</html>

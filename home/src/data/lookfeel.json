@@ -1,0 +1,635 @@
+{
+  "generatedAt": "2026-12-11T05:59:15.255Z",
+  "themes": {
+    "innocent": {
+      "family": "Innocent",
+      "fonts": "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;700",
+      "fontVars": "--font-display:\"Fraunces\",Georgia,serif;--font-body:\"Nunito\",system-ui,sans-serif;"
+    },
+    "dark-innocent": {
+      "family": "Innocent",
+      "fonts": "Quicksand:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;1,400",
+      "fontVars": "--font-display:\"Lora\",Georgia,serif;--font-body:\"Quicksand\",system-ui,sans-serif;"
+    },
+    "light-maiden": {
+      "family": "Maiden",
+      "fonts": "Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&family=Lato:wght@400;700",
+      "fontVars": "--font-display:\"Cormorant Garamond\",Georgia,serif;--font-body:\"Lato\",system-ui,sans-serif;"
+    },
+    "dark-maiden": {
+      "family": "Maiden",
+      "fonts": "IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:wght@300;400",
+      "fontVars": "--font-display:\"IM Fell English\",Georgia,serif;--font-body:\"Spectral\",Georgia,serif;"
+    },
+    "light-lgbtq": {
+      "family": "LGBTQ",
+      "fonts": "Space+Grotesk:wght@400;500;700&family=Work+Sans:wght@400;500;600",
+      "fontVars": "--font-display:\"Space Grotesk\",system-ui,sans-serif;--font-body:\"Work Sans\",system-ui,sans-serif;"
+    },
+    "dark-lgbtq": {
+      "family": "LGBTQ",
+      "fonts": "Bungee&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500",
+      "fontVars": "--font-display:\"Bungee\",Impact,sans-serif;--font-body:\"IBM Plex Sans\",system-ui,sans-serif;"
+    },
+    "light-lesbian": {
+      "family": "Lesbian",
+      "fonts": "DM+Serif+Display:ital@0;1&family=Karla:ital,wght@0,400;0,500;1,400",
+      "fontVars": "--font-display:\"DM Serif Display\",Georgia,serif;--font-body:\"Karla\",system-ui,sans-serif;"
+    },
+    "dark-lesbian": {
+      "family": "Lesbian",
+      "fonts": "Playfair+Display:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;500",
+      "fontVars": "--font-display:\"Playfair Display\",Georgia,serif;--font-body:\"Karla\",system-ui,sans-serif;"
+    },
+    "light-lady": {
+      "family": "Lady",
+      "fonts": "Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500",
+      "fontVars": "--font-display:\"Bodoni Moda\",Georgia,serif;--font-body:\"Jost\",system-ui,sans-serif;"
+    },
+    "dark-lady": {
+      "family": "Lady",
+      "fonts": "Cormorant:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;700",
+      "fontVars": "--font-display:\"Cormorant\",Georgia,serif;--font-body:\"Manrope\",system-ui,sans-serif;"
+    },
+    "light-gal": {
+      "family": "Gal",
+      "fonts": "Rubik+Mono+One&family=Poppins:wght@400;500;600;700&family=Pacifico",
+      "fontVars": "--font-display:\"Rubik Mono One\",Impact,sans-serif;--font-body:\"Poppins\",system-ui,sans-serif;"
+    },
+    "dark-gal": {
+      "family": "Gal",
+      "fonts": "Anton&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600",
+      "fontVars": "--font-display:\"Anton\",Impact,sans-serif;--font-body:\"DM Sans\",system-ui,sans-serif;"
+    },
+    "light-tomboy": {
+      "family": "Tomboy",
+      "fonts": "Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Special+Elite",
+      "fontVars": "--font-display:\"Barlow Condensed\",Impact,sans-serif;--font-body:\"Barlow\",system-ui,sans-serif;"
+    },
+    "dark-tomboy": {
+      "family": "Tomboy",
+      "fonts": "Oswald:wght@400;500;700&family=Inter:wght@400;500;600&family=Share+Tech+Mono",
+      "fontVars": "--font-display:\"Oswald\",Impact,sans-serif;--font-body:\"Inter\",system-ui,sans-serif;"
+    },
+    "light-gym-bro": {
+      "family": "Gym-Bro",
+      "fonts": "Archivo:wght@400;600;800;900&family=Archivo+Narrow:wght@500;700&family=JetBrains+Mono:wght@400;600",
+      "fontVars": "--font-display:\"Archivo\",system-ui,sans-serif;--font-body:\"Archivo Narrow\",\"Archivo\",system-ui,sans-serif;"
+    },
+    "dark-gym-bro": {
+      "family": "Gym-Bro",
+      "fonts": "Big+Shoulders+Display:wght@500;700;900&family=Barlow:wght@400;500;600&family=Roboto+Mono:wght@400;500",
+      "fontVars": "--font-display:\"Big Shoulders Display\",Impact,sans-serif;--font-body:\"Barlow\",system-ui,sans-serif;"
+    },
+    "light-femboy": {
+      "family": "Femboy",
+      "fonts": "Italiana&family=Hanken+Grotesk:wght@300;400;500",
+      "fontVars": "--font-display:\"Italiana\",Georgia,serif;--font-body:\"Hanken Grotesk\",system-ui,sans-serif;"
+    },
+    "dark-femboy": {
+      "family": "Femboy",
+      "fonts": "Nunito+Sans:wght@300;400;600;700&family=Fraunces:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400",
+      "fontVars": "--font-display:\"Fraunces\",Georgia,serif;--font-body:\"Nunito Sans\",system-ui,sans-serif;"
+    },
+    "light-moe-girl": {
+      "family": "Moe-Girl",
+      "fonts": "Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700",
+      "fontVars": "--font-display:\"Fredoka\",system-ui,sans-serif;--font-body:\"Zen Maru Gothic\",system-ui,sans-serif;"
+    },
+    "dark-moe-girl": {
+      "family": "Moe-Girl",
+      "fonts": "M+PLUS+Rounded+1c:wght@400;500;700;800&family=Baloo+2:wght@500;700&family=Roboto+Mono:wght@400",
+      "fontVars": "--font-display:\"Baloo 2\",\"M PLUS Rounded 1c\",system-ui,sans-serif;--font-body:\"M PLUS Rounded 1c\",system-ui,sans-serif;"
+    },
+    "light-tycoon": {
+      "family": "Tycoon",
+      "fonts": "Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500",
+      "fontVars": "--font-display:\"Libre Caslon Text\",Georgia,serif;--font-body:\"Libre Franklin\",system-ui,sans-serif;"
+    },
+    "dark-tycoon": {
+      "family": "Tycoon",
+      "fonts": "Cinzel:wght@400;500;700&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400",
+      "fontVars": "--font-display:\"Cinzel\",Georgia,serif;--font-body:\"Montserrat\",system-ui,sans-serif;"
+    },
+    "light-rugged": {
+      "family": "Rugged",
+      "fonts": "Rokkitt:wght@500;700;900&family=Source+Sans+3:wght@400;500;600&family=Courier+Prime",
+      "fontVars": "--font-display:\"Rokkitt\",Georgia,serif;--font-body:\"Source Sans 3\",system-ui,sans-serif;"
+    },
+    "dark-rugged": {
+      "family": "Rugged",
+      "fonts": "Zilla+Slab:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@400;500&family=Fira+Code:wght@400",
+      "fontVars": "--font-display:\"Zilla Slab\",Georgia,serif;--font-body:\"Work Sans\",system-ui,sans-serif;"
+    },
+    "light-agent": {
+      "family": "Agent",
+      "fonts": "IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;500",
+      "fontVars": "--font-display:\"IBM Plex Serif\",Georgia,serif;--font-body:\"IBM Plex Sans\",system-ui,sans-serif;"
+    },
+    "dark-agent": {
+      "family": "Agent",
+      "fonts": "Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500",
+      "fontVars": "--font-display:\"Chakra Petch\",system-ui,sans-serif;--font-body:\"Inter\",system-ui,sans-serif;"
+    },
+    "light-heir": {
+      "family": "Heir",
+      "fonts": "Cormorant+SC:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700",
+      "fontVars": "--font-display:\"Cormorant SC\",\"EB Garamond\",Georgia,serif;--font-body:\"EB Garamond\",Georgia,serif;"
+    },
+    "dark-heir": {
+      "family": "Heir",
+      "fonts": "Playfair+Display+SC:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@400;700",
+      "fontVars": "--font-display:\"Playfair Display SC\",Georgia,serif;--font-body:\"Crimson Pro\",Georgia,serif;"
+    },
+    "light-lolita": {
+      "family": "Lolita",
+      "fonts": "Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Quattrocento:wght@400;700",
+      "fontVars": "--font-display:\"Playfair Display\",Georgia,serif;--font-body:\"Quattrocento\",Georgia,serif;"
+    },
+    "dark-lolita": {
+      "family": "Lolita",
+      "fonts": "Cormorant+Infant:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Mulish:wght@300;400;600",
+      "fontVars": "--font-display:\"Marcellus\",\"Cormorant Infant\",Georgia,serif;--font-body:\"Mulish\",system-ui,sans-serif;"
+    },
+    "light-ms-dos": {
+      "family": "MS-DOS",
+      "fonts": "VT323&family=IBM+Plex+Mono:wght@400;500;600",
+      "fontVars": "--font-display:\"VT323\",\"Courier New\",monospace;--font-body:\"IBM Plex Mono\",ui-monospace,monospace;"
+    },
+    "ms-dos": {
+      "family": "MS-DOS",
+      "fonts": "VT323&family=Fira+Code:wght@400;500",
+      "fontVars": "--font-display:\"VT323\",\"Courier New\",monospace;--font-body:\"Fira Code\",ui-monospace,monospace;"
+    },
+    "matrix-ii": {
+      "family": "Matrix-II",
+      "fonts": "Share+Tech+Mono&family=Rajdhani:wght@500;600;700",
+      "fontVars": "--font-display:\"Rajdhani\",\"Share Tech Mono\",sans-serif;--font-body:\"Share Tech Mono\",ui-monospace,monospace;"
+    },
+    "resident-evil": {
+      "family": "Resident-Evil",
+      "fonts": "Special+Elite&family=Cormorant+SC:wght@500;700",
+      "fontVars": "--font-display:\"Cormorant SC\",Georgia,serif;--font-body:\"Special Elite\",\"Courier New\",monospace;"
+    },
+    "light-windows-95": {
+      "family": "Windows-95",
+      "fonts": "Silkscreen:wght@400;700&family=Public+Sans:wght@400;500;600",
+      "fontVars": "--font-display:\"Silkscreen\",\"Public Sans\",sans-serif;--font-body:\"Public Sans\",Tahoma,sans-serif;"
+    },
+    "windows-95": {
+      "family": "Windows-95",
+      "fonts": "Pixelify+Sans:wght@400;600&family=Source+Sans+3:wght@400;600",
+      "fontVars": "--font-display:\"Pixelify Sans\",\"Source Sans 3\",sans-serif;--font-body:\"Source Sans 3\",Tahoma,sans-serif;"
+    },
+    "osx": {
+      "family": "OSX",
+      "fonts": "Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800",
+      "fontVars": "--font-display:\"Inter Tight\",\"Inter\",system-ui,sans-serif;--font-body:\"Inter\",system-ui,sans-serif;"
+    },
+    "dark-osx": {
+      "family": "OSX",
+      "fonts": "Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700",
+      "fontVars": "--font-display:\"Manrope\",\"DM Sans\",system-ui,sans-serif;--font-body:\"DM Sans\",system-ui,sans-serif;"
+    },
+    "light-x-files": {
+      "family": "X-Files",
+      "fonts": "Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:wght@400;700",
+      "fontVars": "--font-display:\"Libre Baskerville\",Georgia,serif;--font-body:\"Courier Prime\",\"Courier New\",monospace;"
+    },
+    "dark-x-files": {
+      "family": "X-Files",
+      "fonts": "Oswald:wght@400;500;600&family=Overpass+Mono:wght@400;600",
+      "fontVars": "--font-display:\"Oswald\",\"Arial Narrow\",sans-serif;--font-body:\"Overpass Mono\",ui-monospace,monospace;"
+    },
+    "light-only-yesterday": {
+      "family": "Yesterday",
+      "fonts": "Zen+Old+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500",
+      "fontVars": "--font-display:\"Zen Old Mincho\",\"Noto Serif JP\",serif;--font-body:\"Zen Kaku Gothic New\",\"Noto Sans JP\",sans-serif;"
+    },
+    "light-morandi": {
+      "family": "Morandi",
+      "fonts": "Jost:wght@300;400;500&family=Newsreader:ital,wght@0,400;0,500;1,400",
+      "fontVars": "--font-display:\"Newsreader\",Georgia,serif;--font-body:\"Jost\",system-ui,sans-serif;"
+    },
+    "dark-morandi": {
+      "family": "Morandi",
+      "fonts": "Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Libre Caslon Text\",Georgia,serif;--font-body:\"Work Sans\",system-ui,sans-serif;"
+    },
+    "light-aroma": {
+      "family": "Aroma",
+      "fonts": "Young+Serif&family=Outfit:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Young Serif\",Georgia,serif;--font-body:\"Outfit\",system-ui,sans-serif;"
+    },
+    "dark-aroma": {
+      "family": "Aroma",
+      "fonts": "Cormorant:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500",
+      "fontVars": "--font-display:\"Cormorant\",\"Cormorant Garamond\",Georgia,serif;--font-body:\"Manrope\",system-ui,sans-serif;"
+    },
+    "light-ballet": {
+      "family": "Ballet",
+      "fonts": "Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&family=Nunito+Sans:wght@300;400;600",
+      "fontVars": "--font-display:\"Bodoni Moda\",Didot,serif;--font-body:\"Nunito Sans\",system-ui,sans-serif;"
+    },
+    "dark-ballet": {
+      "family": "Ballet",
+      "fonts": "Playfair+Display:ital,wght@0,400;0,600;1,400&family=Figtree:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Playfair Display\",Georgia,serif;--font-body:\"Figtree\",system-ui,sans-serif;"
+    },
+    "light-perfume": {
+      "family": "Perfume",
+      "fonts": "Gilda+Display&family=Hanken+Grotesk:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Gilda Display\",Didot,serif;--font-body:\"Hanken Grotesk\",system-ui,sans-serif;"
+    },
+    "dark-perfume": {
+      "family": "Perfume",
+      "fonts": "Marcellus&family=Instrument+Sans:wght@400;500;600",
+      "fontVars": "--font-display:\"Marcellus\",Georgia,serif;--font-body:\"Instrument Sans\",system-ui,sans-serif;"
+    },
+    "light-makeup": {
+      "family": "Makeup",
+      "fonts": "Abril+Fatface&family=Poppins:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Abril Fatface\",Didot,serif;--font-body:\"Poppins\",system-ui,sans-serif;"
+    },
+    "dark-makeup": {
+      "family": "Makeup",
+      "fonts": "Yeseva+One&family=Mulish:wght@300;400;600;700",
+      "fontVars": "--font-display:\"Yeseva One\",Georgia,serif;--font-body:\"Mulish\",system-ui,sans-serif;"
+    },
+    "light-grape": {
+      "family": "Grape",
+      "fonts": "Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Albert+Sans:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Spectral\",Georgia,serif;--font-body:\"Albert Sans\",system-ui,sans-serif;"
+    },
+    "light-tomato": {
+      "family": "Tomato",
+      "fonts": "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Nunito:wght@400;600;700",
+      "fontVars": "--font-display:\"Fraunces\",Georgia,serif;--font-body:\"Nunito\",system-ui,sans-serif;"
+    },
+    "light-mangosteen": {
+      "family": "Mangosteen",
+      "fonts": "Gloock&family=Sarabun:wght@300;400;500;700",
+      "fontVars": "--font-display:\"Gloock\",Georgia,serif;--font-body:\"Sarabun\",system-ui,sans-serif;"
+    },
+    "light-knit": {
+      "family": "Knit",
+      "fonts": "Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700",
+      "fontVars": "--font-display:\"Gelasio\",Georgia,serif;--font-body:\"Quicksand\",system-ui,sans-serif;"
+    },
+    "dark-knit": {
+      "family": "Knit",
+      "fonts": "Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700",
+      "fontVars": "--font-display:\"Alegreya\",Georgia,serif;--font-body:\"Alegreya Sans\",system-ui,sans-serif;"
+    },
+    "dark-liaozhai": {
+      "family": "Liaozhai",
+      "fonts": "Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700",
+      "fontVars": "--font-display:\"Ma Shan Zheng\",\"Noto Serif SC\",serif;--font-body:\"Noto Serif SC\",\"Songti SC\",serif;"
+    },
+    "dark-thrones": {
+      "family": "Thrones",
+      "fonts": "Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400",
+      "fontVars": "--font-display:\"Cinzel\",Georgia,serif;--font-body:\"EB Garamond\",Georgia,serif;"
+    },
+    "light-january": {
+      "family": "January",
+      "fonts": "Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700",
+      "fontVars": "--font-display:\"Shippori Mincho\",\"Hiragino Mincho ProN\",serif;--font-body:\"Zen Kaku Gothic New\",\"Hiragino Sans\",sans-serif;"
+    },
+    "dark-january": {
+      "family": "January",
+      "fonts": "Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Space+Mono:wght@400;700",
+      "fontVars": "--font-display:\"Zen Antique\",\"Hiragino Mincho ProN\",serif;--font-body:\"Zen Kaku Gothic New\",\"Hiragino Sans\",sans-serif;--font-mono:\"Space Mono\",ui-monospace,monospace;"
+    },
+    "light-february": {
+      "family": "February",
+      "fonts": "Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500",
+      "fontVars": "--font-display:\"Ma Shan Zheng\",\"Noto Serif SC\",\"STKaiti\",serif;--font-body:\"Noto Sans SC\",\"PingFang SC\",sans-serif;--font-serif:\"Noto Serif SC\",serif;"
+    },
+    "dark-february": {
+      "family": "February",
+      "fonts": "ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@600",
+      "fontVars": "--font-display:\"ZCOOL XiaoWei\",\"Noto Serif SC\",serif;--font-body:\"Noto Sans SC\",\"PingFang SC\",sans-serif;"
+    },
+    "light-march": {
+      "family": "March",
+      "fonts": "Yatra+One&family=Poppins:wght@400;500;600",
+      "fontVars": "--font-display:\"Yatra One\",\"Noto Serif Devanagari\",serif;--font-body:\"Poppins\",system-ui,sans-serif;"
+    },
+    "dark-march": {
+      "family": "March",
+      "fonts": "Rozha+One&family=Mukta:wght@300;400;600",
+      "fontVars": "--font-display:\"Rozha One\",\"Noto Serif Devanagari\",serif;--font-body:\"Mukta\",system-ui,sans-serif;"
+    },
+    "light-april": {
+      "family": "April",
+      "fonts": "Zen+Maru+Gothic:wght@400;500;700&family=Kiwi+Maru:wght@400;500",
+      "fontVars": "--font-display:\"Kiwi Maru\",\"Zen Maru Gothic\",serif;--font-body:\"Zen Maru Gothic\",\"Hiragino Maru Gothic ProN\",sans-serif;"
+    },
+    "dark-april": {
+      "family": "April",
+      "fonts": "Klee+One:wght@400;600&family=Zen+Old+Mincho:wght@400;700",
+      "fontVars": "--font-display:\"Zen Old Mincho\",\"Hiragino Mincho ProN\",serif;--font-body:\"Klee One\",\"Hiragino Maru Gothic ProN\",sans-serif;"
+    },
+    "light-may": {
+      "family": "May",
+      "fonts": "Fredoka:wght@400;500;600&family=Nunito+Sans:wght@400;600;700",
+      "fontVars": "--font-display:\"Fredoka\",\"Trebuchet MS\",sans-serif;--font-body:\"Nunito Sans\",system-ui,sans-serif;"
+    },
+    "dark-may": {
+      "family": "May",
+      "fonts": "Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500",
+      "fontVars": "--font-display:\"Libre Baskerville\",Georgia,serif;--font-body:\"Work Sans\",system-ui,sans-serif;"
+    },
+    "light-june": {
+      "family": "June",
+      "fonts": "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;700",
+      "fontVars": "--font-display:\"Fraunces\",Georgia,serif;--font-body:\"Nunito\",system-ui,sans-serif;"
+    },
+    "dark-june": {
+      "family": "June",
+      "fonts": "Spectral:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Spectral\",Georgia,serif;--font-body:\"Inter\",system-ui,sans-serif;"
+    },
+    "light-july": {
+      "family": "July",
+      "fonts": "Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Playfair Display\",Georgia,serif;--font-body:\"Jost\",system-ui,sans-serif;"
+    },
+    "dark-july": {
+      "family": "July",
+      "fonts": "Gloock&family=Manrope:wght@300;400;500;700",
+      "fontVars": "--font-display:\"Gloock\",Georgia,serif;--font-body:\"Manrope\",system-ui,sans-serif;"
+    },
+    "light-august": {
+      "family": "August",
+      "fonts": "Abril+Fatface&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400",
+      "fontVars": "--font-display:\"Abril Fatface\",Georgia,serif;--font-body:\"DM Sans\",system-ui,sans-serif;"
+    },
+    "dark-august": {
+      "family": "August",
+      "fonts": "Cormorant+Infant:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@300;400;600",
+      "fontVars": "--font-display:\"Cormorant Infant\",Georgia,serif;--font-body:\"Josefin Sans\",system-ui,sans-serif;"
+    },
+    "light-september": {
+      "family": "September",
+      "fonts": "Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500;700",
+      "fontVars": "--font-display:\"Noto Serif TC\",\"Songti TC\",serif;--font-body:\"Noto Sans TC\",\"PingFang TC\",sans-serif;"
+    },
+    "dark-september": {
+      "family": "September",
+      "fonts": "Long+Cang&family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400",
+      "fontVars": "--font-display:\"Long Cang\",\"Noto Serif SC\",\"STKaiti\",serif;--font-body:\"Noto Sans SC\",\"PingFang SC\",sans-serif;--font-serif:\"Noto Serif SC\",serif;"
+    },
+    "light-october": {
+      "family": "October",
+      "fonts": "Bevan:ital@0;1&family=Barlow:wght@400;500;600;700",
+      "fontVars": "--font-display:\"Bevan\",Georgia,serif;--font-body:\"Barlow\",system-ui,sans-serif;"
+    },
+    "dark-october": {
+      "family": "October",
+      "fonts": "UnifrakturMaguntia&family=Barlow+Condensed:wght@400;500;600;700",
+      "fontVars": "--font-display:\"UnifrakturMaguntia\",\"Old English Text MT\",serif;--font-body:\"Barlow Condensed\",\"Arial Narrow\",sans-serif;"
+    },
+    "light-november": {
+      "family": "November",
+      "fonts": "Young+Serif&family=Public+Sans:wght@400;500;600;700",
+      "fontVars": "--font-display:\"Young Serif\",Georgia,serif;--font-body:\"Public Sans\",system-ui,sans-serif;"
+    },
+    "dark-november": {
+      "family": "November",
+      "fonts": "EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500",
+      "fontVars": "--font-display:\"EB Garamond\",Georgia,serif;--font-body:\"IBM Plex Sans\",system-ui,sans-serif;"
+    },
+    "light-december": {
+      "family": "December",
+      "fonts": "Rufina:wght@400;700&family=Mulish:wght@400;600;700",
+      "fontVars": "--font-display:\"Rufina\",Georgia,serif;--font-body:\"Mulish\",system-ui,sans-serif;"
+    },
+    "dark-december": {
+      "family": "December",
+      "fonts": "Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Lato:wght@300;400;700",
+      "fontVars": "--font-display:\"Cormorant Garamond\",Georgia,serif;--font-body:\"Lato\",system-ui,sans-serif;"
+    },
+    "country-brasil": {
+      "family": "Brasil",
+      "fonts": "Fraunces:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600",
+      "fontVars": "--font-display:\"Fraunces\",Georgia,serif;--font-body:\"Work Sans\",system-ui,sans-serif;"
+    },
+    "dark-country-brasil": {
+      "family": "Brasil",
+      "fonts": "Bebas+Neue&family=Mulish:ital,wght@0,400;0,600;1,400",
+      "fontVars": "--font-display:\"Bebas Neue\",Impact,sans-serif;--font-body:\"Mulish\",system-ui,sans-serif;"
+    },
+    "country-canada": {
+      "family": "Canada",
+      "fonts": "Newsreader:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500",
+      "fontVars": "--font-display:\"Newsreader\",Georgia,serif;--font-body:\"IBM Plex Mono\",ui-monospace,monospace;"
+    },
+    "dark-country-canada": {
+      "family": "Canada",
+      "fonts": "Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1",
+      "fontVars": "--font-display:\"Instrument Serif\",Georgia,serif;--font-body:\"Space Grotesk\",system-ui,sans-serif;"
+    },
+    "country-china": {
+      "family": "China",
+      "fonts": "Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400",
+      "fontVars": "--font-display:\"Noto Serif SC\",\"Songti SC\",serif;--font-body:\"Noto Sans SC\",system-ui,sans-serif;"
+    },
+    "dark-country-china": {
+      "family": "China",
+      "fonts": "Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400",
+      "fontVars": "--font-display:\"Ma Shan Zheng\",\"Noto Serif SC\",serif;--font-body:\"Noto Sans SC\",system-ui,sans-serif;"
+    },
+    "country-german": {
+      "family": "German",
+      "fonts": "Archivo:wght@400;600;800&family=Source+Serif+4:ital,wght@0,400;1,400",
+      "fontVars": "--font-display:\"Archivo\",\"Helvetica Neue\",Arial,sans-serif;--font-body:\"Source Serif 4\",Georgia,serif;"
+    },
+    "dark-country-german": {
+      "family": "German",
+      "fonts": "Rubik+Mono+One&family=Karla:wght@400;600&family=Caveat:wght@500;700",
+      "fontVars": "--font-display:\"Rubik Mono One\",\"Arial Black\",sans-serif;--font-body:\"Karla\",system-ui,sans-serif;--font-hand:\"Caveat\",cursive;"
+    },
+    "country-india": {
+      "family": "India",
+      "fonts": "Playfair+Display:ital,wght@0,600;0,800;1,500&family=Hind:wght@400;500;600",
+      "fontVars": "--font-display:\"Playfair Display\",Georgia,serif;--font-body:\"Hind\",system-ui,sans-serif;"
+    },
+    "dark-country-india": {
+      "family": "India",
+      "fonts": "Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500",
+      "fontVars": "--font-display:\"Cormorant Garamond\",Georgia,serif;--font-body:\"Poppins\",system-ui,sans-serif;"
+    },
+    "country-italy": {
+      "family": "Italy",
+      "fonts": "Cormorant:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500",
+      "fontVars": "--font-display:\"Cormorant\",Georgia,serif;--font-body:\"Jost\",system-ui,sans-serif;"
+    },
+    "dark-country-italy": {
+      "family": "Italy",
+      "fonts": "Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Lato:wght@300;400;700",
+      "fontVars": "--font-display:\"Bodoni Moda\",Didot,serif;--font-body:\"Lato\",system-ui,sans-serif;"
+    },
+    "country-japan": {
+      "family": "Japan",
+      "fonts": "Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500",
+      "fontVars": "--font-display:\"Shippori Mincho\",\"Hiragino Mincho ProN\",serif;--font-body:\"Zen Kaku Gothic New\",\"Hiragino Sans\",system-ui,sans-serif;"
+    },
+    "dark-country-japan": {
+      "family": "Japan",
+      "fonts": "Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700",
+      "fontVars": "--font-display:\"Dela Gothic One\",\"Hiragino Sans\",sans-serif;--font-body:\"Zen Maru Gothic\",\"Hiragino Maru Gothic ProN\",system-ui,sans-serif;"
+    },
+    "country-russia": {
+      "family": "Russia",
+      "fonts": "Lora:ital,wght@0,500;0,700;1,500&family=PT+Sans:wght@400;700&family=Marck+Script",
+      "fontVars": "--font-display:\"Lora\",Georgia,serif;--font-body:\"PT Sans\",system-ui,sans-serif;--font-script:\"Marck Script\",cursive;"
+    },
+    "dark-country-russia": {
+      "family": "Russia",
+      "fonts": "Oswald:wght@400;600&family=PT+Serif:ital@0;1&family=Share+Tech+Mono",
+      "fontVars": "--font-display:\"Oswald\",Impact,sans-serif;--font-body:\"PT Serif\",Georgia,serif;--font-mono:\"Share Tech Mono\",ui-monospace,monospace;"
+    },
+    "country-taiwan": {
+      "family": "Taiwan",
+      "fonts": "Noto+Serif+TC:wght@400;600;900&family=Outfit:wght@300;400;500",
+      "fontVars": "--font-display:\"Noto Serif TC\",\"Songti TC\",serif;--font-body:\"Outfit\",system-ui,sans-serif;"
+    },
+    "dark-country-taiwan": {
+      "family": "Taiwan",
+      "fonts": "Noto+Sans+TC:wght@400;700;900&family=Chakra+Petch:wght@400;600",
+      "fontVars": "--font-display:\"Noto Sans TC\",\"PingFang TC\",sans-serif;--font-body:\"Chakra Petch\",system-ui,sans-serif;"
+    },
+    "country-thai": {
+      "family": "Thai",
+      "fonts": "Prompt:wght@300;400;600;700&family=Sarabun:ital,wght@0,400;1,400",
+      "fontVars": "--font-display:\"Prompt\",\"Sarabun\",sans-serif;--font-body:\"Sarabun\",system-ui,sans-serif;"
+    },
+    "dark-country-thai": {
+      "family": "Thai",
+      "fonts": "Kanit:wght@300;400;600&family=Mali:ital,wght@0,400;0,600;1,400",
+      "fontVars": "--font-display:\"Kanit\",sans-serif;--font-body:\"Mali\",\"Kanit\",system-ui,sans-serif;"
+    },
+    "country-uk": {
+      "family": "UK",
+      "fonts": "Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cabin:wght@400;500;600",
+      "fontVars": "--font-display:\"Libre Baskerville\",Georgia,serif;--font-body:\"Cabin\",system-ui,sans-serif;"
+    },
+    "dark-country-uk": {
+      "family": "UK",
+      "fonts": "Alfa+Slab+One&family=Work+Sans:wght@400;500;600&family=Courier+Prime:ital@0;1",
+      "fontVars": "--font-display:\"Alfa Slab One\",Georgia,serif;--font-body:\"Work Sans\",system-ui,sans-serif;--font-mono:\"Courier Prime\",ui-monospace,monospace;"
+    },
+    "country-ukraine": {
+      "family": "Ukraine",
+      "fonts": "Playfair+Display+SC:wght@400;700&family=Nunito:wght@400;600;700",
+      "fontVars": "--font-display:\"Playfair Display SC\",Georgia,serif;--font-body:\"Nunito\",system-ui,sans-serif;"
+    },
+    "dark-country-ukraine": {
+      "family": "Ukraine",
+      "fonts": "Lora:ital,wght@0,400;0,700;1,400&family=Pacifico&family=Manrope:wght@300;400;600",
+      "fontVars": "--font-display:\"Lora\",Georgia,serif;--font-body:\"Manrope\",system-ui,sans-serif;--font-hand:\"Pacifico\",cursive;"
+    },
+    "country-usa": {
+      "family": "USA",
+      "fonts": "Bowlby+One&family=Roboto+Slab:wght@400;600;700&family=Caveat+Brush",
+      "fontVars": "--font-display:\"Bowlby One\",Impact,sans-serif;--font-body:\"Roboto Slab\",Georgia,serif;--font-hand:\"Caveat Brush\",cursive;"
+    },
+    "dark-country-usa": {
+      "family": "USA",
+      "fonts": "Abril+Fatface&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Special+Elite",
+      "fontVars": "--font-display:\"Abril Fatface\",Georgia,serif;--font-body:\"DM Sans\",system-ui,sans-serif;--font-type:\"Special Elite\",ui-monospace,monospace;"
+    },
+    "country-viet": {
+      "family": "Viet",
+      "fonts": "Be+Vietnam+Pro:wght@300;400;600;800&family=Bellefair",
+      "fontVars": "--font-display:\"Bellefair\",\"Be Vietnam Pro\",serif;--font-body:\"Be Vietnam Pro\",system-ui,sans-serif;"
+    },
+    "dark-country-viet": {
+      "family": "Viet",
+      "fonts": "Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Cormorant+Infant:ital,wght@0,500;1,500",
+      "fontVars": "--font-display:\"Cormorant Infant\",Georgia,serif;--font-body:\"Josefin Sans\",system-ui,sans-serif;"
+    },
+    "country-france": {
+      "family": "France",
+      "fonts": "Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500",
+      "fontVars": "--font-display:\"Cormorant Garamond\",Georgia,serif;--font-body:\"Montserrat\",system-ui,sans-serif;"
+    },
+    "dark-country-france": {
+      "family": "France",
+      "fonts": "Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&family=Homemade+Apple",
+      "fontVars": "--font-display:\"Playfair Display\",Georgia,serif;--font-body:\"Jost\",system-ui,sans-serif;--font-hand:\"Homemade Apple\",cursive;"
+    },
+    "country-mexico": {
+      "family": "Mexico",
+      "fonts": "Rozha+One&family=Quicksand:wght@400;500;700&family=Gaegu:wght@400;700",
+      "fontVars": "--font-display:\"Rozha One\",Georgia,serif;--font-body:\"Quicksand\",system-ui,sans-serif;--font-hand:\"Gaegu\",cursive;"
+    },
+    "dark-country-mexico": {
+      "family": "Mexico",
+      "fonts": "Fraunces:ital,wght@0,500;0,800;1,500&family=Nunito+Sans:wght@300;400;700",
+      "fontVars": "--font-display:\"Fraunces\",Georgia,serif;--font-body:\"Nunito Sans\",system-ui,sans-serif;"
+    },
+    "country-korea": {
+      "family": "Korea",
+      "fonts": "Nanum+Myeongjo:wght@400;700;800&family=Gothic+A1:wght@300;400;600",
+      "fontVars": "--font-display:\"Nanum Myeongjo\",\"Batang\",serif;--font-body:\"Gothic A1\",system-ui,sans-serif;"
+    },
+    "dark-country-korea": {
+      "family": "Korea",
+      "fonts": "Black+Han+Sans&family=Noto+Sans+KR:wght@300;400;500;700&family=Nanum+Pen+Script",
+      "fontVars": "--font-display:\"Black Han Sans\",\"Noto Sans KR\",sans-serif;--font-body:\"Noto Sans KR\",system-ui,sans-serif;--font-hand:\"Nanum Pen Script\",cursive;"
+    },
+    "country-arab": {
+      "family": "Arab",
+      "fonts": "Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700",
+      "fontVars": "--font-display:\"Amiri\",Georgia,serif;--font-body:\"Tajawal\",system-ui,sans-serif;"
+    },
+    "dark-country-arab": {
+      "family": "Arab",
+      "fonts": "Reem+Kufi:wght@400;600&family=Cairo:wght@300;400;600&family=Aref+Ruqaa:wght@400;700",
+      "fontVars": "--font-display:\"Aref Ruqaa\",\"Amiri\",serif;--font-body:\"Cairo\",system-ui,sans-serif;--font-kufi:\"Reem Kufi\",sans-serif;"
+    },
+    "country-indonesia": {
+      "family": "Indonesia",
+      "fonts": "Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;700",
+      "fontVars": "--font-display:\"Cinzel\",Georgia,serif;--font-body:\"Plus Jakarta Sans\",system-ui,sans-serif;"
+    },
+    "dark-country-indonesia": {
+      "family": "Indonesia",
+      "fonts": "Marcellus&family=Hind+Madurai:wght@300;400;500;600",
+      "fontVars": "--font-display:\"Marcellus\",Georgia,serif;--font-body:\"Hind Madurai\",system-ui,sans-serif;"
+    },
+    "country-turkey": {
+      "family": "Turkey",
+      "fonts": "Fraunces:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@300;400;500;700",
+      "fontVars": "--font-display:\"Fraunces\",Georgia,serif;--font-body:\"Hanken Grotesk\",system-ui,sans-serif;"
+    },
+    "dark-country-turkey": {
+      "family": "Turkey",
+      "fonts": "Cinzel+Decorative:wght@400;700&family=Mulish:wght@300;400;600&family=Lora:ital@1",
+      "fontVars": "--font-display:\"Cinzel Decorative\",Georgia,serif;--font-body:\"Mulish\",system-ui,sans-serif;--font-note:\"Lora\",Georgia,serif;"
+    },
+    "country-greece": {
+      "family": "Greece",
+      "fonts": "Gloock&family=Figtree:wght@300;400;500;700",
+      "fontVars": "--font-display:\"Gloock\",Georgia,serif;--font-body:\"Figtree\",system-ui,sans-serif;"
+    },
+    "dark-country-greece": {
+      "family": "Greece",
+      "fonts": "Yeseva+One&family=Commissioner:wght@300;400;600&family=Gaegu:wght@400;700",
+      "fontVars": "--font-display:\"Yeseva One\",Georgia,serif;--font-body:\"Commissioner\",system-ui,sans-serif;--font-hand:\"Gaegu\",cursive;"
+    },
+    "country-philippines": {
+      "family": "Philippines",
+      "fonts": "Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&family=Patrick+Hand",
+      "fontVars": "--font-display:\"Baloo 2\",\"Nunito\",sans-serif;--font-body:\"Nunito\",system-ui,sans-serif;--font-hand:\"Patrick Hand\",cursive;"
+    },
+    "dark-country-philippines": {
+      "family": "Philippines",
+      "fonts": "Lilita+One&family=Karla:wght@300;400;600&family=Gochi+Hand",
+      "fontVars": "--font-display:\"Lilita One\",\"Arial Black\",sans-serif;--font-body:\"Karla\",system-ui,sans-serif;--font-hand:\"Gochi Hand\",cursive;"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe-theme="country-india">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>India (Light) — lookfeel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Hind:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vibe-window-bg: #FAF9F5;
+      --vibe-window-fg: #000000;
+      --vibe-window-shadow: #7D5736;
+      --vibe-panel-bg: #F5F4EF;
+      --vibe-surface-bg: #FFFFFF;
+      --vibe-muted-fg: #5a4548;
+      --vibe-action-fg: #E9730C;
+      --vibe-prompt-bg: #FFFFFF;
+      --vibe-interval-bg: #E6F0E9;
+      --vibe-interval-fg: #2D864A;
+      --vibe-quote-bg: #F3F2EC;
+      --vibe-quote-glow: #2D4A86;
+      --vibe-quote-text: #6A401B;
+      --vibe-card-bg: #FDFDFC;
+      --vibe-selected-bg: #F0EAD1;
+      --vibe-today-bg: #F7E6A1;
+      --vibe-border: #D3C6BB;
+      --vibe-weekday-header: #314C81;
+      --vibe-chart-highlight: #6D3F17;
+      --font-display:"Playfair Display",Georgia,serif;--font-body:"Hind",system-ui,sans-serif;
+    }
+    
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--vibe-window-bg);color:var(--vibe-window-fg);font-family:var(--font-body)}
+.mg-mast{text-align:center;padding:2rem 1rem 1.2rem;border-bottom:4px double var(--vibe-chart-highlight)}
+.mg-mast small{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--vibe-action-fg)}
+.mg-mast h1{margin:.3rem 0 0;font:800 clamp(2.8rem,9vw,6rem)/1 var(--font-display);color:var(--vibe-chart-highlight)}
+.mg-mast h1 i{font-weight:500;color:var(--vibe-action-fg)}
+.mg-rule{display:flex;justify-content:space-between;max-width:64rem;margin:0 auto;padding:.7rem 1.2rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vibe-muted-fg);border-bottom:1px solid var(--vibe-border)}
+.mg-jars{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;max-width:64rem;margin:2.2rem auto;padding:0 1.2rem}
+.mg-jar{text-align:center}
+.mg-disc{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid var(--vibe-border);font:800 1.5rem var(--font-display);color:var(--vibe-window-bg);position:relative;overflow:hidden}
+.mg-disc::after{content:"";position:absolute;inset:14%;border-radius:50%;border:2px dashed color-mix(in srgb,var(--vibe-window-bg) 55%,transparent)}
+.mg-jar:nth-child(1) .mg-disc{background:var(--vibe-action-fg)}
+.mg-jar:nth-child(2) .mg-disc{background:var(--vibe-interval-fg)}
+.mg-jar:nth-child(3) .mg-disc{background:var(--vibe-weekday-header)}
+.mg-jar:nth-child(4) .mg-disc{background:var(--vibe-chart-highlight)}
+.mg-jar b{display:block;margin-top:.8rem;font:600 1.2rem var(--font-display);color:var(--vibe-window-fg)}
+.mg-jar span{font-size:.82rem;color:var(--vibe-muted-fg)}
+.mg-feat{display:grid;grid-template-columns:1fr 1fr;max-width:64rem;margin:0 auto 3rem;border:1px solid var(--vibe-border)}
+.mg-feat div{padding:2rem}
+.mg-feat div:first-child{background:var(--vibe-quote-bg);color:var(--vibe-quote-text)}
+.mg-feat h2{margin:0 0 .8rem;font:italic 600 2rem/1.15 var(--font-display)}
+.mg-feat p{margin:0;line-height:1.75}
+.mg-feat div:last-child{background:var(--vibe-card-bg)}
+.mg-feat div:last-child p{color:var(--vibe-muted-fg)}
+.mg-feat div:last-child h2{color:var(--vibe-chart-highlight)}
+@media(max-width:720px){.mg-jars{grid-template-columns:1fr 1fr}.mg-feat{grid-template-columns:1fr}}
+
+  </style>
+</head>
+<body>
+
+<header class="mg-mast"><small>Khari Baoli · Old Delhi · est. 1860s</small><h1>Masala <i>Gali</i></h1></header>
+<div class="mg-rule"><span>The Spice Lane Quarterly</span><span>No. 14 · Harvest</span></div>
+<section class="mg-jars">
+  <div class="mg-jar"><div class="mg-disc">हल्दी</div><b>Haldi</b><span>Alleppey turmeric, ground at dawn</span></div>
+  <div class="mg-jar"><div class="mg-disc">मिर्च</div><b>Mirch</b><span>Guntur chilli, sun-cured on rooftops</span></div>
+  <div class="mg-jar"><div class="mg-disc">इलायची</div><b>Elaichi</b><span>Cardamom from the Idukki hills</span></div>
+  <div class="mg-jar"><div class="mg-disc">जीरा</div><b>Jeera</b><span>Rajasthan cumin, dry-roasted in a kadhai</span></div>
+</section>
+<section class="mg-feat">
+  <div><h2>The grinder who remembers every blend</h2><p>Three generations of the Gupta family have mixed garam masala here without a written recipe. Ask for “the one for Sunday” and a paper cone appears.</p></div>
+  <div><h2>How to buy whole</h2><p>Smell first, press between your fingers, and ask the shopkeeper for tea. Prices are a conversation; the cardamom, always worth it.</p></div>
+</section>
+</body>
+</html>

@@ -789,7 +789,7 @@ The VS Code extension lives in \`app/vscode/\` and depends on the \`vibe-themes\
 
 | App | Layout | Package script | Artifact |
 |-----|--------|----------------|----------|
-| **Web** | CSS vars + corner switcher (\`vibe-themes/web\`, \`demo/\`) | \`pnpm run demo\` | static \`web/\` + demo site |
+| **Web** | CSS vars + corner switcher (\`vibe-themes/web\`, \`home/\`) | \`pnpm run home\` | static \`web/\` + home site |
 | **VS Code** | Extension (\`vibe-themes-vscode\`) | \`pnpm run package:vscode\` | \`app/vscode/*.vsix\` |
 | **Eclipse** | e4 CSS plug-in + \`.epf\` syntax prefs | \`pnpm run package:eclipse\` | \`dist/vibe-themes-eclipse.jar\` |
 | **IntelliJ** | \`bundledColorScheme\` plugin | \`pnpm run package:intellij\` | \`dist/vibe-themes-intellij.jar\` |

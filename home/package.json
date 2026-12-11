@@ -1,0 +1,26 @@
+{
+  "name": "vibe-themes-home",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vibe Themes flagship home — React + Tailwind + vibe-themes",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2",
+    "vibe-themes": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.10",
+    "@vitejs/plugin-react": "^4.5.2",
+    "tailwindcss": "^4.1.10",
+    "vite": "^6.3.5"
+  }
+}

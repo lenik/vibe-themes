@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe-theme="dark-country-taiwan">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taiwan (Dark) — lookfeel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vibe-window-bg: #15191E;
+      --vibe-window-fg: #FFFFFF;
+      --vibe-window-shadow: #080A0C;
+      --vibe-panel-bg: #1A1F23;
+      --vibe-surface-bg: #111418;
+      --vibe-muted-fg: #a89890;
+      --vibe-action-fg: #D43542;
+      --vibe-prompt-bg: #1F2429;
+      --vibe-interval-bg: #1D2521;
+      --vibe-interval-fg: #70A98C;
+      --vibe-quote-bg: #181C20;
+      --vibe-quote-glow: #56ABB3;
+      --vibe-quote-text: #D8DCDE;
+      --vibe-card-bg: #202724;
+      --vibe-selected-bg: #2E4238;
+      --vibe-today-bg: #605424;
+      --vibe-border: #435456;
+      --vibe-weekday-header: #64AEB4;
+      --vibe-chart-highlight: #DB949A;
+      --font-display:"Noto Sans TC","PingFang TC",sans-serif;--font-body:"Chakra Petch",system-ui,sans-serif;
+    }
+    
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--vibe-surface-bg);color:var(--vibe-window-fg);font-family:var(--font-body)}
+.sl-neon{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,4vw,3rem);border-bottom:2px solid var(--vibe-action-fg);box-shadow:0 8px 40px -12px var(--vibe-action-fg)}
+.sl-neon b{font:900 clamp(1.4rem,4vw,2.2rem) var(--font-display);color:var(--vibe-action-fg);text-shadow:0 0 14px var(--vibe-action-fg)}
+.sl-neon span{font-size:.75rem;letter-spacing:.2em;color:var(--vibe-chart-highlight);text-transform:uppercase}
+.sl-wrap{max-width:66rem;margin:0 auto;padding:2rem 1.2rem}
+.sl-wrap h1{margin:0 0 .4rem;font:900 clamp(2rem,6vw,3.6rem)/1.1 var(--font-display);color:var(--vibe-chart-highlight)}
+.sl-wrap>p{max-width:34rem;margin:0 0 2rem;line-height:1.7;color:var(--vibe-muted-fg)}
+.sl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.sl-stall{position:relative;padding:1rem 1rem 1.2rem;background:var(--vibe-card-bg);border:1px solid var(--vibe-border);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.sl-stall:nth-child(3n+1){background:var(--vibe-panel-bg)}
+.sl-stall i{font:600 .7rem var(--font-body);font-style:normal;letter-spacing:.2em;color:var(--vibe-action-fg)}
+.sl-stall b{display:block;margin:.5rem 0 .3rem;font:900 1.35rem/1.15 var(--font-display);color:var(--vibe-window-fg)}
+.sl-stall span{font-size:.8rem;line-height:1.55;color:var(--vibe-muted-fg)}
+.sl-stall strong{position:absolute;right:.8rem;top:.8rem;font:600 1rem var(--font-body);color:var(--vibe-chart-highlight)}
+.sl-stall.wide{grid-column:span 2;background:var(--vibe-quote-bg);color:var(--vibe-quote-text)}
+.sl-stall.wide span{color:var(--vibe-quote-text)}.sl-stall.wide b{color:var(--vibe-quote-text)}
+.sl-queue{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;padding:1rem 1.2rem;border:1px dashed var(--vibe-action-fg);font-size:.82rem;color:var(--vibe-muted-fg)}
+.sl-queue b{color:var(--vibe-chart-highlight)}
+@media(max-width:820px){.sl-grid{grid-template-columns:1fr 1fr}}@media(max-width:480px){.sl-grid{grid-template-columns:1fr}.sl-stall.wide{grid-column:auto}}
+
+  </style>
+</head>
+<body>
+
+<header class="sl-neon"><b>士林夜市</b><span>Shilin Night Market · 17:00 – 01:00</span></header>
+<main class="sl-wrap">
+  <h1>排隊的人，比燈還多</h1>
+  <p>Seventeen alleys of steam and sizzle. We queue for a number, not a table. Cash ready, napkin ready, and a second stomach prepared for dessert.</p>
+  <div class="sl-grid">
+    <article class="sl-stall"><i>NO. 07</i><strong>$85</strong><b>大餅包小餅</b><span>Flatbread wrapped around a smaller one, then filled with scallion egg.</span></article>
+    <article class="sl-stall"><i>NO. 12</i><strong>$75</strong><b>蚵仔煎</b><span>Oyster omelette with sweet-red sauce, seared on a flat iron.</span></article>
+    <article class="sl-stall wide"><i>NO. 21 · 招牌</i><strong>$90</strong><b>豪大雞排</b><span>A fried chicken cutlet bigger than your face, dusted with plum powder.</span></article>
+    <article class="sl-stall"><i>NO. 33</i><strong>$55</strong><b>珍珠奶茶</b><span>Tapioca pearls simmered brown-sugar sweet, tea poured over ice.</span></article>
+    <article class="sl-stall"><i>NO. 41</i><strong>$60</strong><b>地瓜球</b><span>Sweet-potato balls that puff when fried. Shared by exactly one person.</span></article>
+    <article class="sl-stall"><i>NO. 48</i><strong>$120</strong><b>臭豆腐</b><span>Fermented tofu with pickled cabbage — smell first, taste second.</span></article>
+  </div>
+  <div class="sl-queue"><span><b>等候時間</b> 約 25 分鐘</span><span><b>下一號</b> 兩百零三</span><span><b>建議</b> 下雨天更好吃</span></div>
+</main>
+</body>
+</html>

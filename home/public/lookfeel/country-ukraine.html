@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe-theme="country-ukraine">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ukraine (Light) — lookfeel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vibe-window-bg: #F5F7FA;
+      --vibe-window-fg: #000000;
+      --vibe-window-shadow: #36537D;
+      --vibe-panel-bg: #EEF2F6;
+      --vibe-surface-bg: #FFFFFF;
+      --vibe-muted-fg: #5a4548;
+      --vibe-action-fg: #055AD1;
+      --vibe-prompt-bg: #FFFFFF;
+      --vibe-interval-bg: #F9F3DC;
+      --vibe-interval-fg: #CBA50B;
+      --vibe-quote-bg: #EBF0F4;
+      --vibe-quote-glow: #F9CA10;
+      --vibe-quote-text: #153F79;
+      --vibe-card-bg: #FCFCFD;
+      --vibe-selected-bg: #F3EBCE;
+      --vibe-today-bg: #F8E9AA;
+      --vibe-border: #B9C5D5;
+      --vibe-weekday-header: #1354AE;
+      --vibe-chart-highlight: #143B71;
+      --font-display:"Playfair Display SC",Georgia,serif;--font-body:"Nunito",system-ui,sans-serif;
+    }
+    
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--vibe-window-bg);color:var(--vibe-window-fg);font-family:var(--font-body)}
+.vy-band{height:2.4rem;background:
+  conic-gradient(from 45deg at 50% 50%,var(--vibe-action-fg) 0 25%,transparent 0 50%,var(--vibe-action-fg) 0 75%,transparent 0) 0 0/1.2rem 1.2rem,
+  var(--vibe-panel-bg);border-bottom:2px solid var(--vibe-border)}
+.vy-head{display:flex;justify-content:space-between;align-items:center;padding:1.3rem clamp(1rem,5vw,4rem)}
+.vy-head b{font:700 1.5rem var(--font-display);letter-spacing:.06em;color:var(--vibe-chart-highlight)}
+.vy-head nav{display:flex;gap:1.4rem;font-size:.82rem;font-weight:600}.vy-head a{color:var(--vibe-muted-fg);text-decoration:none}
+.vy-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;max-width:64rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+.vy-hero h1{margin:0;font:700 clamp(2.2rem,5.5vw,3.8rem)/1.08 var(--font-display);color:var(--vibe-chart-highlight)}
+.vy-hero h1 em{display:block;font-style:normal;color:var(--vibe-action-fg)}
+.vy-hero p{margin:1.2rem 0 0;max-width:30rem;line-height:1.8;color:var(--vibe-muted-fg)}
+.vy-hero a{display:inline-block;margin-top:1.4rem;padding:.75rem 1.4rem;background:var(--vibe-action-fg);color:var(--vibe-window-bg);font-weight:700;text-decoration:none;letter-spacing:.06em;font-size:.85rem}
+.vy-chart{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;padding:10px;background:var(--vibe-card-bg);border:1px solid var(--vibe-border);aspect-ratio:1}
+.vy-chart i{display:block;background:var(--vibe-surface-bg);position:relative}
+.vy-chart i.a{background:var(--vibe-action-fg)}.vy-chart i.b{background:var(--vibe-interval-fg)}.vy-chart i.c{background:var(--vibe-chart-highlight)}
+.vy-chart i.a::after,.vy-chart i.b::after,.vy-chart i.c::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:.55rem;color:var(--vibe-window-bg)}
+.vy-reg{max-width:64rem;margin:0 auto 3rem;padding:0 1.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.vy-reg article{padding:1.2rem;background:var(--vibe-quote-bg);color:var(--vibe-quote-text);border-top:4px solid var(--vibe-action-fg)}
+.vy-reg b{display:block;font:700 1.1rem var(--font-display);letter-spacing:.04em;margin-bottom:.4rem}
+.vy-reg p{margin:0;font-size:.86rem;line-height:1.65}
+@media(max-width:760px){.vy-hero,.vy-reg{grid-template-columns:1fr}.vy-head nav{display:none}}
+
+  </style>
+</head>
+<body>
+
+<div class="vy-band"></div>
+<header class="vy-head"><b>Вишиванка · Ательє Оксани</b><nav><a href="#">Візерунки</a><a href="#">Нитки</a><a href="#">Майстер-класи</a></nav></header>
+<section class="vy-hero">
+  <div><h1>Кожна нитка знає<em>чий це дім</em></h1><p>In the Poltava countryside, a pattern is a letter home. Oksana teaches the stitches her grandmother used: poppies for sleep, viburnum for family, and the wheat-ear that says the harvest was kind.</p><a href="#">Записатися на урок</a></div>
+  <div class="vy-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="c"></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i class="a"></i><i class="b"></i><i></i><i class="c"></i><i></i><i class="b"></i><i class="a"></i><i class="a"></i><i></i><i class="a"></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="c"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="c"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="a"></i><i class="a"></i><i></i><i class="a"></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="c"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="a"></i><i class="a"></i><i></i><i></i><i class="a"></i><i class="a"></i><i class="b"></i><i></i><i class="c"></i><i></i><i class="b"></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="c"></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i></i></div>
+</section>
+<section class="vy-reg">
+  <article><b>Мак · Poppy</b><p>A circle of dark red petals for restful nights and remembrance.</p></article>
+  <article><b>Калина · Viburnum</b><p>Berry clusters on the sleeve: the family tree stitched at the wrist.</p></article>
+  <article><b>Колос · Wheat</b><p>Golden rows along the hem for enough bread and a quiet field.</p></article>
+</section>
+</body>
+</html>

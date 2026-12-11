@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe-theme="country-italy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Italy (Light) — lookfeel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vibe-window-bg: #F7F5F3;
+      --vibe-window-fg: #000000;
+      --vibe-window-shadow: #744F3E;
+      --vibe-panel-bg: #F2F0ED;
+      --vibe-surface-bg: #FFFFFF;
+      --vibe-muted-fg: #5a4548;
+      --vibe-action-fg: #CA5B2B;
+      --vibe-prompt-bg: #FFFFFF;
+      --vibe-interval-bg: #E7EEEA;
+      --vibe-interval-fg: #3F835B;
+      --vibe-quote-bg: #F0EEEB;
+      --vibe-quote-glow: #3791BE;
+      --vibe-quote-text: #5B3829;
+      --vibe-card-bg: #FBFAF9;
+      --vibe-selected-bg: #DAE7DF;
+      --vibe-today-bg: #C6DFEC;
+      --vibe-border: #D1BCB3;
+      --vibe-weekday-header: #3A7854;
+      --vibe-chart-highlight: #6B3924;
+      --font-display:"Cormorant",Georgia,serif;--font-body:"Jost",system-ui,sans-serif;
+    }
+    
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--vibe-window-bg);color:var(--vibe-window-fg);font-family:var(--font-body)}
+.bc-head{text-align:center;padding:2.4rem 1rem 1.4rem}
+.bc-head small{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--vibe-action-fg)}
+.bc-head h1{margin:.4rem 0 0;font:700 clamp(2.6rem,8vw,5.4rem)/1 var(--font-display);font-style:italic;color:var(--vibe-chart-highlight)}
+.bc-arches{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,3vw,2rem);max-width:62rem;margin:1rem auto 0;padding:0 1.2rem}
+.bc-arch{background:var(--vibe-card-bg);border:1px solid var(--vibe-border);border-radius:50% 50% 0 0/30% 30% 0 0;padding:4.5rem 1.4rem 2rem;text-align:center;position:relative}
+.bc-arch::before{content:"";position:absolute;left:50%;top:1.6rem;width:3.2rem;height:3.2rem;margin-left:-1.6rem;border-radius:50%;background:var(--vibe-action-fg);opacity:.85}
+.bc-arch:nth-child(2)::before{background:var(--vibe-interval-fg)}.bc-arch:nth-child(3)::before{background:var(--vibe-weekday-header)}
+.bc-arch:nth-child(2){margin-top:-1.6rem}
+.bc-arch h2{margin:0 0 .5rem;font:700 1.7rem/1.1 var(--font-display);color:var(--vibe-window-fg)}
+.bc-arch p{margin:0;font-size:.88rem;line-height:1.7;color:var(--vibe-muted-fg)}
+.bc-arch b{display:block;margin-top:1rem;font:italic 500 1.1rem var(--font-display);color:var(--vibe-action-fg)}
+.bc-floor{margin-top:0;padding:2.4rem 1.2rem;background:repeating-conic-gradient(var(--vibe-panel-bg) 0 25%,var(--vibe-surface-bg) 0 50%) 0 0/3rem 3rem;border-top:6px solid var(--vibe-border)}
+.bc-floor div{max-width:40rem;margin:0 auto;padding:1.6rem 2rem;background:var(--vibe-quote-bg);color:var(--vibe-quote-text);text-align:center;font:italic 500 1.5rem/1.5 var(--font-display)}
+.bc-floor small{display:block;margin-top:.8rem;font:500 .7rem var(--font-body);letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:720px){.bc-arches{grid-template-columns:1fr}.bc-arch:nth-child(2){margin-top:0}}
+
+  </style>
+</head>
+<body>
+
+<header class="bc-head"><small>Impruneta · Toscana · dal 1881</small><h1>Bottega Cantagalli</h1></header>
+<section class="bc-arches">
+  <article class="bc-arch"><h2>Terracotta</h2><p>Argilla di Impruneta, cotta a legna per quarantotto ore. Vasi che sopportano il gelo e le generazioni.</p><b>Tornio · martedì</b></article>
+  <article class="bc-arch"><h2>Maiolica</h2><p>Smalto bianco di stagno, poi il pennello: limoni, pavoni, e un cobalto che cambia nel forno.</p><b>Pittura · giovedì</b></article>
+  <article class="bc-arch"><h2>Olio nuovo</h2><p>Frantoio di famiglia: olive raccolte a mano a novembre, pressate a freddo prima di sera.</p><b>Assaggio · sabato</b></article>
+</section>
+<section class="bc-floor"><div>“Il vaso migliore è quello che tua nonna userebbe ancora.”<small>— Maestro Giulio, ceramista</small></div></section>
+</body>
+</html>

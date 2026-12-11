@@ -1,0 +1,275 @@
+            <div class="ps-atmos-pin" data-atmos-pin>
+
+            <section class="ps-section ps-board-study" id="ps-study" data-study-tab="today">
+              <header class="ps-section-head">
+                <div>
+                  <p class="ps-eyebrow">Departments · Tutoring · Examination</p>
+                  <h2>Academics desk</h2>
+                  <p class="vibe-muted">Tutoring daily plan, Examination Friday board, and the cross-department study log.</p>
+                </div>
+                <div class="ps-study-tabs view-switch" role="tablist" aria-label="Academics">
+                  <button type="button" class="view-switch__btn is-active" role="tab" aria-selected="true" data-study-tab="today" aria-controls="ps-today">Tutoring · Daily</button>
+                  <button type="button" class="view-switch__btn" role="tab" aria-selected="false" data-study-tab="exams" aria-controls="ps-exams">Examination · Board</button>
+                  <button type="button" class="view-switch__btn" role="tab" aria-selected="false" data-study-tab="log" aria-controls="ps-log">Study log</button>
+                </div>
+              </header>
+
+              <div class="ps-study-panels">
+                <div class="ps-feature ps-study-panel is-active" id="ps-today" role="tabpanel" data-study-panel="today">
+                  <div class="ps-feature-media">
+                    <img src="/media/today-desk.jpg" alt="Laptop and notes on a wooden study desk" width="1200" height="800">
+                  </div>
+                  <div class="ps-feature-copy vibe-surface">
+                    <p class="ps-eyebrow">Tutoring · Maiden desk</p>
+                    <h3>Daily study plan</h3>
+                    <p class="vibe-muted">Light Maiden / Dark Maiden pair — soft-contrast lab before Friday’s board.</p>
+                    <ul class="desk-tasks vibe-list-fg">
+                      <li class="is-done"><label><input type="checkbox" checked=""> Re-read <em>Ink &amp; Vellum</em> ch.3</label><span class="vibe-badge vibe-badge--interval">45m</span></li>
+                      <li><label><input type="checkbox"> Annotate warm-shell samples</label><span class="vibe-badge vibe-badge--modified">lab</span></li>
+                      <li><label><input type="checkbox"> Drill exam: soft-contrast pairs</label><span class="vibe-badge vibe-badge--action">exam</span></li>
+                      <li><label><input type="checkbox"> Pick up <em>Maiden Letters</em></label><span class="vibe-badge vibe-badge--untracked">library</span></li>
+                    </ul>
+                    <div class="vibe-rating" style="margin:0.55rem 0">
+                      <span class="vibe-rating__label">Comprehension</span>
+                      <span class="vibe-rating__track">
+                        <i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark is-on"></i><i class="vibe-rating__mark"></i>
+                      </span>
+                    </div>
+                    <blockquote class="vibe-quote">
+                      Maiden’s exam is not loudness — it is whether the ink still sings on quiet paper.
+                      <cite>— Prof. Ink · exam brief</cite>
+                    </blockquote>
+                  </div>
+                </div>
+
+                <div class="ps-split ps-study-panel" id="ps-exams" role="tabpanel" data-study-panel="exams" hidden>
+                  <div class="ps-split-copy vibe-panel">
+                    <p class="ps-eyebrow">Examination · Hall E</p>
+                    <h3>Friday board materials</h3>
+                    <div class="stack">
+                      <div class="notif"><i class="notif-dot"></i><div><strong>Soft-contrast pairs</strong><div class="vibe-muted">Shell pink ↔ rose ink · 12 flash cards</div></div></div>
+                      <div class="notif"><i class="notif-dot" style="background:var(--vibe-git-modified)"></i><div><strong>Dark Maiden night keys</strong><div class="vibe-muted">Umber shadow · honey-gold highlights</div></div></div>
+                      <div class="notif"><i class="notif-dot" style="background:var(--vibe-quote-glow)"></i><div><strong>Quote etiquette</strong><div class="vibe-muted">quoteGlow vs. interval strips</div></div></div>
+                    </div>
+                    <div class="actions" style="margin-top:0.75rem">
+                      <button type="button" class="vibe-btn vibe-btn--primary">Open packet</button>
+                      <button type="button" class="vibe-btn">Download crib</button>
+                    </div>
+                  </div>
+                  <div class="ps-split-media">
+                    <img src="/media/exams-notes.jpg" alt="Student writing notes for an exam" width="1200" height="800">
+                  </div>
+                </div>
+
+                <div class="ps-log vibe-interval ps-study-panel" id="ps-log" role="tabpanel" data-study-panel="log" hidden>
+                  <header class="ps-section-head">
+                    <h3 style="color:inherit;margin:0">Recent study log</h3>
+                    <p style="opacity:0.75;margin:0">Hours across departments this week.</p>
+                  </header>
+                  <table class="vibe-table vibe-table--dense">
+                    <thead>
+                      <tr><th>Persona</th><th>Dept</th><th>Focus</th><th>Hours</th><th>Outcome</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr class="vibe-today"><td>Maiden</td><td>Residence</td><td>Warm shell vs. ink</td><td>1.5</td><td><span class="vibe-badge vibe-badge--today">In progress</span></td></tr>
+                      <tr class="vibe-selected"><td>Archivist</td><td>Archives</td><td>Reserve atlas</td><td>2.0</td><td><span class="vibe-badge vibe-badge--action">Logged</span></td></tr>
+                      <tr><td>Seminar Lead</td><td>Seminars</td><td>Critique circle</td><td>1.0</td><td><span class="vibe-badge vibe-badge--interval">Passed</span></td></tr>
+                      <tr><td>Field Scribe</td><td>Field</td><td>Yard kit notes</td><td>2.5</td><td><span class="vibe-badge vibe-badge--untracked">Open</span></td></tr>
+                      <tr><td>Exam Coach</td><td>Exams</td><td>Flash pairs</td><td>1.2</td><td><span class="vibe-git-modified">Rework</span></td></tr>
+                      <tr><td>Night Scholar</td><td>Night</td><td>Ch.3 pass</td><td>1.8</td><td><span class="vibe-badge vibe-badge--today">In progress</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+            <section class="ps-section ps-board-gallery" id="ps-cohort-night">
+              <div class="ps-atmos-track" data-atmos-track>
+              <div class="ps-atmos" data-atmos data-atmos-vh="50">
+                <div class="ps-atmos-frame">
+                  <header class="ps-section-head">
+                    <div>
+                      <p class="ps-eyebrow">Gallery · Tutoring · Media · Night</p>
+                      <h2>Commons after hours</h2>
+                      <p class="vibe-muted">Desk tutors, listening booths, and lamp-light chapter passes.</p>
+                    </div>
+                                        <div class="view-switch" role="group" aria-label="Night layout" data-view-target="#ps-night-view">
+                      <button type="button" class="view-switch__btn is-active" data-view="cards" aria-pressed="true">Cards</button>
+                      <button type="button" class="view-switch__btn" data-view="list" aria-pressed="false">List</button>
+                    </div>
+                  </header>
+                  <div class="ps-atmos-viewport">
+                    <div class="ps-atmos-shift" data-atmos-shift>
+              <div class="ps-persona-grid" id="ps-night-view" data-view="cards">
+<article class="ps-persona" data-kind="study" data-dept="tutoring" data-tone="tutor">
+                  <div class="ps-persona-media">
+                    <img src="/media/persona-desk-tutor.jpg" alt="Tutor helping a student at a desk" width="480" height="600">
+                    <span class="ps-persona-veil"></span>
+                  </div>
+                  <div class="ps-persona-body">
+                    <div class="ps-persona-top"><span class="vibe-badge vibe-badge--today">1:1</span><span class="ps-persona-hours">Tutoring</span></div>
+                    <h3>Desk Tutor</h3>
+                    <p>Warm-shell coaching for first-year contrast labs and reading holds.</p>
+                    <div class="ps-persona-foot">
+                      <span class="ps-swatch" style="background:var(--vibe-today-bg)"></span>
+                      <span class="ps-swatch" style="background:var(--vibe-card-bg)"></span>
+                      <span class="vibe-chip is-active">study</span>
+                    </div>
+                  </div>
+                </article>
+<article class="ps-persona" data-kind="study" data-dept="tutoring" data-tone="guide">
+                  <div class="ps-persona-media">
+                    <img src="/media/persona-first-year.jpg" alt="Students collaborating at a table" width="480" height="600">
+                    <span class="ps-persona-veil"></span>
+                  </div>
+                  <div class="ps-persona-body">
+                    <div class="ps-persona-top"><span class="vibe-badge vibe-badge--untracked">FY</span><span class="ps-persona-hours">Tutoring</span></div>
+                    <h3>First-Year Guide</h3>
+                    <p>Orients new desks to Wing B holds and the Friday board calendar.</p>
+                    <div class="ps-persona-foot">
+                      <span class="ps-swatch" style="background:var(--vibe-git-untracked)"></span>
+                      <span class="ps-swatch" style="background:var(--vibe-chart-highlight)"></span>
+                      <span class="vibe-chip is-active">study</span>
+                    </div>
+                  </div>
+                </article>
+<article class="ps-persona" data-kind="study" data-dept="tutoring" data-tone="peer">
+                  <div class="ps-persona-media">
+                    <img src="/media/persona-peer-coach.jpg" alt="Peer study session" width="480" height="600">
+                    <span class="ps-persona-veil"></span>
+                  </div>
+                  <div class="ps-persona-body">
+                    <div class="ps-persona-top"><span class="vibe-badge vibe-badge--action">Peer</span><span class="ps-persona-hours">Tutoring</span></div>
+                    <h3>Peer Coach</h3>
+                    <p>Pairs residency themes for soft-contrast practice before labs.</p>
+                    <div class="ps-persona-foot">
+                      <span class="ps-swatch" style="background:var(--vibe-action-fg)"></span>
+                      <span class="ps-swatch" style="background:var(--vibe-interval-bg)"></span>
+                      <span class="vibe-chip is-active">study</span>
+                    </div>
+                  </div>
+                </article>
+<article class="ps-persona" data-kind="study" data-dept="tutoring" data-tone="hours">
+                  <div class="ps-persona-media">
+                    <img src="/media/persona-hours-keeper.jpg" alt="Classroom schedule and books" width="480" height="600">
+                    <span class="ps-persona-veil"></span>
+                  </div>
+                  <div class="ps-persona-body">
+                    <div class="ps-persona-top"><span class="vibe-badge vibe-badge--interval">Hours</span><span class="ps-persona-hours">Tutoring</span></div>
+                    <h3>Hours Keeper</h3>
+                    <p>Books commons desks and clears the office-hours board each morning.</p>
+                    <div class="ps-persona-foot">
+                      <span class="ps-swatch" style="background:var(--vibe-interval-fg)"></span>
+                      <span class="ps-swatch" style="background:var(--vibe-panel-bg)"></span>
+                      <span class="vibe-chip is-active">study</span>
+                    </div>
+                  </div>
+                </article>
+<article class="ps-persona" data-kind="study" data-dept="media" data-tone="listen">
+                  <div class="ps-persona-media">
+                    <img src="/media/persona-listening.jpg" alt="Listening booth headphones and notes" width="480" height="600">
+                    <span class="ps-persona-veil"></span>
+                  </div>
+                  <div class="ps-persona-body">
+                    <div class="ps-persona-top"><span class="vibe-badge vibe-badge--interval">Booth 3</span><span class="ps-persona-hours">Media</span></div>
+                    <h3>Listening Fellow</h3>
+                    <p>Seminar tapes and Lady vs Maiden sessions in the media alcove.</p>
+                    <div class="ps-persona-foot">
+                      <span class="ps-swatch" style="background:var(--vibe-interval-bg)"></span>
+                      <span class="ps-swatch" style="background:var(--vibe-muted-fg)"></span>
+                      <span class="vibe-chip is-active">study</span>
+                    </div>
+                  </div>
+                </article>
+<article class="ps-persona" data-kind="study" data-dept="media" data-tone="tape">
+                  <div class="ps-persona-media">
+                    <img src="/media/persona-tape-archivist.jpg" alt="Vinyl records and audio archive" width="480" height="600">
+                    <span class="ps-persona-veil"></span>
+                  </div>
+                  <div class="ps-persona-body">
+                    <div class="ps-persona-top"><span class="vibe-badge vibe-badge--modified">Tape</span><span class="ps-persona-hours">Media</span></div>
+                    <h3>Tape Archivist</h3>
+                    <p>Catalogs booth recordings and queues the next seminar reel.</p>
+                    <div class="ps-persona-foot">
+                      <span class="ps-swatch" style="background:var(--vibe-git-modified)"></span>
+                      <span class="ps-swatch" style="background:var(--vibe-muted-fg)"></span>
+                      <span class="vibe-chip is-active">study</span>
+                    </div>
+                  </div>
+                </article>
+<article class="ps-persona" data-kind="study" data-dept="night" data-tone="lamp">
+                  <div class="ps-persona-media">
+                    <img src="/media/persona-night-scholar.jpg" alt="Late-night reading with notebooks" width="480" height="600">
+                    <span class="ps-persona-veil"></span>
+                  </div>
+                  <div class="ps-persona-body">
+                    <div class="ps-persona-top"><span class="vibe-badge vibe-badge--today">Night</span><span class="ps-persona-hours">Night</span></div>
+                    <h3>Night Scholar</h3>
+                    <p>Dense annotation under desk lamps — Ink &amp; Vellum chapter passes.</p>
+                    <div class="ps-persona-foot">
+                      <span class="ps-swatch" style="background:var(--vibe-prompt-bg)"></span>
+                      <span class="ps-swatch" style="background:var(--vibe-quote-glow)"></span>
+                      <span class="vibe-chip is-active">study</span>
+                    </div>
+                  </div>
+                </article>
+<article class="ps-persona" data-kind="study" data-dept="night" data-tone="midnight">
+                  <div class="ps-persona-media">
+                    <img src="/media/persona-midnight.jpg" alt="Quiet stacks after hours" width="480" height="600">
+                    <span class="ps-persona-veil"></span>
+                  </div>
+                  <div class="ps-persona-body">
+                    <div class="ps-persona-top"><span class="vibe-badge vibe-badge--interval">00:40</span><span class="ps-persona-hours">Night</span></div>
+                    <h3>Midnight Runner</h3>
+                    <p>Keeps late holds moving when Wing B is down to lamp light.</p>
+                    <div class="ps-persona-foot">
+                      <span class="ps-swatch" style="background:var(--vibe-prompt-bg)"></span>
+                      <span class="ps-swatch" style="background:var(--vibe-window-fg)"></span>
+                      <span class="vibe-chip is-active">study</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </section>
+
+
+            <section class="ps-section ps-enroll" id="ps-enroll">
+              <header class="ps-section-head">
+                <div>
+                  <p class="ps-eyebrow">Enrollment · Spring ’26</p>
+                  <h2>How to join the Academy</h2>
+                  <p class="vibe-muted">Consultation, department choice, and the first study log — before the footer.</p>
+                </div>
+              </header>
+              <div class="ps-woven-grid">
+                <article class="ps-woven-card">
+                  <p class="ps-eyebrow">Step 1</p>
+                  <h3>Request a consultation</h3>
+                  <p class="vibe-muted">Admissions desk matches you to a department desk and a first mentor hour.</p>
+                </article>
+                <article class="ps-woven-card">
+                  <p class="ps-eyebrow">Step 2</p>
+                  <h3>Pick a department</h3>
+                  <p class="vibe-muted">Residence, Archives, Seminars, Field, Examination, Tutoring, Media, or Night.</p>
+                </article>
+                <article class="ps-woven-card">
+                  <p class="ps-eyebrow">Step 3</p>
+                  <h3>Open a study log</h3>
+                  <p class="vibe-muted">Daily plan on the Academics desk — pair labs count toward Friday board.</p>
+                </article>
+                <article class="ps-woven-card">
+                  <p class="ps-eyebrow">Desk</p>
+                  <h3>Wing B · reserve counter</h3>
+                  <p class="vibe-muted">desk@personastudy.academy · stacks until 22:00</p>
+                  <div class="actions">
+                    <button type="button" class="vibe-btn vibe-btn--primary">Request consultation</button>
+                    <a class="vibe-btn" href="#portal/ps-news">Back to headlines</a>
+                  </div>
+                </article>
+              </div>
+            </section>
+

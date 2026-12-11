@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-vibe-theme="dark-country-china">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>China (Dark) — lookfeel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vibe-window-bg: #15181E;
+      --vibe-window-fg: #FFFFFF;
+      --vibe-window-shadow: #08090D;
+      --vibe-panel-bg: #1A1D23;
+      --vibe-surface-bg: #101318;
+      --vibe-muted-fg: #a89890;
+      --vibe-action-fg: #E24A36;
+      --vibe-prompt-bg: #1E2229;
+      --vibe-interval-bg: #1D2026;
+      --vibe-interval-fg: #69A9BF;
+      --vibe-quote-bg: #181B21;
+      --vibe-quote-glow: #3D99B8;
+      --vibe-quote-text: #E3E1DE;
+      --vibe-card-bg: #1F2228;
+      --vibe-selected-bg: #274149;
+      --vibe-today-bg: #6F2920;
+      --vibe-border: #415A62;
+      --vibe-weekday-header: #59A6C0;
+      --vibe-chart-highlight: #D8D4CA;
+      --font-display:"Ma Shan Zheng","Noto Serif SC",serif;--font-body:"Noto Sans SC",system-ui,sans-serif;
+    }
+    
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--vibe-surface-bg);color:var(--vibe-window-fg);font-family:var(--font-body)}
+.my-stage{position:relative;min-height:34rem;display:grid;place-items:center;text-align:center;padding:4rem 1.2rem;background:radial-gradient(ellipse at 50% 35%,var(--vibe-panel-bg),var(--vibe-surface-bg) 70%)}
+.my-stage::before,.my-stage::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(var(--vibe-action-fg),transparent)}
+.my-stage::before{left:12%}.my-stage::after{right:12%;transform:scaleY(.6);transform-origin:top}
+.my-brand{position:absolute;top:1.6rem;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.5em;color:var(--vibe-muted-fg)}
+.my-char{font:400 clamp(9rem,28vw,18rem)/.9 var(--font-display);color:var(--vibe-chart-highlight);text-shadow:0 0 60px var(--vibe-quote-glow)}
+.my-stage h1{margin:0;font:700 1.3rem/1.5 "Noto Serif SC",serif;letter-spacing:.4em;color:var(--vibe-window-fg)}
+.my-stage p{margin:.8rem auto 0;max-width:26rem;font-size:.88rem;line-height:2;color:var(--vibe-muted-fg)}
+.my-steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--vibe-border)}
+.my-steps article{padding:2rem 1.4rem;border-right:1px solid var(--vibe-border);background:var(--vibe-panel-bg)}
+.my-steps article:last-child{border-right:0}
+.my-steps em{font:400 2.6rem/1 var(--font-display);font-style:normal;color:var(--vibe-action-fg)}
+.my-steps b{display:block;margin:.6rem 0 .5rem;font:700 1rem "Noto Serif SC",serif;letter-spacing:.2em}
+.my-steps p{margin:0;font-size:.82rem;line-height:1.9;color:var(--vibe-muted-fg)}
+.my-band{padding:2rem;text-align:center;background:var(--vibe-quote-bg);color:var(--vibe-quote-text);font:400 1.5rem/1.7 var(--font-display);letter-spacing:.2em}
+.my-band span{display:inline-block;margin-left:1rem;padding:.1rem .5rem;background:var(--vibe-action-fg);color:var(--vibe-window-bg);font-size:1rem}
+@media(max-width:760px){.my-steps{grid-template-columns:1fr 1fr}.my-steps article:nth-child(2){border-right:0}}
+
+  </style>
+</head>
+<body>
+
+<header class="my-stage">
+  <div class="my-brand">墨夜 · MO YE STUDIO</div>
+  <div><div class="my-char">墨</div><h1>夜 半 研 墨</h1><p>Hand-pressed xuan paper, pine-soot ink sticks and wolf-hair brushes — taught after the shop shutters close.</p></div>
+</header>
+<section class="my-steps">
+  <article><em>壹</em><b>研墨</b><p>Grind the inkstick in slow circles until the stone shines black. Ten minutes; no shortcuts.</p></article>
+  <article><em>貳</em><b>铺纸</b><p>Smooth the paper with a felt weight. It drinks the first stroke at once — practice on a scrap.</p></article>
+  <article><em>叁</em><b>运笔</b><p>Breathe out as the brush lands. The wrist leads, the arm follows, the lamp stays still.</p></article>
+  <article><em>肆</em><b>钤印</b><p>A red seal at the corner closes the page, the way a lantern closes the street.</p></article>
+</section>
+<div class="my-band">每周四夜 · 灯下临帖<span>印</span></div>
+</body>
+</html>

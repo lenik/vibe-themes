@@ -1,6 +1,6 @@
 packages:
   - '.'
-  - 'demo'
+  - 'home'
   - 'app/vscode'
 
 allowBuilds:

@@ -1,0 +1,13 @@
+<div class="tc tc--grape" data-theme-composite="light-grape" data-family="Grape" data-scheme="light">
+<style>
+.tc--grape{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.25rem;align-items:center}
+.tc--grape .cluster{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;padding:1rem;background:color-mix(in srgb,var(--vibe-panel-bg) 80%,transparent);border-radius:1.25rem;border:1px solid var(--vibe-border)}
+.tc--grape .berry{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 28%,color-mix(in srgb,var(--vibe-action-fg) 35%,white),var(--vibe-action-fg));opacity:.92}
+.tc--grape .berry:nth-child(3n){background:radial-gradient(circle at 30% 28%,color-mix(in srgb,var(--vibe-interval-fg) 40%,white),var(--vibe-interval-fg))}
+.tc--grape .leaf{height:.7rem;grid-column:1/-1;border-radius:999px;background:var(--vibe-interval-fg);opacity:.55;margin:0 15%}
+.tc--grape h3{margin:0 0 .4rem;font-size:1.15rem}
+.tc--grape p{margin:0;font-size:.78rem;color:var(--vibe-muted-fg);line-height:1.45}
+@media(max-width:640px){.tc--grape{grid-template-columns:1fr}}
+</style>
+<div class="cluster" aria-hidden="true"><div class="berry"></div><div class="berry"></div><div class="berry"></div><div class="berry"></div><div class="berry"></div><div class="berry"></div><div class="leaf"></div></div>
+<div><h3>Grape</h3><p>Vineyard haze: pale muscat shell, dusty-purple actions, vine-leaf intervals, bloom-silver borders, juice-violet glow.</p><p style="margin-top:.65rem">Grape / 葡萄 — dusty purple bloom, vine leaf, pale green muscat. Vineyard haze (light only).</p></div></div>

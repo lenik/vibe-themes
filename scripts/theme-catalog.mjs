@@ -1,6 +1,6 @@
 /**
- * Theme registry synced from worldman SOP catalog.tsv.
- * Ordered by group: persona → vibe → country.
+ * Theme registry.
+ * Ordered by group: persona → vibe → festival → country.
  */
 export const themeCatalog = [
   {
@@ -15,7 +15,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-innocent",
-    "label": "Dark Innocent",
+    "label": "Innocent",
     "type": "dark",
     "group": "persona",
     "family": "Innocent",
@@ -25,7 +25,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-maiden",
-    "label": "Light Maiden",
+    "label": "Maiden",
     "type": "light",
     "group": "persona",
     "family": "Maiden",
@@ -35,7 +35,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-maiden",
-    "label": "Dark Maiden",
+    "label": "Maiden",
     "type": "dark",
     "group": "persona",
     "family": "Maiden",
@@ -45,7 +45,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-lgbtq",
-    "label": "Light LGBTQ",
+    "label": "LGBTQ",
     "type": "light",
     "group": "persona",
     "family": "LGBTQ",
@@ -55,7 +55,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-lgbtq",
-    "label": "Dark LGBTQ",
+    "label": "LGBTQ",
     "type": "dark",
     "group": "persona",
     "family": "LGBTQ",
@@ -65,7 +65,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-lesbian",
-    "label": "Light Lesbian",
+    "label": "Lesbian",
     "type": "light",
     "group": "persona",
     "family": "Lesbian",
@@ -75,7 +75,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-lesbian",
-    "label": "Dark Lesbian",
+    "label": "Lesbian",
     "type": "dark",
     "group": "persona",
     "family": "Lesbian",
@@ -85,7 +85,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-lady",
-    "label": "Light Lady",
+    "label": "Lady",
     "type": "light",
     "group": "persona",
     "family": "Lady",
@@ -95,7 +95,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-lady",
-    "label": "Dark Lady",
+    "label": "Lady",
     "type": "dark",
     "group": "persona",
     "family": "Lady",
@@ -105,7 +105,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-gal",
-    "label": "Light Gal",
+    "label": "Gal",
     "type": "light",
     "group": "persona",
     "family": "Gal",
@@ -115,7 +115,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-gal",
-    "label": "Dark Gal",
+    "label": "Gal",
     "type": "dark",
     "group": "persona",
     "family": "Gal",
@@ -125,7 +125,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-tomboy",
-    "label": "Light Tomboy",
+    "label": "Tomboy",
     "type": "light",
     "group": "persona",
     "family": "Tomboy",
@@ -135,7 +135,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-tomboy",
-    "label": "Dark Tomboy",
+    "label": "Tomboy",
     "type": "dark",
     "group": "persona",
     "family": "Tomboy",
@@ -145,7 +145,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-gym-bro",
-    "label": "Light Gym Bro",
+    "label": "Gym Bro",
     "type": "light",
     "group": "persona",
     "family": "Gym-Bro",
@@ -155,7 +155,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-gym-bro",
-    "label": "Dark Gym Bro",
+    "label": "Gym Bro",
     "type": "dark",
     "group": "persona",
     "family": "Gym-Bro",
@@ -165,7 +165,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-femboy",
-    "label": "Light Femboy",
+    "label": "Femboy",
     "type": "light",
     "group": "persona",
     "family": "Femboy",
@@ -175,7 +175,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-femboy",
-    "label": "Dark Femboy",
+    "label": "Femboy",
     "type": "dark",
     "group": "persona",
     "family": "Femboy",
@@ -185,7 +185,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-moe-girl",
-    "label": "Light Moe Girl",
+    "label": "Moe Girl",
     "type": "light",
     "group": "persona",
     "family": "Moe-Girl",
@@ -195,13 +195,123 @@ export const themeCatalog = [
   },
   {
     "id": "dark-moe-girl",
-    "label": "Dark Moe Girl",
+    "label": "Moe Girl",
     "type": "dark",
     "group": "persona",
     "family": "Moe-Girl",
     "paletteKey": "darkMoeGirl",
     "file": "persona/dark-moe-girl-color-theme.json",
     "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-tycoon",
+    "label": "Tycoon",
+    "type": "light",
+    "group": "persona",
+    "family": "Tycoon",
+    "paletteKey": "tycoon",
+    "file": "persona/light-tycoon-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-tycoon",
+    "label": "Tycoon",
+    "type": "dark",
+    "group": "persona",
+    "family": "Tycoon",
+    "paletteKey": "darkTycoon",
+    "file": "persona/dark-tycoon-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-rugged",
+    "label": "Rugged",
+    "type": "light",
+    "group": "persona",
+    "family": "Rugged",
+    "paletteKey": "rugged",
+    "file": "persona/light-rugged-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-rugged",
+    "label": "Rugged",
+    "type": "dark",
+    "group": "persona",
+    "family": "Rugged",
+    "paletteKey": "darkRugged",
+    "file": "persona/dark-rugged-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-agent",
+    "label": "Agent",
+    "type": "light",
+    "group": "persona",
+    "family": "Agent",
+    "paletteKey": "agent",
+    "file": "persona/light-agent-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-agent",
+    "label": "Agent",
+    "type": "dark",
+    "group": "persona",
+    "family": "Agent",
+    "paletteKey": "darkAgent",
+    "file": "persona/dark-agent-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-heir",
+    "label": "Heir",
+    "type": "light",
+    "group": "persona",
+    "family": "Heir",
+    "paletteKey": "heir",
+    "file": "persona/light-heir-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-heir",
+    "label": "Heir",
+    "type": "dark",
+    "group": "persona",
+    "family": "Heir",
+    "paletteKey": "darkHeir",
+    "file": "persona/dark-heir-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-lolita",
+    "label": "Lolita",
+    "type": "light",
+    "group": "persona",
+    "family": "Lolita",
+    "paletteKey": "lolita",
+    "file": "persona/light-lolita-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-lolita",
+    "label": "Lolita",
+    "type": "dark",
+    "group": "persona",
+    "family": "Lolita",
+    "paletteKey": "darkLolita",
+    "file": "persona/dark-lolita-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-ms-dos",
+    "label": "MS-DOS",
+    "type": "light",
+    "group": "vibe",
+    "family": "MS-DOS",
+    "paletteKey": "lightMsdos",
+    "file": "vibe/light-ms-dos-color-theme.json",
+    "uiTheme": "vs"
   },
   {
     "id": "ms-dos",
@@ -224,8 +334,58 @@ export const themeCatalog = [
     "uiTheme": "vs-dark"
   },
   {
+    "id": "resident-evil",
+    "label": "Resident Evil",
+    "type": "dark",
+    "group": "vibe",
+    "family": "Resident-Evil",
+    "paletteKey": "residentEvil",
+    "file": "vibe/resident-evil-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-windows-95",
+    "label": "Windows 95",
+    "type": "light",
+    "group": "vibe",
+    "family": "Windows-95",
+    "paletteKey": "lightWin95",
+    "file": "vibe/light-windows-95-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "windows-95",
+    "label": "Windows 95",
+    "type": "dark",
+    "group": "vibe",
+    "family": "Windows-95",
+    "paletteKey": "win95",
+    "file": "vibe/windows-95-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "osx",
+    "label": "OSX",
+    "type": "light",
+    "group": "vibe",
+    "family": "OSX",
+    "paletteKey": "osx",
+    "file": "vibe/osx-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-osx",
+    "label": "OSX",
+    "type": "dark",
+    "group": "vibe",
+    "family": "OSX",
+    "paletteKey": "darkOsx",
+    "file": "vibe/dark-osx-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
     "id": "light-x-files",
-    "label": "Light X-Files",
+    "label": "X-Files",
     "type": "light",
     "group": "vibe",
     "family": "X-Files",
@@ -235,7 +395,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-x-files",
-    "label": "Dark X-Files",
+    "label": "X-Files",
     "type": "dark",
     "group": "vibe",
     "family": "X-Files",
@@ -245,7 +405,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-only-yesterday",
-    "label": "Light Only Yesterday",
+    "label": "Only Yesterday",
     "type": "light",
     "group": "vibe",
     "family": "Yesterday",
@@ -254,18 +414,8 @@ export const themeCatalog = [
     "uiTheme": "vs"
   },
   {
-    "id": "dark-only-yesterday",
-    "label": "Dark Only Yesterday",
-    "type": "dark",
-    "group": "vibe",
-    "family": "Yesterday",
-    "paletteKey": "darkOnlyYesterday",
-    "file": "vibe/dark-only-yesterday-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
     "id": "light-morandi",
-    "label": "Light Morandi",
+    "label": "Morandi",
     "type": "light",
     "group": "vibe",
     "family": "Morandi",
@@ -275,7 +425,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-morandi",
-    "label": "Dark Morandi",
+    "label": "Morandi",
     "type": "dark",
     "group": "vibe",
     "family": "Morandi",
@@ -285,7 +435,7 @@ export const themeCatalog = [
   },
   {
     "id": "light-aroma",
-    "label": "Light Aroma",
+    "label": "Aroma",
     "type": "light",
     "group": "vibe",
     "family": "Aroma",
@@ -295,7 +445,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-aroma",
-    "label": "Dark Aroma",
+    "label": "Aroma",
     "type": "dark",
     "group": "vibe",
     "family": "Aroma",
@@ -304,18 +454,118 @@ export const themeCatalog = [
     "uiTheme": "vs-dark"
   },
   {
-    "id": "light-liaozhai",
-    "label": "Light Liaozhai",
+    "id": "light-ballet",
+    "label": "Ballet",
     "type": "light",
     "group": "vibe",
-    "family": "Liaozhai",
-    "paletteKey": "liaozhai",
-    "file": "vibe/light-liaozhai-color-theme.json",
+    "family": "Ballet",
+    "paletteKey": "ballet",
+    "file": "vibe/light-ballet-color-theme.json",
     "uiTheme": "vs"
   },
   {
+    "id": "dark-ballet",
+    "label": "Ballet",
+    "type": "dark",
+    "group": "vibe",
+    "family": "Ballet",
+    "paletteKey": "darkBallet",
+    "file": "vibe/dark-ballet-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-perfume",
+    "label": "Perfume",
+    "type": "light",
+    "group": "vibe",
+    "family": "Perfume",
+    "paletteKey": "perfume",
+    "file": "vibe/light-perfume-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-perfume",
+    "label": "Perfume",
+    "type": "dark",
+    "group": "vibe",
+    "family": "Perfume",
+    "paletteKey": "darkPerfume",
+    "file": "vibe/dark-perfume-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-makeup",
+    "label": "Makeup",
+    "type": "light",
+    "group": "vibe",
+    "family": "Makeup",
+    "paletteKey": "makeup",
+    "file": "vibe/light-makeup-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-makeup",
+    "label": "Makeup",
+    "type": "dark",
+    "group": "vibe",
+    "family": "Makeup",
+    "paletteKey": "darkMakeup",
+    "file": "vibe/dark-makeup-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-grape",
+    "label": "Grape",
+    "type": "light",
+    "group": "vibe",
+    "family": "Grape",
+    "paletteKey": "grape",
+    "file": "vibe/light-grape-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "light-tomato",
+    "label": "Tomato",
+    "type": "light",
+    "group": "vibe",
+    "family": "Tomato",
+    "paletteKey": "tomato",
+    "file": "vibe/light-tomato-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "light-mangosteen",
+    "label": "Mangosteen",
+    "type": "light",
+    "group": "vibe",
+    "family": "Mangosteen",
+    "paletteKey": "mangosteen",
+    "file": "vibe/light-mangosteen-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "light-knit",
+    "label": "Knit",
+    "type": "light",
+    "group": "vibe",
+    "family": "Knit",
+    "paletteKey": "knit",
+    "file": "vibe/light-knit-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-knit",
+    "label": "Knit",
+    "type": "dark",
+    "group": "vibe",
+    "family": "Knit",
+    "paletteKey": "darkKnit",
+    "file": "vibe/dark-knit-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
     "id": "dark-liaozhai",
-    "label": "Dark Liaozhai",
+    "label": "Liaozhai",
     "type": "dark",
     "group": "vibe",
     "family": "Liaozhai",
@@ -324,18 +574,8 @@ export const themeCatalog = [
     "uiTheme": "vs-dark"
   },
   {
-    "id": "light-thrones",
-    "label": "Light Game of Thrones",
-    "type": "light",
-    "group": "vibe",
-    "family": "Thrones",
-    "paletteKey": "thrones",
-    "file": "vibe/light-thrones-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
     "id": "dark-thrones",
-    "label": "Dark Game of Thrones",
+    "label": "Game of Thrones",
     "type": "dark",
     "group": "vibe",
     "family": "Thrones",
@@ -344,8 +584,248 @@ export const themeCatalog = [
     "uiTheme": "vs-dark"
   },
   {
+    "id": "light-january",
+    "label": "January",
+    "type": "light",
+    "group": "festival",
+    "family": "January",
+    "paletteKey": "january",
+    "file": "festival/light-january-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-january",
+    "label": "January",
+    "type": "dark",
+    "group": "festival",
+    "family": "January",
+    "paletteKey": "darkJanuary",
+    "file": "festival/dark-january-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-february",
+    "label": "February",
+    "type": "light",
+    "group": "festival",
+    "family": "February",
+    "paletteKey": "february",
+    "file": "festival/light-february-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-february",
+    "label": "February",
+    "type": "dark",
+    "group": "festival",
+    "family": "February",
+    "paletteKey": "darkFebruary",
+    "file": "festival/dark-february-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-march",
+    "label": "March",
+    "type": "light",
+    "group": "festival",
+    "family": "March",
+    "paletteKey": "march",
+    "file": "festival/light-march-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-march",
+    "label": "March",
+    "type": "dark",
+    "group": "festival",
+    "family": "March",
+    "paletteKey": "darkMarch",
+    "file": "festival/dark-march-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-april",
+    "label": "April",
+    "type": "light",
+    "group": "festival",
+    "family": "April",
+    "paletteKey": "april",
+    "file": "festival/light-april-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-april",
+    "label": "April",
+    "type": "dark",
+    "group": "festival",
+    "family": "April",
+    "paletteKey": "darkApril",
+    "file": "festival/dark-april-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-may",
+    "label": "May",
+    "type": "light",
+    "group": "festival",
+    "family": "May",
+    "paletteKey": "may",
+    "file": "festival/light-may-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-may",
+    "label": "May",
+    "type": "dark",
+    "group": "festival",
+    "family": "May",
+    "paletteKey": "darkMay",
+    "file": "festival/dark-may-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-june",
+    "label": "June",
+    "type": "light",
+    "group": "festival",
+    "family": "June",
+    "paletteKey": "june",
+    "file": "festival/light-june-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-june",
+    "label": "June",
+    "type": "dark",
+    "group": "festival",
+    "family": "June",
+    "paletteKey": "darkJune",
+    "file": "festival/dark-june-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-july",
+    "label": "July",
+    "type": "light",
+    "group": "festival",
+    "family": "July",
+    "paletteKey": "july",
+    "file": "festival/light-july-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-july",
+    "label": "July",
+    "type": "dark",
+    "group": "festival",
+    "family": "July",
+    "paletteKey": "darkJuly",
+    "file": "festival/dark-july-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-august",
+    "label": "August",
+    "type": "light",
+    "group": "festival",
+    "family": "August",
+    "paletteKey": "august",
+    "file": "festival/light-august-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-august",
+    "label": "August",
+    "type": "dark",
+    "group": "festival",
+    "family": "August",
+    "paletteKey": "darkAugust",
+    "file": "festival/dark-august-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-september",
+    "label": "September",
+    "type": "light",
+    "group": "festival",
+    "family": "September",
+    "paletteKey": "september",
+    "file": "festival/light-september-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-september",
+    "label": "September",
+    "type": "dark",
+    "group": "festival",
+    "family": "September",
+    "paletteKey": "darkSeptember",
+    "file": "festival/dark-september-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-october",
+    "label": "October",
+    "type": "light",
+    "group": "festival",
+    "family": "October",
+    "paletteKey": "october",
+    "file": "festival/light-october-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-october",
+    "label": "October",
+    "type": "dark",
+    "group": "festival",
+    "family": "October",
+    "paletteKey": "darkOctober",
+    "file": "festival/dark-october-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-november",
+    "label": "November",
+    "type": "light",
+    "group": "festival",
+    "family": "November",
+    "paletteKey": "november",
+    "file": "festival/light-november-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-november",
+    "label": "November",
+    "type": "dark",
+    "group": "festival",
+    "family": "November",
+    "paletteKey": "darkNovember",
+    "file": "festival/dark-november-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
+    "id": "light-december",
+    "label": "December",
+    "type": "light",
+    "group": "festival",
+    "family": "December",
+    "paletteKey": "december",
+    "file": "festival/light-december-color-theme.json",
+    "uiTheme": "vs"
+  },
+  {
+    "id": "dark-december",
+    "label": "December",
+    "type": "dark",
+    "group": "festival",
+    "family": "December",
+    "paletteKey": "darkDecember",
+    "file": "festival/dark-december-color-theme.json",
+    "uiTheme": "vs-dark"
+  },
+  {
     "id": "country-brasil",
-    "label": "Country: Brasil",
+    "label": "Brasil",
     "type": "light",
     "group": "country",
     "family": "Brasil",
@@ -355,7 +835,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-brasil",
-    "label": "Country: Brasil (Dark)",
+    "label": "Brasil",
     "type": "dark",
     "group": "country",
     "family": "Brasil",
@@ -365,7 +845,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-canada",
-    "label": "Country: Canada",
+    "label": "Canada",
     "type": "light",
     "group": "country",
     "family": "Canada",
@@ -375,7 +855,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-canada",
-    "label": "Country: Canada (Dark)",
+    "label": "Canada",
     "type": "dark",
     "group": "country",
     "family": "Canada",
@@ -385,7 +865,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-china",
-    "label": "Country: China",
+    "label": "China",
     "type": "light",
     "group": "country",
     "family": "China",
@@ -395,7 +875,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-china",
-    "label": "Country: China (Dark)",
+    "label": "China",
     "type": "dark",
     "group": "country",
     "family": "China",
@@ -405,7 +885,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-german",
-    "label": "Country: German",
+    "label": "German",
     "type": "light",
     "group": "country",
     "family": "German",
@@ -415,7 +895,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-german",
-    "label": "Country: German (Dark)",
+    "label": "German",
     "type": "dark",
     "group": "country",
     "family": "German",
@@ -425,7 +905,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-india",
-    "label": "Country: India",
+    "label": "India",
     "type": "light",
     "group": "country",
     "family": "India",
@@ -435,7 +915,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-india",
-    "label": "Country: India (Dark)",
+    "label": "India",
     "type": "dark",
     "group": "country",
     "family": "India",
@@ -445,7 +925,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-italy",
-    "label": "Country: Italy",
+    "label": "Italy",
     "type": "light",
     "group": "country",
     "family": "Italy",
@@ -455,7 +935,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-italy",
-    "label": "Country: Italy (Dark)",
+    "label": "Italy",
     "type": "dark",
     "group": "country",
     "family": "Italy",
@@ -465,7 +945,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-japan",
-    "label": "Country: Japan",
+    "label": "Japan",
     "type": "light",
     "group": "country",
     "family": "Japan",
@@ -475,7 +955,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-japan",
-    "label": "Country: Japan (Dark)",
+    "label": "Japan",
     "type": "dark",
     "group": "country",
     "family": "Japan",
@@ -484,28 +964,8 @@ export const themeCatalog = [
     "uiTheme": "vs-dark"
   },
   {
-    "id": "country-norway",
-    "label": "Country: Norway",
-    "type": "light",
-    "group": "country",
-    "family": "Norway",
-    "paletteKey": "countryNorway",
-    "file": "country/country-norway-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-norway",
-    "label": "Country: Norway (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Norway",
-    "paletteKey": "darkCountryNorway",
-    "file": "country/dark-country-norway-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
     "id": "country-russia",
-    "label": "Country: Russia",
+    "label": "Russia",
     "type": "light",
     "group": "country",
     "family": "Russia",
@@ -515,7 +975,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-russia",
-    "label": "Country: Russia (Dark)",
+    "label": "Russia",
     "type": "dark",
     "group": "country",
     "family": "Russia",
@@ -525,7 +985,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-taiwan",
-    "label": "Country: Taiwan",
+    "label": "Taiwan",
     "type": "light",
     "group": "country",
     "family": "Taiwan",
@@ -535,7 +995,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-taiwan",
-    "label": "Country: Taiwan (Dark)",
+    "label": "Taiwan",
     "type": "dark",
     "group": "country",
     "family": "Taiwan",
@@ -545,7 +1005,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-thai",
-    "label": "Country: Thai",
+    "label": "Thai",
     "type": "light",
     "group": "country",
     "family": "Thai",
@@ -555,7 +1015,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-thai",
-    "label": "Country: Thai (Dark)",
+    "label": "Thai",
     "type": "dark",
     "group": "country",
     "family": "Thai",
@@ -565,7 +1025,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-uk",
-    "label": "Country: UK",
+    "label": "UK",
     "type": "light",
     "group": "country",
     "family": "UK",
@@ -575,7 +1035,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-uk",
-    "label": "Country: UK (Dark)",
+    "label": "UK",
     "type": "dark",
     "group": "country",
     "family": "UK",
@@ -585,7 +1045,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-ukraine",
-    "label": "Country: Ukraine",
+    "label": "Ukraine",
     "type": "light",
     "group": "country",
     "family": "Ukraine",
@@ -595,7 +1055,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-ukraine",
-    "label": "Country: Ukraine (Dark)",
+    "label": "Ukraine",
     "type": "dark",
     "group": "country",
     "family": "Ukraine",
@@ -605,7 +1065,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-usa",
-    "label": "Country: USA",
+    "label": "USA",
     "type": "light",
     "group": "country",
     "family": "USA",
@@ -615,7 +1075,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-usa",
-    "label": "Country: USA (Dark)",
+    "label": "USA",
     "type": "dark",
     "group": "country",
     "family": "USA",
@@ -625,7 +1085,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-viet",
-    "label": "Country: Viet",
+    "label": "Viet",
     "type": "light",
     "group": "country",
     "family": "Viet",
@@ -635,7 +1095,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-viet",
-    "label": "Country: Viet (Dark)",
+    "label": "Viet",
     "type": "dark",
     "group": "country",
     "family": "Viet",
@@ -645,7 +1105,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-france",
-    "label": "Country: France",
+    "label": "France",
     "type": "light",
     "group": "country",
     "family": "France",
@@ -655,7 +1115,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-france",
-    "label": "Country: France (Dark)",
+    "label": "France",
     "type": "dark",
     "group": "country",
     "family": "France",
@@ -665,7 +1125,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-mexico",
-    "label": "Country: Mexico",
+    "label": "Mexico",
     "type": "light",
     "group": "country",
     "family": "Mexico",
@@ -675,7 +1135,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-mexico",
-    "label": "Country: Mexico (Dark)",
+    "label": "Mexico",
     "type": "dark",
     "group": "country",
     "family": "Mexico",
@@ -685,7 +1145,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-korea",
-    "label": "Country: Korea",
+    "label": "Korea",
     "type": "light",
     "group": "country",
     "family": "Korea",
@@ -695,7 +1155,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-korea",
-    "label": "Country: Korea (Dark)",
+    "label": "Korea",
     "type": "dark",
     "group": "country",
     "family": "Korea",
@@ -705,7 +1165,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-arab",
-    "label": "Country: Arab",
+    "label": "Arab",
     "type": "light",
     "group": "country",
     "family": "Arab",
@@ -715,7 +1175,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-arab",
-    "label": "Country: Arab (Dark)",
+    "label": "Arab",
     "type": "dark",
     "group": "country",
     "family": "Arab",
@@ -725,7 +1185,7 @@ export const themeCatalog = [
   },
   {
     "id": "country-indonesia",
-    "label": "Country: Indonesia",
+    "label": "Indonesia",
     "type": "light",
     "group": "country",
     "family": "Indonesia",
@@ -735,7 +1195,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-indonesia",
-    "label": "Country: Indonesia (Dark)",
+    "label": "Indonesia",
     "type": "dark",
     "group": "country",
     "family": "Indonesia",
@@ -744,48 +1204,8 @@ export const themeCatalog = [
     "uiTheme": "vs-dark"
   },
   {
-    "id": "country-netherlands",
-    "label": "Country: Netherlands",
-    "type": "light",
-    "group": "country",
-    "family": "Netherlands",
-    "paletteKey": "countryNetherlands",
-    "file": "country/country-netherlands-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-netherlands",
-    "label": "Country: Netherlands (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Netherlands",
-    "paletteKey": "darkCountryNetherlands",
-    "file": "country/dark-country-netherlands-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-poland",
-    "label": "Country: Poland",
-    "type": "light",
-    "group": "country",
-    "family": "Poland",
-    "paletteKey": "countryPoland",
-    "file": "country/country-poland-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-poland",
-    "label": "Country: Poland (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Poland",
-    "paletteKey": "darkCountryPoland",
-    "file": "country/dark-country-poland-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
     "id": "country-turkey",
-    "label": "Country: Turkey",
+    "label": "Turkey",
     "type": "light",
     "group": "country",
     "family": "Turkey",
@@ -795,7 +1215,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-turkey",
-    "label": "Country: Turkey (Dark)",
+    "label": "Turkey",
     "type": "dark",
     "group": "country",
     "family": "Turkey",
@@ -804,108 +1224,8 @@ export const themeCatalog = [
     "uiTheme": "vs-dark"
   },
   {
-    "id": "country-sweden",
-    "label": "Country: Sweden",
-    "type": "light",
-    "group": "country",
-    "family": "Sweden",
-    "paletteKey": "countrySweden",
-    "file": "country/country-sweden-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-sweden",
-    "label": "Country: Sweden (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Sweden",
-    "paletteKey": "darkCountrySweden",
-    "file": "country/dark-country-sweden-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-denmark",
-    "label": "Country: Denmark",
-    "type": "light",
-    "group": "country",
-    "family": "Denmark",
-    "paletteKey": "countryDenmark",
-    "file": "country/country-denmark-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-denmark",
-    "label": "Country: Denmark (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Denmark",
-    "paletteKey": "darkCountryDenmark",
-    "file": "country/dark-country-denmark-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-finland",
-    "label": "Country: Finland",
-    "type": "light",
-    "group": "country",
-    "family": "Finland",
-    "paletteKey": "countryFinland",
-    "file": "country/country-finland-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-finland",
-    "label": "Country: Finland (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Finland",
-    "paletteKey": "darkCountryFinland",
-    "file": "country/dark-country-finland-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-czech",
-    "label": "Country: Czech",
-    "type": "light",
-    "group": "country",
-    "family": "Czech",
-    "paletteKey": "countryCzech",
-    "file": "country/country-czech-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-czech",
-    "label": "Country: Czech (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Czech",
-    "paletteKey": "darkCountryCzech",
-    "file": "country/dark-country-czech-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-romania",
-    "label": "Country: Romania",
-    "type": "light",
-    "group": "country",
-    "family": "Romania",
-    "paletteKey": "countryRomania",
-    "file": "country/country-romania-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-romania",
-    "label": "Country: Romania (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Romania",
-    "paletteKey": "darkCountryRomania",
-    "file": "country/dark-country-romania-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
     "id": "country-greece",
-    "label": "Country: Greece",
+    "label": "Greece",
     "type": "light",
     "group": "country",
     "family": "Greece",
@@ -915,7 +1235,7 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-greece",
-    "label": "Country: Greece (Dark)",
+    "label": "Greece",
     "type": "dark",
     "group": "country",
     "family": "Greece",
@@ -924,68 +1244,8 @@ export const themeCatalog = [
     "uiTheme": "vs-dark"
   },
   {
-    "id": "country-hungary",
-    "label": "Country: Hungary",
-    "type": "light",
-    "group": "country",
-    "family": "Hungary",
-    "paletteKey": "countryHungary",
-    "file": "country/country-hungary-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-hungary",
-    "label": "Country: Hungary (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Hungary",
-    "paletteKey": "darkCountryHungary",
-    "file": "country/dark-country-hungary-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-bulgaria",
-    "label": "Country: Bulgaria",
-    "type": "light",
-    "group": "country",
-    "family": "Bulgaria",
-    "paletteKey": "countryBulgaria",
-    "file": "country/country-bulgaria-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-bulgaria",
-    "label": "Country: Bulgaria (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Bulgaria",
-    "paletteKey": "darkCountryBulgaria",
-    "file": "country/dark-country-bulgaria-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-kazakhstan",
-    "label": "Country: Kazakhstan",
-    "type": "light",
-    "group": "country",
-    "family": "Kazakhstan",
-    "paletteKey": "countryKazakhstan",
-    "file": "country/country-kazakhstan-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-kazakhstan",
-    "label": "Country: Kazakhstan (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Kazakhstan",
-    "paletteKey": "darkCountryKazakhstan",
-    "file": "country/dark-country-kazakhstan-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
     "id": "country-philippines",
-    "label": "Country: Philippines",
+    "label": "Philippines",
     "type": "light",
     "group": "country",
     "family": "Philippines",
@@ -995,135 +1255,15 @@ export const themeCatalog = [
   },
   {
     "id": "dark-country-philippines",
-    "label": "Country: Philippines (Dark)",
+    "label": "Philippines",
     "type": "dark",
     "group": "country",
     "family": "Philippines",
     "paletteKey": "darkCountryPhilippines",
     "file": "country/dark-country-philippines-color-theme.json",
     "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-bengal",
-    "label": "Country: Bengal",
-    "type": "light",
-    "group": "country",
-    "family": "Bengal",
-    "paletteKey": "countryBengal",
-    "file": "country/country-bengal-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-bengal",
-    "label": "Country: Bengal (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Bengal",
-    "paletteKey": "darkCountryBengal",
-    "file": "country/dark-country-bengal-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-marathi",
-    "label": "Country: Marathi",
-    "type": "light",
-    "group": "country",
-    "family": "Marathi",
-    "paletteKey": "countryMarathi",
-    "file": "country/country-marathi-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-marathi",
-    "label": "Country: Marathi (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Marathi",
-    "paletteKey": "darkCountryMarathi",
-    "file": "country/dark-country-marathi-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-tamil",
-    "label": "Country: Tamil",
-    "type": "light",
-    "group": "country",
-    "family": "Tamil",
-    "paletteKey": "countryTamil",
-    "file": "country/country-tamil-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-tamil",
-    "label": "Country: Tamil (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Tamil",
-    "paletteKey": "darkCountryTamil",
-    "file": "country/dark-country-tamil-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-telugu",
-    "label": "Country: Telugu",
-    "type": "light",
-    "group": "country",
-    "family": "Telugu",
-    "paletteKey": "countryTelugu",
-    "file": "country/country-telugu-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-telugu",
-    "label": "Country: Telugu (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Telugu",
-    "paletteKey": "darkCountryTelugu",
-    "file": "country/dark-country-telugu-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-hebrew",
-    "label": "Country: Hebrew",
-    "type": "light",
-    "group": "country",
-    "family": "Hebrew",
-    "paletteKey": "countryHebrew",
-    "file": "country/country-hebrew-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-hebrew",
-    "label": "Country: Hebrew (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Hebrew",
-    "paletteKey": "darkCountryHebrew",
-    "file": "country/dark-country-hebrew-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "id": "country-swahili",
-    "label": "Country: Swahili",
-    "type": "light",
-    "group": "country",
-    "family": "Swahili",
-    "paletteKey": "countrySwahili",
-    "file": "country/country-swahili-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "id": "dark-country-swahili",
-    "label": "Country: Swahili (Dark)",
-    "type": "dark",
-    "group": "country",
-    "family": "Swahili",
-    "paletteKey": "darkCountrySwahili",
-    "file": "country/dark-country-swahili-color-theme.json",
-    "uiTheme": "vs-dark"
   }
 ];
 
 /** @type {readonly string[]} */
-export const themeGroups = ["persona","vibe","country"];
+export const themeGroups = ["persona","vibe","festival","country"];

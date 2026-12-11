@@ -1,11 +1,12 @@
 /**
  * Aggregated syntax token palettes + VS Code tokenColors builder.
- * Palette data lives in persona/vibe/country-token-palettes.mjs (synced from SOP).
+ * Palette data lives in persona/vibe/festival/country-token-palettes.mjs.
  */
 
 import { parseColor } from "./color-utils.mjs";
 import { personaTokenPalettes } from "./persona-token-palettes.mjs";
 import { vibeTokenPalettes } from "./vibe-token-palettes.mjs";
+import { festivalTokenPalettes } from "./festival-token-palettes.mjs";
 import { countryTokenPalettes } from "./country-token-palettes.mjs";
 
 /** @typedef {{
@@ -42,6 +43,7 @@ import { countryTokenPalettes } from "./country-token-palettes.mjs";
 export const tokenPalettes = {
   ...personaTokenPalettes,
   ...vibeTokenPalettes,
+  ...festivalTokenPalettes,
   ...countryTokenPalettes,
 };
 

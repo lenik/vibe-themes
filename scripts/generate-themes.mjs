@@ -12,6 +12,7 @@ import { buildTokenColorRules, tokenPalettes } from "./token-palettes.mjs";
 import { countryPalettes } from "./country-palettes.mjs";
 import { uiPalettes as personaUi } from "./persona-ui-palettes.mjs";
 import { uiPalettes as vibeUi } from "./vibe-ui-palettes.mjs";
+import { uiPalettes as festivalUi } from "./festival-ui-palettes.mjs";
 import { themeCatalog, themeGroups } from "./theme-catalog.mjs";
 import {
   ensureContrast,
@@ -29,6 +30,7 @@ const themesDir = join(__dirname, "..", "themes");
 const palettes = {
   ...personaUi,
   ...vibeUi,
+  ...festivalUi,
   ...countryPalettes,
 };
 
@@ -214,6 +216,19 @@ for (const name of readdirSync(themesDir)) {
 }
 for (const group of themeGroups) {
   mkdirSync(join(themesDir, group), { recursive: true });
+}
+
+/** Drop stale JSON in group folders that are no longer in the catalog. */
+const catalogFiles = new Set(themeCatalog.map((t) => t.file));
+for (const group of themeGroups) {
+  const dir = join(themesDir, group);
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith("-color-theme.json")) continue;
+    const rel = `${group}/${name}`;
+    if (!catalogFiles.has(rel)) {
+      rmSync(join(dir, name));
+    }
+  }
 }
 
 for (const entry of themeCatalog) {

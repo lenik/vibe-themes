@@ -6,7 +6,10 @@ import { basename } from "node:path";
 import { countryPalettes } from "./country-palettes.mjs";
 import { uiPalettes as personaUi } from "./persona-ui-palettes.mjs";
 import { uiPalettes as vibeUi } from "./vibe-ui-palettes.mjs";
+import { uiPalettes as festivalUi } from "./festival-ui-palettes.mjs";
 import { tokenPalettes } from "./token-palettes.mjs";
+import { webPalettes } from "./web-palettes.mjs";
+import { bizPalettes } from "./biz-palettes.mjs";
 import { hslToHex, parseColor, hexToRgb } from "./color-utils.mjs";
 
 /** @typedef {{ h: number, s: number, l: number }} Hsl */
@@ -20,6 +23,7 @@ const HSL_STRING_RE =
 const uiPalettes = {
   ...personaUi,
   ...vibeUi,
+  ...festivalUi,
   ...countryPalettes,
 };
 
@@ -46,7 +50,7 @@ function toHexMap(raw) {
 
 /**
  * @param {{ paletteKey: string, file: string, type?: string }} entry
- * @returns {{ ui: HexMap, tokens: HexMap, isDark: boolean }}
+ * @returns {{ ui: HexMap, tokens: HexMap, web: HexMap, biz: HexMap, isDark: boolean }}
  */
 export function resolveThemeColors(entry) {
   const raw = uiPalettes[entry.paletteKey];
@@ -60,8 +64,14 @@ export function resolveThemeColors(entry) {
   for (const [key, value] of Object.entries(tokenRaw)) {
     tokens[key] = parseColor(value);
   }
+  const webRaw = webPalettes[entry.paletteKey];
+  if (!webRaw) throw new Error(`Missing web palette: ${entry.paletteKey}`);
+  const web = toHexMap(webRaw);
+  const bizRaw = bizPalettes[entry.paletteKey];
+  if (!bizRaw) throw new Error(`Missing biz palette: ${entry.paletteKey}`);
+  const biz = toHexMap(bizRaw);
   const isDark = entry.type === "dark";
-  return { ui, tokens, isDark };
+  return { ui, tokens, web, biz, isDark };
 }
 
 /** @param {string} hex */

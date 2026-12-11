@@ -30,37 +30,35 @@ jobs:
       - name: Publish npm packages via Trusted Publishing
         run: |
           set -euo pipefail
-          # OIDC only — do not inject NODE_AUTH_TOKEN / bypass-2FA GATs here;
-          # they interfere with Trusted Publishing (see skel01).
+          # OIDC only — setup-node may inject NODE_AUTH_TOKEN; strip it so Trusted
+          # Publishing is not overridden by a bypass-2FA GAT (see skel01).
+          unset NODE_AUTH_TOKEN NPM_TOKEN || true
           echo "Using Trusted Publishing OIDC only (no NPM_TOKEN)."
           publish_pkg() {
             local label="$1"
             echo "Publishing ${label} ..."
-            if ! npm publish --access public --provenance; then
-              echo "Provenance publish failed for ${label}; retrying without --provenance …"
-              npm publish --access public
+            # Prefer no provenance first — Sigstore TLOG 500s have been flaky.
+            if npm publish --access public; then
+              return 0
             fi
+            echo "Plain publish failed for ${label}; retrying with --provenance …"
+            npm publish --access public --provenance
           }
           publish_pkg vibe-themes
+          resolve_workspace_dep() {
+            node -e "
+              const fs=require('fs');
+              const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+              if (p.dependencies?.['vibe-themes']==='workspace:*') {
+                p.dependencies['vibe-themes']=require('../../package.json').version;
+                fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
+              }
+            "
+          }
           echo "Publishing vibe-themes-react ..."
           cd packages/vibe-themes-react
-          # workspace:* must resolve to a concrete version for the tarball
-          node -e "
-            const fs=require('fs');
-            const p=JSON.parse(fs.readFileSync('package.json','utf8'));
-            if (p.dependencies?.['vibe-themes']==='workspace:*') {
-              p.dependencies['vibe-themes']=require('../../package.json').version;
-              fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
-            }
-          "
+          resolve_workspace_dep
           publish_pkg vibe-themes-react
           cd ../vibe-themes-vue
-          node -e "
-            const fs=require('fs');
-            const p=JSON.parse(fs.readFileSync('package.json','utf8'));
-            if (p.dependencies?.['vibe-themes']==='workspace:*') {
-              p.dependencies['vibe-themes']=require('../../package.json').version;
-              fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
-            }
-          "
+          resolve_workspace_dep
           publish_pkg vibe-themes-vue

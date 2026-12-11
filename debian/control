@@ -48,3 +48,61 @@ Description: Vibe Themes for IntelliJ IDEA
  Color scheme plugin files under /usr/share/vibe-themes/intellij.
  Install via Settings → Plugins → Install Plugin from Disk, or copy into
  your IDE plugins directory.
+
+Package: vibe-themes-kate
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: kate | kwrite
+Description: Vibe Themes for Kate / KWrite
+ Editor color themes under
+ /usr/share/org.kde.syntax-highlighting/themes/ and window color
+ schemes under /usr/share/color-schemes/. Names are
+ Group/Name (Light|Dark). In Kate: View → Window Color Scheme, and
+ Settings → Configure Kate → Fonts & Colors → Color Theme.
+
+Package: vibe-themes-helix
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: helix
+Description: Vibe Themes for Helix
+ Helix editor themes (.toml) under /usr/share/helix/themes/.
+ Set theme = "dark-innocent" in config.toml, or symlink into
+ ~/.config/helix/themes/.
+
+Package: vibe-themes-bat
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: bat | batcat
+Description: Vibe Themes for bat (and TextMate-compatible tools)
+ TextMate .tmTheme files under /usr/share/bat/themes/.
+ Use BAT_THEME="Vibe Dark Innocent" or bat --theme=...; run
+ bat cache --build after install if needed.
+
+Package: vibe-themes-latex
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: texlive-latex-base | texlive
+Description: Vibe Themes for LaTeX / TeX Live
+ Color .sty/.def and Beamer color themes under
+ /usr/share/texmf/tex/latex/vibe-themes/. Use \\usepackage{vibe-themes}
+ then \\vibetheme{innocent}. Runs mktexlsr on install.
+
+Package: vibe-themes-office
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: libreoffice-writer | libreoffice-impress
+Description: Vibe Themes Word and PowerPoint templates
+ Microsoft Office templates (.dotx / .potx) with theme colors and
+ common styles (Title, Heading 1/2, Vibe Quote, Vibe Code, Vibe Accent)
+ under /usr/share/vibe-themes/office/.
+
+Package: vibe-themes-opendocument
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: libreoffice-writer | libreoffice-impress | openoffice.org-writer
+Description: Vibe Themes OpenDocument Writer and Impress templates
+ LibreOffice templates (.ott / .otp) with theme page colors and shared
+ styles, installed under
+ /usr/lib/libreoffice/share/template/common/vibe-themes/ (Writer) and
+ .../vibe-themes-impress/ (Impress). For official LO tarball installs,
+ symlink into /opt/libreoffice*/share/template/common/.

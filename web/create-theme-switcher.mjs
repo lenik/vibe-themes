@@ -31,15 +31,32 @@ function escapeHtml(s) {
 }
 
 /**
- * Theme tile: Lucide stroke mark on a colored rounded square.
- * @param {{ bg: string, fg?: string, accent: string, mark?: string, glyph?: string }} data
+ * Theme tile: Lucide stroke mark on a colored plate.
+ * @param {{ bg: string, fg?: string, accent: string, mark?: string, glyph?: string, outline?: string }} data
  */
 export function iconDataToSvg(data, size = 20) {
+  const outline = data.outline || "rounded";
   const mark =
     data.mark ||
     (data.glyph ? `<path d="${escapeHtml(data.glyph)}" />` : `<circle cx="12" cy="12" r="4" />`);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" role="img" aria-hidden="true"><rect width="24" height="24" rx="6" fill="${data.bg}"/><g transform="translate(4 4) scale(0.666)" fill="none" stroke="${data.accent}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${mark}</g></svg>`;
+  let tile = "";
+  if (outline === "circle") {
+    tile = `<circle cx="12" cy="12" r="12" fill="${data.bg}"/>`;
+  } else if (outline !== "none") {
+    tile = `<rect width="24" height="24" rx="6" fill="${data.bg}"/>`;
+  }
+  const markGroup =
+    outline === "none"
+      ? `<g fill="none" stroke="${data.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${mark}</g>`
+      : `<g transform="translate(4 4) scale(0.666)" fill="none" stroke="${data.accent}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${mark}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" role="img" aria-hidden="true">${tile}${markGroup}</svg>`;
 }
+
+const SIZE_VARS = {
+  small: { cell: "2rem", icon: "1.7rem", cols: "8", toggle: "2.5rem" },
+  medium: { cell: "2.5rem", icon: "2.15rem", cols: "7", toggle: "3rem" },
+  large: { cell: "3.1rem", icon: "2.65rem", cols: "6", toggle: "3.5rem" },
+};
 
 /**
  * @param {{
@@ -49,6 +66,11 @@ export function iconDataToSvg(data, size = 20) {
  *   schemeFilterKey?: string,
  *   defaultThemeId?: string,
  *   root?: Element,
+ *   mount?: Element,
+ *   variant?: "fab"|"inline",
+ *   outline?: "rounded"|"circle"|"none",
+ *   icon?: "palette"|"theme",
+ *   size?: "small"|"medium"|"large",
  *   groups?: any[],
  *   themes?: Record<string, any>,
  *   icons?: Record<string, any>,
@@ -62,6 +84,16 @@ export function createThemeSwitcher(options = {}) {
   const viewModeKey = options.viewModeKey || "vibe-theme-view-mode";
   const schemeFilterKey = options.schemeFilterKey || "vibe-theme-scheme-filter";
   const root = options.root || document.documentElement;
+  const mount = options.mount || document.body;
+  const variant = options.variant === "inline" ? "inline" : "fab";
+  const outline =
+    options.outline === "circle" || options.outline === "none"
+      ? options.outline
+      : "rounded";
+  const iconMode = options.icon === "theme" ? "theme" : "palette";
+  const size =
+    options.size === "medium" || options.size === "large" ? options.size : "small";
+  const sizeVars = SIZE_VARS[size];
   /** @type {typeof defaultGroups} */
   let groups = options.groups || defaultGroups;
   const themes = options.themes || defaultThemes;
@@ -93,7 +125,20 @@ export function createThemeSwitcher(options = {}) {
   const host = document.createElement("div");
   host.className = "vibe-switcher";
   host.dataset.corner = corner;
-  Object.assign(host.style, { position: "fixed", zIndex: "9999", ...CORNER_STYLE[corner] });
+  host.dataset.variant = variant;
+  host.dataset.outline = outline;
+  host.dataset.icon = iconMode;
+  host.dataset.size = size;
+  host.style.setProperty("--sw-cell", sizeVars.cell);
+  host.style.setProperty("--sw-icon", sizeVars.icon);
+  host.style.setProperty("--sw-cols", sizeVars.cols);
+  host.style.setProperty("--sw-toggle", sizeVars.toggle);
+  if (variant === "fab") {
+    Object.assign(host.style, { position: "fixed", zIndex: "9999", ...CORNER_STYLE[corner] });
+  } else {
+    Object.assign(host.style, { position: "relative", zIndex: "auto" });
+    host.classList.add("is-open", "vibe-switcher--inline");
+  }
 
   const toggle = document.createElement("button");
   toggle.type = "button";
@@ -103,10 +148,11 @@ export function createThemeSwitcher(options = {}) {
   toggle.setAttribute("aria-expanded", "false");
   toggle.title = "Themes";
   toggle.innerHTML = ICON_PALETTE;
+  if (variant === "inline") toggle.hidden = true;
 
   const panel = document.createElement("div");
   panel.className = "vibe-switcher__panel";
-  panel.hidden = true;
+  panel.hidden = variant !== "inline";
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "Vibe Themes");
 
@@ -169,6 +215,16 @@ export function createThemeSwitcher(options = {}) {
     render();
   }
 
+  function syncFabIcon() {
+    if (variant !== "fab") return;
+    if (iconMode === "palette") {
+      toggle.innerHTML = ICON_PALETTE;
+      return;
+    }
+    const themeId = committedId || flat.find((t) => t.type === "light")?.id || flat[0]?.id;
+    toggle.innerHTML = themeId ? renderIcon(themeId) : ICON_PALETTE;
+  }
+
   function syncToolState() {
     if (schemeFilter === "dark") {
       schemeBtn.innerHTML = ICON_MOON;
@@ -189,6 +245,7 @@ export function createThemeSwitcher(options = {}) {
       viewBtn.title = "List (click: icons)";
     }
     viewBtn.dataset.view = viewMode;
+    syncFabIcon();
   }
 
   function renderIcon(themeId) {
@@ -203,6 +260,7 @@ export function createThemeSwitcher(options = {}) {
       {
         ...data,
         bg: resolveIconTileBg(theme?.type, uiScheme, data.bg),
+        outline,
       },
       24,
     );
@@ -355,7 +413,7 @@ export function createThemeSwitcher(options = {}) {
         }
         btn.addEventListener("click", () => {
           select(theme.id);
-          close();
+          if (variant === "fab") close();
         });
         list.appendChild(btn);
         buttons.push(btn);
@@ -404,6 +462,10 @@ export function createThemeSwitcher(options = {}) {
   }
 
   function close() {
+    if (variant === "inline") {
+      endPreview();
+      return;
+    }
     endPreview();
     panel.hidden = true;
     toggle.setAttribute("aria-expanded", "false");
@@ -427,12 +489,17 @@ export function createThemeSwitcher(options = {}) {
     if (panel.hidden) open();
     else close();
   });
-  document.addEventListener("click", (e) => {
+  function onDocClick(e) {
+    if (variant === "inline") return;
     if (!host.contains(e.target)) close();
-  });
-  document.addEventListener("keydown", (e) => {
+  }
+  function onDocKey(e) {
     if (panel.hidden) return;
     if (e.key === "Escape") {
+      if (variant === "inline") {
+        endPreview();
+        return;
+      }
       e.preventDefault();
       close();
       toggle.focus();
@@ -443,11 +510,16 @@ export function createThemeSwitcher(options = {}) {
       e.preventDefault();
       setViewMode(viewMode === "list" ? "icon" : "list");
     }
-  });
+  }
+  document.addEventListener("click", onDocClick);
+  document.addEventListener("keydown", onDocKey);
 
   host.append(panel, toggle);
-  document.body.appendChild(host);
+  mount.appendChild(host);
   render();
+  if (variant === "inline") {
+    toggle.setAttribute("aria-expanded", "true");
+  }
 
   let initial = options.defaultThemeId;
   try {
@@ -508,6 +580,10 @@ export function createThemeSwitcher(options = {}) {
     setGroupViewMode(_groupId, mode) {
       setViewMode(mode);
     },
-    destroy: () => host.remove(),
+    destroy: () => {
+      document.removeEventListener("click", onDocClick);
+      document.removeEventListener("keydown", onDocKey);
+      host.remove();
+    },
   };
 }

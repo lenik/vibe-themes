@@ -10,12 +10,18 @@ export DH_VERBOSE = 1
 override_dh_auto_build:
 	@if [ -f app/gtk/innocent/index.theme ] && [ -f app/vim/colors/innocent.vim ] \
 		&& [ -d app/emacs/themes ] && [ -f app/eclipse/plugin.xml ] \
-		&& [ -f app/intellij/META-INF/plugin.xml ]; then \
+		&& [ -f app/intellij/META-INF/plugin.xml ] \
+		&& [ -d app/kate/themes ] && [ -d app/kate/color-schemes ] \
+		&& [ -d app/helix/themes ] && [ -d app/bat/themes ] \
+		&& [ -f app/latex/tex/latex/vibe-themes/vibe-themes.sty ] \
+		&& [ -d app/office/word ] && [ -d app/opendocument/writer ]; then \
 		echo "Using pre-generated app/ trees"; \
 	elif command -v pnpm >/dev/null 2>&1; then \
 		pnpm run generate:apps; \
+		pnpm run generate:templates; \
 	elif command -v node >/dev/null 2>&1; then \
 		node scripts/generate-apps.mjs; \
+		node scripts/generate-templates.mjs; \
 	else \
 		echo "error: app/ themes missing and no pnpm/node to generate them" >&2; \
 		exit 1; \
@@ -23,7 +29,12 @@ override_dh_auto_build:
 
 override_dh_auto_install:
 	install -d debian/vibe-themes-gtk/usr/share/themes
-	cp -a app/gtk/. debian/vibe-themes-gtk/usr/share/themes/
+	# Theme folders only — skip README.md sitting at app/gtk/
+	for d in app/gtk/*/; do \
+		name=$$(basename "$$d"); \
+		[ "$$name" = "*" ] && continue; \
+		cp -a "$$d" debian/vibe-themes-gtk/usr/share/themes/"$$name"; \
+	done
 
 	install -d debian/vibe-themes-vim/usr/share/vim/addons/colors
 	cp -a app/vim/colors/. debian/vibe-themes-vim/usr/share/vim/addons/colors/
@@ -44,6 +55,58 @@ override_dh_auto_install:
 
 	install -d debian/vibe-themes-intellij/usr/share/vibe-themes/intellij
 	cp -a app/intellij/. debian/vibe-themes-intellij/usr/share/vibe-themes/intellij/
+
+	install -d debian/vibe-themes-kate/usr/share/org.kde.syntax-highlighting/themes
+	cp -a app/kate/themes/. debian/vibe-themes-kate/usr/share/org.kde.syntax-highlighting/themes/
+	install -d debian/vibe-themes-kate/usr/share/color-schemes
+	cp -a app/kate/color-schemes/. debian/vibe-themes-kate/usr/share/color-schemes/
+	if [ -f app/kate/README.md ]; then \
+		install -d debian/vibe-themes-kate/usr/share/doc/vibe-themes-kate; \
+		install -m 644 app/kate/README.md debian/vibe-themes-kate/usr/share/doc/vibe-themes-kate/README.md; \
+	fi
+
+	install -d debian/vibe-themes-helix/usr/share/helix/themes
+	cp -a app/helix/themes/. debian/vibe-themes-helix/usr/share/helix/themes/
+	if [ -f app/helix/README.md ]; then \
+		install -d debian/vibe-themes-helix/usr/share/doc/vibe-themes-helix; \
+		install -m 644 app/helix/README.md debian/vibe-themes-helix/usr/share/doc/vibe-themes-helix/README.md; \
+	fi
+
+	install -d debian/vibe-themes-bat/usr/share/bat/themes
+	cp -a app/bat/themes/. debian/vibe-themes-bat/usr/share/bat/themes/
+	if [ -f app/bat/README.md ]; then \
+		install -d debian/vibe-themes-bat/usr/share/doc/vibe-themes-bat; \
+		install -m 644 app/bat/README.md debian/vibe-themes-bat/usr/share/doc/vibe-themes-bat/README.md; \
+	fi
+
+	install -d debian/vibe-themes-latex/usr/share/texmf/tex/latex/vibe-themes
+	cp -a app/latex/tex/latex/vibe-themes/. debian/vibe-themes-latex/usr/share/texmf/tex/latex/vibe-themes/
+	if [ -f app/latex/README.md ]; then \
+		install -d debian/vibe-themes-latex/usr/share/doc/vibe-themes-latex; \
+		install -m 644 app/latex/README.md debian/vibe-themes-latex/usr/share/doc/vibe-themes-latex/README.md; \
+	fi
+
+	install -d debian/vibe-themes-office/usr/share/vibe-themes/office/word
+	install -d debian/vibe-themes-office/usr/share/vibe-themes/office/powerpoint
+	cp -a app/office/word/. debian/vibe-themes-office/usr/share/vibe-themes/office/word/
+	cp -a app/office/powerpoint/. debian/vibe-themes-office/usr/share/vibe-themes/office/powerpoint/
+	if [ -f app/office/README.md ]; then \
+		install -d debian/vibe-themes-office/usr/share/doc/vibe-themes-office; \
+		install -m 644 app/office/README.md debian/vibe-themes-office/usr/share/doc/vibe-themes-office/README.md; \
+	fi
+
+	# LibreOffice / OpenOffice template root (Debian packages):
+	#   /usr/lib/libreoffice/share/template/
+	# Official tarball installs use /opt/libreoffice*/share/template/ instead —
+	# those users can symlink; see package README.
+	install -d debian/vibe-themes-opendocument/usr/lib/libreoffice/share/template/common/vibe-themes
+	install -d debian/vibe-themes-opendocument/usr/lib/libreoffice/share/template/common/vibe-themes-impress
+	cp -a app/opendocument/writer/. debian/vibe-themes-opendocument/usr/lib/libreoffice/share/template/common/vibe-themes/
+	cp -a app/opendocument/impress/. debian/vibe-themes-opendocument/usr/lib/libreoffice/share/template/common/vibe-themes-impress/
+	if [ -f app/opendocument/README.md ]; then \
+		install -d debian/vibe-themes-opendocument/usr/share/doc/vibe-themes-opendocument; \
+		install -m 644 app/opendocument/README.md debian/vibe-themes-opendocument/usr/share/doc/vibe-themes-opendocument/README.md; \
+	fi
 
 override_dh_auto_test:
 	@true

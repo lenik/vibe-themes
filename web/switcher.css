@@ -6,6 +6,8 @@
 .vibe-switcher {
   --sw-cols: 8;
   --sw-cell: 2rem;
+  --sw-icon: 1.7rem;
+  --sw-toggle: 2.5rem;
   --sw-gap: 0.12rem;
   --sw-pad: 0.35rem;
   --sw-toolbar-h: 2.15rem;
@@ -20,9 +22,20 @@
   color: var(--vibe-window-fg, #111);
 }
 
+.vibe-switcher--inline {
+  width: min(var(--sw-panel-w), 100%);
+}
+
+.vibe-switcher--inline .vibe-switcher__panel {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  box-shadow: none;
+}
+
 .vibe-switcher__toggle {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--sw-toggle, 2.5rem);
+  height: var(--sw-toggle, 2.5rem);
   padding: 0;
   border-radius: 999px;
   border: 1px solid var(--vibe-border, #ccc);
@@ -38,8 +51,13 @@
 
 .vibe-switcher__toggle svg {
   display: block;
-  width: 1.15rem;
-  height: 1.15rem;
+  width: calc(var(--sw-toggle, 2.5rem) * 0.46);
+  height: calc(var(--sw-toggle, 2.5rem) * 0.46);
+}
+
+.vibe-switcher[data-icon="theme"] .vibe-switcher__toggle svg {
+  width: calc(var(--sw-toggle, 2.5rem) * 0.72);
+  height: calc(var(--sw-toggle, 2.5rem) * 0.72);
 }
 
 .vibe-switcher__toggle:hover {
@@ -249,15 +267,15 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 1.7rem;
-  height: 1.7rem;
+  width: var(--sw-icon, 1.7rem);
+  height: var(--sw-icon, 1.7rem);
   transition: transform 0.12s ease, opacity 0.12s ease;
 }
 
 .vibe-switcher__icon svg {
   display: block;
-  width: 1.7rem;
-  height: 1.7rem;
+  width: var(--sw-icon, 1.7rem);
+  height: var(--sw-icon, 1.7rem);
 }
 
 .vibe-switcher__item-text {

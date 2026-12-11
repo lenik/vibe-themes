@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate Eclipse / IntelliJ / Emacs / Vim / GTK theme packs from shared palettes.
+ * Generate Eclipse / IntelliJ / Emacs / Vim / GTK / Kate / Helix / bat theme packs.
  * Run: node scripts/generate-apps.mjs
  *
  * Output:
@@ -9,6 +9,9 @@
  *   app/emacs/     — deftheme .el files
  *   app/vim/       — Vim colorscheme .vim files
  *   app/gtk/       — GTK 3/4 theme CSS trees
+ *   app/kate/      — KSyntaxHighlighting .theme + KDE .colors (Kate / KWrite)
+ *   app/helix/     — Helix editor .toml themes
+ *   app/bat/       — TextMate .tmTheme for bat / delta
  */
 
 import {
@@ -211,9 +214,11 @@ function intellijSchemeXml(entry, { ui, tokens }) {
     operator: hexNoHash(tokens.operator),
     punct: hexNoHash(tokens.punctuation),
   };
-  const name = xmlEscape(entry.label);
+  const schemeName = xmlEscape(
+    entry.type === "dark" ? `${entry.label} (Dark)` : `${entry.label} (Light)`,
+  );
   return `<?xml version="1.0" encoding="UTF-8"?>
-<scheme name="${name}" version="142" parent_scheme="${parent}">
+<scheme name="${schemeName}" version="142" parent_scheme="${parent}">
   <colors>
     <option name="CARET_COLOR" value="${c.caret}" />
     <option name="CARET_ROW_COLOR" value="${c.caretRow}" />
@@ -341,10 +346,11 @@ function writeIntellij(catalog) {
   const base = join(appsDir, "intellij");
 
   const extensions = catalog
-    .map(
-      (e) =>
-        `    <bundledColorScheme id="${xmlEscape(e.label)}" path="/colors/${e.id}"/>`,
-    )
+    .map((e) => {
+      const id =
+        e.type === "dark" ? `${e.label} (Dark)` : `${e.label} (Light)`;
+      return `    <bundledColorScheme id="${xmlEscape(id)}" path="/colors/${e.id}"/>`;
+    })
     .join("\n");
 
   write(
@@ -355,11 +361,12 @@ function writeIntellij(catalog) {
   <version>${PKG_VERSION}</version>
   <vendor email="pub.lenik@bodz.net" url="https://github.com/lenik/vibe-themes">Lenik</vendor>
   <description><![CDATA[
-    <p>Vibe Themes — color schemes in three groups: Persona, Vibe, and Country.</p>
-    <p>Generated from the same palettes as the VS Code extension.</p>
+    <p>Vibe Themes — shared color schemes in four groups: <b>Persona → Vibe → Festival → Country</b>.</p>
+    <p>Light and dark of the same family are independent schemes (e.g. Innocent (Light) / Innocent (Dark)).</p>
+    <p>Same palettes as the VS Code extension and web switcher.</p>
   ]]></description>
   <change-notes><![CDATA[
-    <p>${PKG_VERSION}: generated schemes from shared HSL palettes.</p>
+    <p>${PKG_VERSION}: unique Light/Dark scheme ids; Festival group; full catalog sync.</p>
   ]]></change-notes>
   <depends>com.intellij.modules.platform</depends>
   <idea-version since-build="223"/>
@@ -776,6 +783,503 @@ ButtonLayout=close,minimize,maximize:
   }
 }
 
+// ─── Kate (window .colors + editor .theme) ─────────────────────────────────
+
+/**
+ * Capitalize first letter of a catalog group for Kate display names.
+ * @param {string} group
+ */
+function kateGroupTitle(group) {
+  if (!group) return "Other";
+  return group.charAt(0).toUpperCase() + group.slice(1);
+}
+
+/**
+ * Display name shared by Window Color Scheme and Editor Color Theme.
+ * Example: `Persona/Tomboy (Light)`
+ * @param {import('./theme-catalog.mjs').themeCatalog[0]} entry
+ */
+function kateDisplayName(entry) {
+  const scheme = entry.type === "dark" ? "Dark" : "Light";
+  return `${kateGroupTitle(entry.group)}/${entry.label} (${scheme})`;
+}
+
+/**
+ * @param {string} hex
+ * @param {{ bold?: boolean, italic?: boolean, underline?: boolean }} [opts]
+ */
+function kateStyle(hex, opts = {}) {
+  /** @type {Record<string, string|boolean>} */
+  const s = { "text-color": hex.startsWith("#") ? hex : `#${hex}` };
+  if (opts.bold) s.bold = true;
+  if (opts.italic) s.italic = true;
+  if (opts.underline) s.underline = true;
+  return s;
+}
+
+/**
+ * KDE Plasma / Kate window color scheme (`.colors`).
+ * @param {import('./theme-catalog.mjs').themeCatalog[0]} entry
+ * @param {{ ui: Record<string,string> }} colors
+ */
+function kateColorsIni(entry, { ui }) {
+  const rgb = hexToEclipseRgb;
+  const name = kateDisplayName(entry);
+  const accent = rgb(ui.actionFg);
+  const inactive = rgb(ui.ratingLabel || ui.chartHighlight || ui.mutedFg);
+  const link = rgb(ui.quoteGlow || ui.actionFg);
+  const visited = rgb(ui.intervalFg || ui.weekdayHeader || ui.actionFg);
+  const negative = rgb(ui.gitDeleted);
+  const neutral = rgb(ui.gitModified);
+  const positive = rgb(ui.gitUntracked);
+  const focus = accent;
+
+  /** @param {string} bgN @param {string} bgA @param {string} fgN */
+  const colorSet = (bgN, bgA, fgN) =>
+    `BackgroundAlternate=${rgb(bgA)}
+BackgroundNormal=${rgb(bgN)}
+DecorationFocus=${focus}
+DecorationHover=${focus}
+ForegroundActive=${accent}
+ForegroundInactive=${inactive}
+ForegroundLink=${link}
+ForegroundNegative=${negative}
+ForegroundNeutral=${neutral}
+ForegroundNormal=${rgb(fgN)}
+ForegroundPositive=${positive}
+ForegroundVisited=${visited}`;
+
+  return `# Vibe Themes — ${name} (generated; do not edit by hand)
+
+[ColorEffects:Disabled]
+Color=${rgb(ui.panelBg)}
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=${rgb(ui.panelBg)}
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+${colorSet(ui.panelBg, ui.selectedBg, ui.windowFg)}
+
+[Colors:Complementary]
+${colorSet(ui.intervalBg, ui.panelBg, ui.windowFg)}
+
+[Colors:Header]
+${colorSet(ui.panelBg, ui.windowBg, ui.windowFg)}
+
+[Colors:Header][Inactive]
+${colorSet(ui.windowBg, ui.panelBg, ui.mutedFg)}
+
+[Colors:Selection]
+BackgroundAlternate=${rgb(ui.selectedBg)}
+BackgroundNormal=${rgb(ui.selectedBg)}
+DecorationFocus=${focus}
+DecorationHover=${focus}
+ForegroundActive=${rgb(ui.windowFg)}
+ForegroundInactive=${inactive}
+ForegroundLink=${link}
+ForegroundNegative=${negative}
+ForegroundNeutral=${neutral}
+ForegroundNormal=${rgb(ui.windowFg)}
+ForegroundPositive=${positive}
+ForegroundVisited=${visited}
+
+[Colors:Tooltip]
+${colorSet(ui.panelBg, ui.cardBg || ui.windowBg, ui.windowFg)}
+
+[Colors:View]
+${colorSet(ui.surfaceBg, ui.panelBg, ui.windowFg)}
+
+[Colors:Window]
+${colorSet(ui.windowBg, ui.panelBg, ui.windowFg)}
+
+[General]
+ColorScheme=${entry.id}
+Name=${name}
+shadeSortColumn=true
+
+[KDE]
+contrast=4
+
+[WM]
+activeBackground=${rgb(ui.panelBg)}
+activeBlend=${rgb(ui.windowFg)}
+activeForeground=${rgb(ui.windowFg)}
+inactiveBackground=${rgb(ui.windowBg)}
+inactiveBlend=${inactive}
+inactiveForeground=${inactive}
+`;
+}
+
+/**
+ * @param {import('./theme-catalog.mjs').themeCatalog[0]} entry
+ * @param {{ ui: Record<string,string>, tokens: Record<string,string> }} colors
+ */
+function kateThemeJson(entry, { ui, tokens }) {
+  const bg = ui.surfaceBg;
+  const fg = ui.windowFg;
+  const name = kateDisplayName(entry);
+  return JSON.stringify(
+    {
+      metadata: {
+        name,
+        revision: 1,
+        license: "GPL",
+        copyright: "Vibe Themes",
+        "file-name": `${entry.id}.theme`,
+      },
+      "editor-colors": {
+        BackgroundColor: bg,
+        BracketMatching: ui.selectedBg,
+        CodeFolding: ui.panelBg,
+        CurrentLine: ui.panelBg,
+        CurrentLineNumber: fg,
+        IconBorder: ui.windowBg,
+        IndentationLine: ui.grid,
+        LineNumbers: ui.mutedFg,
+        MarkBookmark: ui.actionFg,
+        MarkBreakpointActive: tokens.keyword,
+        MarkBreakpointDisabled: ui.mutedFg,
+        MarkBreakpointReached: tokens.string,
+        MarkError: ui.gitDeleted,
+        MarkExecution: ui.actionFg,
+        MarkWarning: tokens.number,
+        ModifiedLines: ui.gitModified,
+        ReplaceHighlight: tokens.keyword,
+        SavedLines: ui.gitUntracked,
+        SearchHighlight: ui.selectedBg,
+        Separator: ui.border,
+        SpellChecking: ui.gitDeleted,
+        TabMarker: ui.grid,
+        TemplateBackground: ui.panelBg,
+        TemplateFocusedPlaceholder: ui.selectedBg,
+        TemplatePlaceholder: ui.intervalBg,
+        TemplateReadOnlyPlaceholder: ui.intervalBg,
+        TextSelection: ui.selectedBg,
+        WordWrapMarker: ui.grid,
+      },
+      "text-styles": {
+        Normal: kateStyle(fg),
+        Keyword: kateStyle(tokens.keyword, { bold: true }),
+        Function: kateStyle(tokens.functionDef),
+        Variable: kateStyle(tokens.variable),
+        ControlFlow: kateStyle(tokens.control, { bold: true }),
+        Operator: kateStyle(tokens.operator),
+        BuiltIn: kateStyle(tokens.typeBuiltin),
+        Extension: kateStyle(tokens.functionCall),
+        Preprocessor: kateStyle(tokens.keyword),
+        Attribute: kateStyle(tokens.attribute),
+        Char: kateStyle(tokens.string),
+        SpecialChar: kateStyle(tokens.escape),
+        String: kateStyle(tokens.string),
+        VerbatimString: kateStyle(tokens.string),
+        SpecialString: kateStyle(tokens.escape),
+        Constant: kateStyle(tokens.constant),
+        Import: kateStyle(tokens.keyword),
+        DataType: kateStyle(tokens.type),
+        DecVal: kateStyle(tokens.number),
+        BaseN: kateStyle(tokens.number),
+        Float: kateStyle(tokens.number),
+        Comment: kateStyle(tokens.comment, { italic: true }),
+        Documentation: kateStyle(tokens.comment, { italic: true }),
+        Annotation: kateStyle(tokens.comment),
+        CommentVar: kateStyle(tokens.parameter),
+        RegionMarker: kateStyle(tokens.punctuation),
+        Information: kateStyle(tokens.heading),
+        Warning: kateStyle(tokens.number),
+        Alert: kateStyle(ui.gitDeleted, { bold: true }),
+        Error: kateStyle(ui.gitDeleted, { underline: true }),
+        Others: kateStyle(tokens.property),
+      },
+    },
+    null,
+    2,
+  ) + "\n";
+}
+
+/**
+ * @param {typeof themeCatalog} catalog
+ */
+function writeKate(catalog) {
+  const base = join(appsDir, "kate");
+  const themesDir = join(base, "themes");
+  const schemesDir = join(base, "color-schemes");
+  mkdirSync(themesDir, { recursive: true });
+  mkdirSync(schemesDir, { recursive: true });
+
+  write(
+    join(base, "README.md"),
+    `# Vibe Themes — Kate / KWrite
+
+Two installables per theme, both named \`Group/Name (Light|Dark)\`
+(e.g. \`Persona/Tomboy (Light)\`):
+
+| Kind | Files | Kate setting |
+|------|-------|----------------|
+| **Window color scheme** | \`color-schemes/*.colors\` | **View → Window Color Scheme** |
+| **Editor color theme** | \`themes/*.theme\` | **Settings → Configure Kate → Fonts & Colors → Color Theme** |
+
+## Install
+
+### Debian package
+
+\`\`\`bash
+sudo dpkg -i dist/vibe-themes-kate_*.deb
+\`\`\`
+
+- Editor themes → \`/usr/share/org.kde.syntax-highlighting/themes/\`
+- Window schemes → \`/usr/share/color-schemes/\`
+
+### Manual
+
+\`\`\`bash
+cp color-schemes/*.colors ~/.local/share/color-schemes/
+cp themes/*.theme ~/.local/share/org.kde.syntax-highlighting/themes/
+\`\`\`
+
+Filenames use catalog ids (\`dark-innocent.theme\` / \`dark-innocent.colors\`).
+`,
+  );
+
+  for (const entry of catalog) {
+    const colors = resolveThemeColors(entry);
+    write(join(themesDir, `${entry.id}.theme`), kateThemeJson(entry, colors));
+    write(join(schemesDir, `${entry.id}.colors`), kateColorsIni(entry, colors));
+  }
+}
+
+// ─── Helix ─────────────────────────────────────────────────────────────────
+
+/**
+ * @param {import('./theme-catalog.mjs').themeCatalog[0]} entry
+ * @param {{ ui: Record<string,string>, tokens: Record<string,string> }} colors
+ */
+function helixToml(entry, { ui, tokens }) {
+  const lines = [
+    `# Vibe Themes — ${entry.label} (generated; do not edit by hand)`,
+    "",
+    `"ui.background" = { bg = "${ui.surfaceBg}" }`,
+    `"ui.window" = "${ui.border}"`,
+    `"ui.gutter" = { fg = "${ui.mutedFg}", bg = "${ui.surfaceBg}" }`,
+    `"ui.text" = "${ui.windowFg}"`,
+    `"ui.text.focus" = "${ui.windowFg}"`,
+    `"ui.cursor" = { fg = "${ui.surfaceBg}", bg = "${ui.actionFg}" }`,
+    `"ui.cursor.primary" = { fg = "${ui.surfaceBg}", bg = "${ui.actionFg}" }`,
+    `"ui.selection" = { bg = "${ui.selectedBg}" }`,
+    `"ui.selection.primary" = { bg = "${ui.selectedBg}" }`,
+    `"ui.linenr" = "${ui.mutedFg}"`,
+    `"ui.linenr.selected" = "${ui.windowFg}"`,
+    `"ui.statusline" = { fg = "${ui.windowFg}", bg = "${ui.panelBg}" }`,
+    `"ui.statusline.inactive" = { fg = "${ui.mutedFg}", bg = "${ui.panelBg}" }`,
+    `"ui.menu" = { fg = "${ui.windowFg}", bg = "${ui.panelBg}" }`,
+    `"ui.menu.selected" = { fg = "${ui.windowFg}", bg = "${ui.selectedBg}" }`,
+    `"ui.popup" = { bg = "${ui.panelBg}" }`,
+    `"ui.help" = { fg = "${ui.windowFg}", bg = "${ui.panelBg}" }`,
+    `"ui.virtual.ruler" = { bg = "${ui.grid}" }`,
+    `"ui.virtual.whitespace" = "${ui.grid}"`,
+    "",
+    `"comment" = { fg = "${tokens.comment}", modifiers = ["italic"] }`,
+    `"keyword" = { fg = "${tokens.keyword}", modifiers = ["bold"] }`,
+    `"keyword.control" = { fg = "${tokens.control}", modifiers = ["bold"] }`,
+    `"keyword.operator" = "${tokens.operator}"`,
+    `"operator" = "${tokens.operator}"`,
+    `"punctuation" = "${tokens.punctuation}"`,
+    `"function" = "${tokens.functionDef}"`,
+    `"function.method" = "${tokens.functionCall}"`,
+    `"variable" = "${tokens.variable}"`,
+    `"variable.parameter" = "${tokens.parameter}"`,
+    `"variable.other.member" = "${tokens.property}"`,
+    `"type" = "${tokens.type}"`,
+    `"type.builtin" = "${tokens.typeBuiltin}"`,
+    `"constant" = "${tokens.constant}"`,
+    `"constant.numeric" = "${tokens.number}"`,
+    `"constant.character" = "${tokens.string}"`,
+    `"string" = "${tokens.string}"`,
+    `"string.special" = "${tokens.escape}"`,
+    `"attribute" = "${tokens.attribute}"`,
+    `"tag" = "${tokens.tag}"`,
+    `"label" = "${tokens.heading}"`,
+    `"namespace" = "${tokens.type}"`,
+    `"special" = "${tokens.escape}"`,
+    "",
+    `"diagnostic.error" = { underline = { color = "${ui.gitDeleted}", style = "curl" } }`,
+    `"diagnostic.warning" = { underline = { color = "${tokens.number}", style = "curl" } }`,
+    `"diagnostic.info" = { underline = { color = "${tokens.string}", style = "curl" } }`,
+    `"diff.plus" = "${ui.gitUntracked}"`,
+    `"diff.minus" = "${ui.gitDeleted}"`,
+    `"diff.delta" = "${ui.gitModified}"`,
+    "",
+  ];
+  return lines.join("\n");
+}
+
+/**
+ * @param {typeof themeCatalog} catalog
+ */
+function writeHelix(catalog) {
+  const base = join(appsDir, "helix");
+  const themesDir = join(base, "themes");
+  mkdirSync(themesDir, { recursive: true });
+
+  write(
+    join(base, "README.md"),
+    `# Vibe Themes — Helix
+
+Helix editor themes (\`.toml\`) generated from shared HSL palettes.
+
+## Install
+
+### Debian package
+
+\`\`\`bash
+sudo dpkg -i dist/vibe-themes-helix_*.deb
+\`\`\`
+
+Files install under \`/usr/share/helix/themes/\`. Point Helix at them with
+\`theme = "dark-innocent"\` in \`~/.config/helix/config.toml\` (or symlink into
+\`~/.config/helix/themes/\`).
+
+### Manual
+
+Copy \`themes/*.toml\` into \`~/.config/helix/themes/\`.
+`,
+  );
+
+  for (const entry of catalog) {
+    const colors = resolveThemeColors(entry);
+    write(join(themesDir, `${entry.id}.toml`), helixToml(entry, colors));
+  }
+}
+
+// ─── bat (TextMate) ────────────────────────────────────────────────────────
+
+/**
+ * @param {import('./theme-catalog.mjs').themeCatalog[0]} entry
+ * @param {{ ui: Record<string,string>, tokens: Record<string,string> }} colors
+ */
+function batTmTheme(entry, { ui, tokens }) {
+  const name = `Vibe ${entry.label}`;
+  const uuid = Buffer.from(`vibe-themes:${entry.id}`).toString("hex").slice(0, 32);
+  const uuidFmt = `${uuid.slice(0, 8)}-${uuid.slice(8, 12)}-${uuid.slice(12, 16)}-${uuid.slice(16, 20)}-${uuid.slice(20, 32)}`;
+
+  /** @param {string} scope @param {string} fg @param {string} [fontStyle] */
+  function setting(scope, fg, fontStyle) {
+    const fs = fontStyle ? `\n\t\t\t<key>fontStyle</key>\n\t\t\t<string>${fontStyle}</string>` : "";
+    return `\t\t<dict>
+\t\t\t<key>scope</key>
+\t\t\t<string>${xmlEscape(scope)}</string>
+\t\t\t<key>settings</key>
+\t\t\t<dict>
+\t\t\t\t<key>foreground</key>
+\t\t\t\t<string>${fg}</string>${fs}
+\t\t\t</dict>
+\t\t</dict>`;
+  }
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+\t<key>name</key>
+\t<string>${xmlEscape(name)}</string>
+\t<key>uuid</key>
+\t<string>${uuidFmt}</string>
+\t<key>settings</key>
+\t<array>
+\t\t<dict>
+\t\t\t<key>settings</key>
+\t\t\t<dict>
+\t\t\t\t<key>background</key>
+\t\t\t\t<string>${ui.surfaceBg}</string>
+\t\t\t\t<key>foreground</key>
+\t\t\t\t<string>${ui.windowFg}</string>
+\t\t\t\t<key>caret</key>
+\t\t\t\t<string>${ui.actionFg}</string>
+\t\t\t\t<key>selection</key>
+\t\t\t\t<string>${ui.selectedBg}</string>
+\t\t\t\t<key>lineHighlight</key>
+\t\t\t\t<string>${ui.panelBg}</string>
+\t\t\t</dict>
+\t\t</dict>
+${setting("comment", tokens.comment, "italic")}
+${setting("string", tokens.string)}
+${setting("constant.numeric", tokens.number)}
+${setting("constant.language", tokens.constant)}
+${setting("keyword", tokens.keyword, "bold")}
+${setting("keyword.control", tokens.control, "bold")}
+${setting("keyword.operator", tokens.operator)}
+${setting("storage.type", tokens.type)}
+${setting("entity.name.function", tokens.functionDef)}
+${setting("entity.name.class, entity.name.type", tokens.type)}
+${setting("variable", tokens.variable)}
+${setting("variable.parameter", tokens.parameter)}
+${setting("support.function", tokens.functionCall)}
+${setting("punctuation", tokens.punctuation)}
+${setting("entity.name.tag", tokens.tag)}
+${setting("entity.other.attribute-name", tokens.attribute)}
+\t</array>
+</dict>
+</plist>
+`;
+}
+
+/**
+ * @param {typeof themeCatalog} catalog
+ */
+function writeBat(catalog) {
+  const base = join(appsDir, "bat");
+  const themesDir = join(base, "themes");
+  mkdirSync(themesDir, { recursive: true });
+
+  write(
+    join(base, "README.md"),
+    `# Vibe Themes — bat / delta
+
+TextMate \`.tmTheme\` files for [bat](https://github.com/sharkdp/bat) and tools
+that consume the same format (delta, some Sublime setups).
+
+## Install
+
+### Debian package
+
+\`\`\`bash
+sudo dpkg -i dist/vibe-themes-bat_*.deb
+\`\`\`
+
+Themes install under \`/usr/share/bat/themes/\`. Then:
+
+\`\`\`bash
+export BAT_THEME="Vibe Dark Innocent"   # display name
+# or: bat --theme="Vibe Dark Innocent" file.rs
+\`\`\`
+
+Rebuild bat’s cache after install if needed: \`bat cache --build\`.
+
+### Manual
+
+Copy \`themes/*.tmTheme\` into \`$(bat --config-dir)/themes/\` and run \`bat cache --build\`.
+`,
+  );
+
+  for (const entry of catalog) {
+    const colors = resolveThemeColors(entry);
+    write(join(themesDir, `${entry.id}.tmTheme`), batTmTheme(entry, colors));
+  }
+}
+
 // ─── Top-level apps README ─────────────────────────────────────────────────
 
 function writeAppsReadme() {
@@ -787,6 +1291,8 @@ Generated theme plugins/extensions for editors and desktops.
 Source of truth remains the shared HSL palettes under \`scripts/\`.
 The VS Code extension lives in \`app/vscode/\` and depends on the \`vibe-themes\` library.
 
+These trees are **generated** (\`pnpm run generate:apps\`) and gitignored — edit palettes, not these files.
+
 | App | Layout | Package script | Artifact |
 |-----|--------|----------------|----------|
 | **Web** | CSS vars + corner switcher (\`vibe-themes/web\`, \`home/\`) | \`pnpm run home\` | static \`web/\` + home site |
@@ -796,13 +1302,22 @@ The VS Code extension lives in \`app/vscode/\` and depends on the \`vibe-themes\
 | **Emacs** | \`deftheme\` \`.el\` files | \`pnpm run package:emacs\` | \`dist/vibe-themes-emacs.zip\` |
 | **Vim** | \`colors/*.vim\` schemes | \`pnpm run package:vim\` | \`dist/vibe-themes-vim.zip\` |
 | **GTK** | GTK 3/4 CSS theme trees | \`pnpm run package:gtk\` | \`dist/vibe-themes-gtk.zip\` |
+| **Kate** | KSyntaxHighlighting \`.theme\` + KDE \`.colors\` | \`pnpm run package:kate\` | \`dist/vibe-themes-kate.zip\` |
+| **Helix** | Helix \`.toml\` themes | \`pnpm run package:helix\` | \`dist/vibe-themes-helix.zip\` |
+| **bat** | TextMate \`.tmTheme\` | \`pnpm run package:bat\` | \`dist/vibe-themes-bat.zip\` |
+| **LaTeX** | TeX Live \`.sty\` / Beamer | \`pnpm run package:latex\` | \`dist/vibe-themes-latex.zip\` |
+| **Office** | Word \`.dotx\` + PowerPoint \`.potx\` | \`pnpm run package:office\` | \`dist/vibe-themes-office.zip\` |
+| **OpenDocument** | Writer \`.ott\` + Impress \`.otp\` | \`pnpm run package:opendocument\` | \`dist/vibe-themes-opendocument.zip\` |
 
 \`\`\`bash
-pnpm run generate:apps   # regenerate app/{eclipse,intellij,emacs,vim,gtk}/
-pnpm run package:apps    # generate + package eclipse/intellij/emacs/vim/gtk into dist/
+pnpm run generate:apps        # editor/desktop color schemes
+pnpm run generate:templates   # latex + office + opendocument
+pnpm run package:apps         # zip/jar into dist/
+pnpm run package:ide          # eclipse.jar + intellij.jar/zip
+pnpm run package:debs         # Debian packages
 \`\`\`
 
-Trees under \`app/eclipse\`, \`app/intellij\`, \`app/emacs\`, \`app/vim\`, and \`app/gtk\` are **generated** — edit palettes, not these files.
+LaTeX / Office / OpenDocument trees are produced by \`scripts/generate-templates.mjs\` (also gitignored).
 `,
   );
 }
@@ -814,6 +1329,9 @@ resetDir(join(appsDir, "intellij"));
 resetDir(join(appsDir, "emacs"));
 resetDir(join(appsDir, "vim"));
 resetDir(join(appsDir, "gtk"));
+resetDir(join(appsDir, "kate"));
+resetDir(join(appsDir, "helix"));
+resetDir(join(appsDir, "bat"));
 mkdirSync(appsDir, { recursive: true });
 writeAppsReadme();
 writeEclipse(themeCatalog);
@@ -821,7 +1339,10 @@ writeIntellij(themeCatalog);
 writeEmacs(themeCatalog);
 writeVim(themeCatalog);
 writeGtk(themeCatalog);
+writeKate(themeCatalog);
+writeHelix(themeCatalog);
+writeBat(themeCatalog);
 
 console.log(
-  `Wrote app themes for ${themeCatalog.length} catalog entries → ${appsDir}/{eclipse,intellij,emacs,vim,gtk}`,
+  `Wrote app themes for ${themeCatalog.length} catalog entries → ${appsDir}/{eclipse,intellij,emacs,vim,gtk,kate,helix,bat}`,
 );

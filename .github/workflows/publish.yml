@@ -27,11 +27,33 @@ jobs:
       - run: pnpm install
       - name: Generate package assets
         run: pnpm run generate
-      - name: Publish vibe-themes via Trusted Publishing
+      - name: Publish npm packages via Trusted Publishing
         run: |
           set -euo pipefail
           # OIDC only — do not inject NODE_AUTH_TOKEN / bypass-2FA GATs here;
           # they interfere with Trusted Publishing (see skel01).
           echo "Using Trusted Publishing OIDC only (no NPM_TOKEN)."
           echo "Publishing vibe-themes ..."
+          npm publish --access public --provenance
+          echo "Publishing vibe-themes-react ..."
+          cd packages/vibe-themes-react
+          # workspace:* must resolve to a concrete version for the tarball
+          node -e "
+            const fs=require('fs');
+            const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+            if (p.dependencies?.['vibe-themes']==='workspace:*') {
+              p.dependencies['vibe-themes']=require('../../package.json').version;
+              fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
+            }
+          "
+          npm publish --access public --provenance
+          cd ../vibe-themes-vue
+          node -e "
+            const fs=require('fs');
+            const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+            if (p.dependencies?.['vibe-themes']==='workspace:*') {
+              p.dependencies['vibe-themes']=require('../../package.json').version;
+              fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
+            }
+          "
           npm publish --access public --provenance

@@ -33,10 +33,31 @@ import "vibe-themes/web/base.css";
 import "vibe-themes/web/switcher.css";
 
 applyWebTheme(document.documentElement, "dark-innocent");
-createThemeSwitcher({ corner: "bottom-right" });
+createThemeSwitcher({
+  corner: "bottom-right",
+  outline: "rounded", // rounded | circle | none
+  icon: "palette", // palette | theme
+  size: "small", // small | medium | large
+});
 ```
 
 `applyWebTheme` sets inline `--vibe-*` on the root (and `data-vibe-theme` / `data-vibe-scheme`). Style your UI with those vars or the `.vibe-*` classes from `base.css`.
+
+### React / Vue 3
+
+```bash
+pnpm add vibe-themes vibe-themes-react   # or vibe-themes-vue
+```
+
+```jsx
+import "vibe-themes/web/base.css";
+import "vibe-themes/web/switcher.css";
+import { ThemeSwitcher, ThemeList } from "vibe-themes-react";
+// Vue 3: import { ThemeSwitcher, ThemeList } from "vibe-themes-vue";
+
+<ThemeSwitcher outline="rounded" icon="palette" size="small" />
+<ThemeList size="medium" /> {/* always-visible list */}
+```
 
 ### B) Static HTML (no bundler)
 
@@ -77,9 +98,10 @@ getWebGuidelineMarkdown();
 Rules encoded there:
 
 1. Drive UI with `--vibe-*` / `--vibe-token-*`
-2. Icon-only corner control (current theme SVG) → dropdown grouped **Persona → Vibe → Festival → Country**
+2. Icon-only corner control → dropdown grouped **Persona → Vibe → Festival → Country** (`outline` / `icon` / `size` options)
 3. Within each group: **lights first, then darks**
-4. One-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle; fixed palette FAB; **Tab** toggles view
+4. One-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle; FAB is palette or active theme; **Tab** toggles view
+5. Framework packages: `vibe-themes-react`, `vibe-themes-vue` (`ThemeSwitcher`, `ThemeList`)
 
 ## Theme icons
 

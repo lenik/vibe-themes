@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
  * Package generated app themes into dist/.
- * Run: node scripts/package-apps.mjs [eclipse|intellij|emacs|vim|gtk|all]
+ * Run: node scripts/package-apps.mjs
+ *   [eclipse|intellij|emacs|vim|gtk|kate|helix|bat|latex|office|opendocument|all]
  */
 
 import { mkdirSync, existsSync, rmSync } from "node:fs";
+// rmSync used for intellij staging
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -33,10 +35,21 @@ function ensureGenerated() {
     join(root, "app/emacs/themes"),
     join(root, "app/vim/colors"),
     join(root, "app/gtk"),
+    join(root, "app/kate/themes"),
+    join(root, "app/helix/themes"),
+    join(root, "app/bat/themes"),
   ];
   if (markers.some((p) => !existsSync(p))) {
     console.log("Generating app/ …");
     run(process.execPath, [join(__dirname, "generate-apps.mjs")]);
+  }
+  if (
+    !existsSync(join(root, "app/latex/tex/latex/vibe-themes/vibe-themes.sty")) ||
+    !existsSync(join(root, "app/office/word")) ||
+    !existsSync(join(root, "app/opendocument/writer"))
+  ) {
+    console.log("Generating templates …");
+    run(process.execPath, [join(__dirname, "generate-templates.mjs")]);
   }
 }
 
@@ -65,12 +78,14 @@ if (target === "all" || target === "eclipse") {
 }
 
 if (target === "all" || target === "intellij") {
-  const out = join(dist, "vibe-themes-intellij.jar");
-  if (existsSync(out)) rmSync(out);
+  const outJar = join(dist, "vibe-themes-intellij.jar");
+  const outZip = join(dist, "vibe-themes-intellij.zip");
+  if (existsSync(outJar)) rmSync(outJar);
+  if (existsSync(outZip)) rmSync(outZip);
   if (jarCmd) {
     run(jarCmd, [
       "cf",
-      out,
+      outJar,
       "-C",
       "app/intellij",
       "META-INF",
@@ -79,11 +94,19 @@ if (target === "all" || target === "intellij") {
       "colors",
     ]);
   } else {
-    run("zip", ["-qr", out, "META-INF", "colors"], {
+    run("zip", ["-qr", outJar, "META-INF", "colors"], {
       cwd: join(root, "app/intellij"),
     });
   }
-  console.log(`Wrote ${out}`);
+  // JetBrains Marketplace / Install from Disk prefer a plugin ZIP layout.
+  const staging = join(dist, ".intellij-plugin-staging");
+  if (existsSync(staging)) rmSync(staging, { recursive: true, force: true });
+  mkdirSync(join(staging, "vibe-themes", "lib"), { recursive: true });
+  run("cp", [outJar, join(staging, "vibe-themes", "lib", "vibe-themes.jar")]);
+  run("zip", ["-qr", outZip, "vibe-themes"], { cwd: staging });
+  rmSync(staging, { recursive: true, force: true });
+  console.log(`Wrote ${outJar}`);
+  console.log(`Wrote ${outZip}`);
 }
 
 if (target === "all" || target === "emacs") {
@@ -109,6 +132,60 @@ if (target === "all" || target === "gtk") {
   if (existsSync(out)) rmSync(out);
   run("zip", ["-qr", out, "."], {
     cwd: join(root, "app/gtk"),
+  });
+  console.log(`Wrote ${out}`);
+}
+
+if (target === "all" || target === "kate") {
+  const out = join(dist, "vibe-themes-kate.zip");
+  if (existsSync(out)) rmSync(out);
+  run("zip", ["-qr", out, "themes", "color-schemes", "README.md"], {
+    cwd: join(root, "app/kate"),
+  });
+  console.log(`Wrote ${out}`);
+}
+
+if (target === "all" || target === "helix") {
+  const out = join(dist, "vibe-themes-helix.zip");
+  if (existsSync(out)) rmSync(out);
+  run("zip", ["-qr", out, "themes", "README.md"], {
+    cwd: join(root, "app/helix"),
+  });
+  console.log(`Wrote ${out}`);
+}
+
+if (target === "all" || target === "bat") {
+  const out = join(dist, "vibe-themes-bat.zip");
+  if (existsSync(out)) rmSync(out);
+  run("zip", ["-qr", out, "themes", "README.md"], {
+    cwd: join(root, "app/bat"),
+  });
+  console.log(`Wrote ${out}`);
+}
+
+if (target === "all" || target === "latex") {
+  const out = join(dist, "vibe-themes-latex.zip");
+  if (existsSync(out)) rmSync(out);
+  run("zip", ["-qr", out, "tex", "README.md"], {
+    cwd: join(root, "app/latex"),
+  });
+  console.log(`Wrote ${out}`);
+}
+
+if (target === "all" || target === "office") {
+  const out = join(dist, "vibe-themes-office.zip");
+  if (existsSync(out)) rmSync(out);
+  run("zip", ["-qr", out, "word", "powerpoint", "README.md"], {
+    cwd: join(root, "app/office"),
+  });
+  console.log(`Wrote ${out}`);
+}
+
+if (target === "all" || target === "opendocument") {
+  const out = join(dist, "vibe-themes-opendocument.zip");
+  if (existsSync(out)) rmSync(out);
+  run("zip", ["-qr", out, "writer", "impress", "README.md"], {
+    cwd: join(root, "app/opendocument"),
   });
   console.log(`Wrote ${out}`);
 }

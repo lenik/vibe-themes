@@ -1,0 +1,37 @@
+{
+  "name": "vibe-themes-react",
+  "version": "1.0.17",
+  "description": "React bindings for vibe-themes switcher and theme list.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "license": "GPL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lenik/vibe-themes.git",
+    "directory": "packages/vibe-themes-react"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "dependencies": {
+    "vibe-themes": "workspace:*"
+  },
+  "keywords": [
+    "vibe-themes",
+    "react",
+    "theme-switcher"
+  ]
+}

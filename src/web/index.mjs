@@ -26,6 +26,13 @@ export {
 export { createThemeSwitcher } from "./switcher.mjs";
 
 export {
+  getFamilyGlyph,
+  getThemeIconSvg,
+  buildThemeIconData,
+  iconDataToSvg,
+} from "./icons.mjs";
+
+export {
   WEB_GUIDELINE,
   getWebGuidelineMarkdown,
 } from "./guideline.mjs";

@@ -4,6 +4,7 @@
 node_modules/
 themes/
 dist/
+home/dist/
 
 # Generated web runtime (pnpm run generate:web)
 web/themes.css

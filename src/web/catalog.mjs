@@ -1,5 +1,5 @@
 /**
- * Web theme catalog: Persona → Vibe → Country; lights then darks within each group.
+ * Web theme catalog: Persona → Vibe → Festival → Country; lights then darks within each group.
  */
 
 import { themeCatalog, themeGroups } from "../../scripts/theme-catalog.mjs";
@@ -9,6 +9,7 @@ import { themeCatalog, themeGroups } from "../../scripts/theme-catalog.mjs";
 const GROUP_LABELS = {
   persona: "Persona",
   vibe: "Vibe",
+  festival: "Festival",
   country: "Country",
 };
 

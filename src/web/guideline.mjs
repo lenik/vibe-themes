@@ -6,25 +6,73 @@ export const WEB_GUIDELINE = {
   version: 1,
   title: "Vibe Themes — Web guideline",
   summary:
-    "Drive the UI with CSS variables from a chosen theme. Offer a corner theme-switcher icon that lists Persona → Vibe → Country, lights then darks within each group.",
+    "Drive the UI with CSS variables from a chosen theme. Offer a corner theme-switcher icon that lists Persona → Vibe → Festival → Country, lights then darks within each group.",
   cssVariables: {
     prefix: "--vibe-",
     tokenPrefix: "--vibe-token-",
+    webPrefix: "--vibe-web-",
+    bizPrefix: "--vibe-biz-",
     rootAttribute: "data-vibe-theme",
     schemeAttribute: "data-vibe-scheme",
     notes:
-      "Map UiTheme roles (windowBg, panelBg, surfaceBg, …) to --vibe-window-bg etc. Syntax tokens use --vibe-token-keyword, …",
+      "Map UiTheme roles (windowBg, panelBg, surfaceBg, …) to --vibe-window-bg etc. Syntax tokens use --vibe-token-keyword. Web styleclasses use --vibe-web-background / --vibe-web-primary-foreground / …. Biz semantics use --vibe-biz-page / --vibe-biz-amount-in / ….",
+    webStyleclasses: [
+      "background",
+      "foreground",
+      "primary",
+      "primary-foreground",
+      "card",
+      "card-foreground",
+      "accent",
+      "accent-foreground",
+      "muted-foreground",
+      "border",
+      "ring",
+      "destructive",
+      "success",
+      "warning",
+    ],
+    bizStyleclasses: [
+      "page",
+      "page-foreground",
+      "panel",
+      "panel-foreground",
+      "header",
+      "toolbar",
+      "link",
+      "button",
+      "button-foreground",
+      "danger",
+      "danger-foreground",
+      "success",
+      "success-foreground",
+      "warning",
+      "warning-foreground",
+      "table-header",
+      "table-border",
+      "row-alt",
+      "form-border",
+      "form-focus",
+      "status-neutral",
+      "status-active",
+      "status-done",
+      "status-error",
+      "amount-in",
+      "amount-out",
+    ],
   },
   switcher: {
     placement: "screen-corner",
     defaultCorner: "bottom-right",
-    interaction: "click-icon-opens-grouped-list; hover-item-previews-theme; click-item-commits",
-    groupOrder: ["persona", "vibe", "country"],
+    control: "icon-only fixed palette FAB; click opens dropdown",
+    interaction:
+      "one-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle; Tab toggles view; hover previews stick across list gaps; Esc closes",
+    groupOrder: ["persona", "vibe", "festival", "country"],
     withinGroupOrder: ["light", "dark"],
     persistence: "localStorage",
   },
   steps: [
-    "Import getWebThemeGroups / applyWebTheme / createThemeSwitcher from 'vibe-themes/web'.",
+    "Import getWebThemeGroups / applyWebTheme / createThemeSwitcher / getThemeIconSvg from 'vibe-themes/web'.",
     "Link vibe-themes/web/base.css (and switcher.css if using the built-in switcher).",
     "Optionally link the generated web/themes.css and call setWebThemeId(document.documentElement, id).",
     "Or call applyWebTheme(document.documentElement, id) to set inline CSS variables.",
@@ -44,14 +92,16 @@ ${g.summary}
 
 - Root attribute: \`${g.cssVariables.rootAttribute}="<theme-id>"\`
 - Scheme attribute: \`${g.cssVariables.schemeAttribute}="light|dark"\`
-- Variables: \`${g.cssVariables.prefix}*\` for UI roles, \`${g.cssVariables.tokenPrefix}*\` for syntax tokens
+- Variables: \`${g.cssVariables.prefix}*\` for UI roles, \`${g.cssVariables.tokenPrefix}*\` for syntax tokens, \`${g.cssVariables.webPrefix}*\` for web styleclasses, \`${g.cssVariables.bizPrefix}*\` for biz semantics
 
 ## Theme switcher
 
-- Appear as an **icon in a screen corner** (default: ${g.switcher.defaultCorner}).
+- Appear as an **icon-only palette control** in a screen corner (default: ${g.switcher.defaultCorner}); the FAB icon stays fixed.
 - Click to open a list grouped **${g.switcher.groupOrder.map((x) => x[0].toUpperCase() + x.slice(1)).join(" → ")}**.
-- Within each group: **lights first, then darks**.
-- **Hover** a theme entry to preview; **click** to keep. Persist selection (e.g. \`${g.switcher.persistence}\`).
+- Toolbar: **search** · **light/dark** (exclusive, default light) · **list/icon** (global).
+- **Tab** (while the panel is focused) toggles list ↔ icon for all groups.
+- **Hover** a theme entry to preview (sticky across list gaps); **click** to keep. Persist selection (e.g. \`${g.switcher.persistence}\`).
+
 
 ## Integration steps
 

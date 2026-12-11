@@ -76,9 +76,23 @@ getWebGuidelineMarkdown();
 Rules encoded there:
 
 1. Drive UI with `--vibe-*` / `--vibe-token-*`
-2. Corner switcher icon → grouped list **Persona → Vibe → Country**
+2. Icon-only corner control (current theme SVG) → dropdown grouped **Persona → Vibe → Festival → Country**
 3. Within each group: **lights first, then darks**
+4. One-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle; fixed palette FAB; **Tab** toggles view
 
+## Theme icons
+
+Every theme has an SVG tile (Lucide mark + theme colors). The switcher FAB uses a font glyph (🎨), not a theme SVG:
+
+```js
+import { getThemeIconSvg } from "vibe-themes/web";
+// or from browser bundle:
+import { getThemeIconSvg } from "vibe-themes/web/browser";
+
+document.body.insertAdjacentHTML("beforeend", getThemeIconSvg("dark-innocent", 32));
+```
+
+Generated data: `web/icons-data.mjs` / `.json`.
 ## Variable → class cheat sheet
 
 See `base.css`. Highlights:
@@ -99,6 +113,19 @@ See `base.css`. Highlights:
 | `chartHighlight` | `.vibe-chart` |
 | `token-*` | `.vibe-token-*` |
 
+### Web / Biz styleclasses
+
+Emitted alongside UiTheme vars:
+
+| Prefix | Examples |
+|--------|----------|
+| `--vibe-web-*` | `background`, `foreground`, `primary`, `primary-foreground`, `card`, `accent`, `destructive`, `success`, `warning` |
+| `--vibe-biz-*` | `page`, `panel`, `button`, `status-active`, `amount-in`, `amount-out`, … |
+
+```js
+import { WEB_STYLECLASSES, BIZ_STYLECLASSES } from "vibe-themes";
+```
+
 ## Demo
 
-Rich scenario playground: [`../demo/`](../demo/) — `pnpm run demo` → http://127.0.0.1:4173/demo/
+Site + lab: [live](https://vibe-themes-demo.vercel.app/) — [`../home/`](../home/) — `pnpm run home` → http://127.0.0.1:4173/

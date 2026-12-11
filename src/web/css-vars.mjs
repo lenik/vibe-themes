@@ -8,7 +8,12 @@ export function toKebab(camel) {
 }
 
 /**
- * @param {{ ui: Record<string, string>, tokens?: Record<string, string> }} colors
+ * @param {{
+ *   ui: Record<string, string>,
+ *   tokens?: Record<string, string>,
+ *   web?: Record<string, string>,
+ *   biz?: Record<string, string>,
+ * }} colors
  * @returns {Record<string, string>}
  */
 export function colorsToCssVars(colors) {
@@ -19,6 +24,14 @@ export function colorsToCssVars(colors) {
   }
   for (const [key, value] of Object.entries(colors.tokens || {})) {
     vars[`--vibe-token-${toKebab(key)}`] = value;
+  }
+  /* WorldMan web styleclasses (SOP 011) — kebab keys already. */
+  for (const [key, value] of Object.entries(colors.web || {})) {
+    vars[`--vibe-web-${key}`] = value;
+  }
+  /* Biz semantic colors (formerly erp). */
+  for (const [key, value] of Object.entries(colors.biz || {})) {
+    vars[`--vibe-biz-${key}`] = value;
   }
   return vars;
 }

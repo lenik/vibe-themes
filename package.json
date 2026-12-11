@@ -1,7 +1,7 @@
 {
   "name": "vibe-themes",
-  "version": "1.0.14",
-  "description": "Shared color themes in three groups: Persona, Vibe (atmosphere), and Country (cultural palettes).",
+  "version": "1.0.15",
+  "description": "Shared color themes in four groups: Persona, Vibe, Festival, and Country.",
   "type": "module",
   "main": "./src/index.mjs",
   "exports": {
@@ -29,10 +29,14 @@
     "registry": "https://registry.npmjs.org"
   },
   "scripts": {
-    "generate": "node scripts/generate-themes.mjs && node scripts/sync-vscode-manifest.mjs && node scripts/generate-web.mjs",
+    "generate": "node scripts/generate-themes.mjs && node scripts/sync-vscode-manifest.mjs && node scripts/generate-web.mjs && node scripts/generate-docs.mjs && node scripts/generate-theme-composites.mjs && node scripts/generate-lookfeel.mjs && node scripts/generate-index.mjs",
     "generate:web": "node scripts/generate-web.mjs",
+    "generate:index": "node scripts/generate-index.mjs",
+    "generate:docs": "node scripts/generate-docs.mjs",
+    "persona:extras": "node scripts/apply-persona-extras.mjs",
     "generate:apps": "node scripts/generate-apps.mjs",
-    "demo": "node scripts/generate-web.mjs && pnpm --filter vibe-themes-demo start",
+    "home": "node scripts/generate-web.mjs && node scripts/generate-index.mjs && node scripts/generate-docs.mjs && pnpm --filter vibe-themes-home start",
+    "demo": "pnpm run home",
     "package:eclipse": "node scripts/package-apps.mjs eclipse",
     "package:intellij": "node scripts/package-apps.mjs intellij",
     "package:emacs": "node scripts/package-apps.mjs emacs",
@@ -47,5 +51,8 @@
     "package:debs": "node scripts/package-debs.mjs",
     "package:vscode:publish": "pnpm --filter vibe-themes-vscode run publish",
     "trusted-publish:vscode": "node scripts/configure-vscode-trusted-publish.mjs"
+  },
+  "devDependencies": {
+    "lucide-static": "0.511.0"
   }
 }

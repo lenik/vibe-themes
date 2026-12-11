@@ -1,0 +1,12 @@
+# Changelog
+
+## [1.0.19] — 2026-12-11
+
+### Added
+
+- Initial publish: Vue 3 bindings for the vibe-themes switcher and theme list.
+
+### Changed
+
+- Bumped past staged `1.0.18` on the npm registry (that version could not be republished).
+

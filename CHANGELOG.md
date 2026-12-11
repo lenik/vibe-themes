@@ -4,6 +4,26 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.17] — 2026-12-11
+
+### Added
+
+- Theme switcher options: `outline`, `icon`, and `size` (plus inline list layout); documented in web README / design notes.
+- npm packages **`vibe-themes-react`** (`1.0.18`) and **`vibe-themes-vue`** (`1.0.19`) wrapping the web switcher.
+- Kate color schemes + editor themes named `Group/Name (Light|Dark)` (e.g. `Persona/Tomboy (Light)`), with Debian install paths.
+- Office / LaTeX / OpenDocument packaging paths alongside existing app debs.
+- Trusted Publisher configure script covers core + React/Vue; clearer guidance when trust APIs `404` until the package exists.
+
+### Changed
+
+- VS Code theme picker labels are `Group: Name (Light|Dark)` so light/dark siblings stay distinct (e.g. `Persona: Innocent (Light)`). Extension **`vibe-themes-vscode` `1.0.19`**.
+- Opposite-scheme icon plate colors shared via `web/icon-plates` (`#ddd` / `#222`) so home and `src/web` stay aligned.
+- npm CI publish: drop `NODE_AUTH_TOKEN` for OIDC Trusted Publishing, retry without provenance when needed, treat already-published versions as success.
+
+### Fixed
+
+- Ignore generated home/lookfeel/web icon outputs so generate runs do not churn the tree.
+
 ## [1.0.16] — 2026-12-11
 
 ### Changed

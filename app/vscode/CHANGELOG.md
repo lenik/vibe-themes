@@ -6,23 +6,64 @@ All notable changes to this project are documented in this file.
 
 ## [1.0.17] — 2026-12-11
 
+### Added
+
+- Theme switcher options: `outline`, `icon`, and `size` (plus inline list layout); documented in web README / design notes.
+- npm packages **`vibe-themes-react`** (`1.0.18`) and **`vibe-themes-vue`** (`1.0.19`) wrapping the web switcher.
+- Kate color schemes + editor themes named `Group/Name (Light|Dark)` (e.g. `Persona/Tomboy (Light)`), with Debian install paths.
+- Office / LaTeX / OpenDocument packaging paths alongside existing app debs.
+- Trusted Publisher configure script covers core + React/Vue; clearer guidance when trust APIs `404` until the package exists.
+
 ### Changed
 
-- Sync with vibe-themes **1.0.16** (unique theme icons; switcher opposite-scheme plates and active-list sync).
+- VS Code theme picker labels are `Group: Name (Light|Dark)` so light/dark siblings stay distinct (e.g. `Persona: Innocent (Light)`). Extension **`vibe-themes-vscode` `1.0.19`**.
+- Opposite-scheme icon plate colors shared via `web/icon-plates` (`#ddd` / `#222`) so home and `src/web` stay aligned.
+- npm CI publish: drop `NODE_AUTH_TOKEN` for OIDC Trusted Publishing, retry without provenance when needed, treat already-published versions as success.
+
+### Fixed
+
+- Ignore generated home/lookfeel/web icon outputs so generate runs do not churn the tree.
 
 ## [1.0.16] — 2026-12-11
 
 ### Changed
 
-- Sync extension themes/manifest with vibe-themes **1.0.15** (Festival group, Persona hormone families, pruned Country, food/beauty vibes, web/biz styleclasses).
-- Ship updated README theme guides and generated contribute list.
+- Theme family Lucide icons are unique (no shared glyphs across families).
+- Opposite-scheme switcher tiles use soft plates `#eee` / `#111` instead of mid-gray or raw windowBg.
+- Selecting a theme syncs the scheme filter and rebuilds the list so the active item and icon plates catch up immediately; opening the panel also refreshes.
 
-## [1.0.15] — 2026-12-10
+## [1.0.15] — 2026-12-11
 
 ### Added
 
 - Debian packaging (`debian/*`) for `vibe-themes-{gtk,vim,emacs,eclipse,intellij}` (`pnpm run package:debs`).
 - VS Code extension publish helper (`pnpm run package:vscode:publish` → Marketplace + Open VSX).
+- **Festival** group (after Vibe): Jan–Dec months as seasonal light/dark pairs.
+- **Web + Biz** styleclass palettes: `webPalettes` / `bizPalettes`, CSS vars `--vibe-web-*` and `--vibe-biz-*`.
+- Persona hormone-tone families: **Tycoon**, **Rugged**, **Agent**, **Heir**, **Lolita** (light/dark).
+- Vibe: **Windows 95** and **MS-DOS** light/dark pairs; **OSX** light/dark; **Resident Evil** (dark); **Ballet**; **Perfume / Makeup / Watermelon / Grape / Tomato / 杨枝甘露**.
+- Home locale switcher: English / 简体中文 / 日本語 — chrome, catalog/docs/switcher labels, portal nav/hero.
+- Theme switcher scheme filter is exact (dark-only themes only under dark; light-only only under light).
+- Vibe: Only Yesterday is light-only; Game of Thrones is dark-only.
+- Switcher / catalog labels drop Light / Dark / Country prefixes.
+- Lookfeel / composite previews for each theme id on the home Docs pages.
+
+### Changed
+
+- Theme docs upgraded to full **design-language briefs** (pillars, color roles, product-line fit, do/don’t, materials, mood references); home Catalog surfaces the same.
+- Group order is now **Persona → Vibe → Festival → Country**.
+- Renamed styleclass set **erp → biz** (`--vibe-biz-*`, `BIZ_STYLECLASSES`).
+- `pnpm run sync` is an **optional** worldman re-pull (not required for day-to-day edits); remaps months into Festival.
+- **Country** trimmed to populous / distinctive families only (`scripts/country-keep.mjs`) — no longer aligned to zfr i18n tiers (122 themes).
+- Removed named festival extras and prior persona extras (Scholar / Hacker / Artist / Zen / Noir / Cottage / Y2K).
+- Per-theme SVG icons (`getThemeIconSvg` / `web/icons-data.*`).
+- Theme switcher: fixed palette FAB; one-row toolbar (search + light/dark toggle + list/icon toggle); compact lists; preview sticks across icon/row gaps. Light/dark filter is exclusive (default light).
+- Replaced `index/` + old `demo/` with flagship [`home/`](home/) (React + Tailwind + vibe-themes): Studio, Catalog, Docs, Demo.
+- Design docs under [`docs/`](docs/) (Markdown → `generate:docs` → home Docs); **one file per theme id** in `docs/themes/{group}/{id}.md` → `themes.json`; Catalog left pane for groups.
+- Theme switcher panel: width fits **8 icons/row**; fixed frame height across list/icon modes.
+- Switcher FAB / toolbar use **Lucide** monochrome stroke icons (`currentColor`); theme tiles use Lucide marks tinted with theme colors.
+- Preview label shows on the active group header (`PERSONA · Light Lesbian`), not the site topbar.
+- Docs navigation no longer applies the selected theme to the site chrome — only the corner switcher changes theme; lookfeel embeds stay in page content.
 
 ## [1.0.14] — 2026-12-10
 

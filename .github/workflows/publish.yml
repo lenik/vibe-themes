@@ -37,12 +37,24 @@ jobs:
           publish_pkg() {
             local label="$1"
             echo "Publishing ${label} ..."
-            # Prefer no provenance first — Sigstore TLOG 500s have been flaky.
-            if npm publish --access public; then
+            set +e
+            out=$(npm publish --access public 2>&1)
+            code=$?
+            printf '%s\n' "$out"
+            if [ "$code" -eq 0 ]; then
+              set -e
+              return 0
+            fi
+            if printf '%s' "$out" | grep -qiE 'cannot publish over the previously published|EPUBLISHCONFLICT|previously published versions'; then
+              echo "${label} already published — continuing."
+              set -e
               return 0
             fi
             echo "Plain publish failed for ${label}; retrying with --provenance …"
             npm publish --access public --provenance
+            code=$?
+            set -e
+            return "$code"
           }
           publish_pkg vibe-themes
           resolve_workspace_dep() {

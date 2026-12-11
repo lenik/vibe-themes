@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.17] — 2026-12-11
+
+### Changed
+
+- Sync with vibe-themes **1.0.16** (unique theme icons; switcher opposite-scheme plates and active-list sync).
+
 ## [1.0.16] — 2026-12-11
 
 ### Changed

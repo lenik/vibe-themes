@@ -1,6 +1,6 @@
 {
   "name": "vibe-themes",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "description": "Shared color themes in four groups: Persona, Vibe, Festival, and Country.",
   "type": "module",
   "main": "./src/index.mjs",

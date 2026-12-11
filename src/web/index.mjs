@@ -26,10 +26,13 @@ export {
 export { createThemeSwitcher } from "./switcher.mjs";
 
 export {
-  getFamilyGlyph,
+  getFamilyLucideName,
   getThemeIconSvg,
   buildThemeIconData,
   iconDataToSvg,
+  resolveIconTileBg,
+  ICON_LIGHT_BG,
+  ICON_DARK_BG,
 } from "./icons.mjs";
 
 export {

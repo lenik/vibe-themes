@@ -7,7 +7,7 @@
 
 import { getWebThemeGroups } from "./catalog.mjs";
 import { applyWebTheme, setWebThemeId } from "./apply.mjs";
-import { getThemeIconSvg, iconDataToSvg } from "./icons.mjs";
+import { getThemeIconSvg, iconDataToSvg, resolveIconTileBg } from "./icons.mjs";
 import {
   ICON_PALETTE,
   ICON_SUN,
@@ -66,13 +66,30 @@ function escapeHtml(s) {
 /**
  * @param {string} themeId
  * @param {SwitcherOptions} options
+ * @param {{ type?: string } | undefined} theme
+ * @param {string} uiScheme
  */
-function renderIcon(themeId, options) {
+function renderIcon(themeId, options, theme, uiScheme) {
   if (options.iconData?.[themeId]) {
-    return iconDataToSvg(options.iconData[themeId], 24);
+    const data = options.iconData[themeId];
+    return iconDataToSvg(
+      {
+        ...data,
+        bg: resolveIconTileBg(theme?.type, uiScheme, data.bg),
+      },
+      24,
+    );
   }
   try {
-    return getThemeIconSvg(themeId, { size: 24 });
+    const svg = getThemeIconSvg(themeId, { size: 24 });
+    // getThemeIconSvg already baked windowBg; rebuild with contrast-aware bg when needed.
+    if (theme?.type && uiScheme && theme.type !== uiScheme) {
+      return getThemeIconSvg(themeId, {
+        size: 24,
+        bg: resolveIconTileBg(theme.type, uiScheme, undefined),
+      });
+    }
+    return svg;
   } catch {
     return ICON_DOT;
   }
@@ -296,8 +313,15 @@ export function createThemeSwitcher(options = {}) {
     } catch {
       /* ignore */
     }
-    markActive(themeId);
     const entry = flat.find((t) => t.id === themeId);
+    // Keep the list on the committed theme’s scheme so the active row stays visible.
+    if (entry?.type && entry.type !== schemeFilter) {
+      schemeFilter = /** @type {"light"|"dark"} */ (entry.type);
+      persistSchemeFilter();
+      syncToolState();
+    }
+    // Rebuild so active highlight + icon plates match the new UI scheme.
+    render();
     options.onChange?.(themeId, { scheme: entry?.type || "light", preview: false });
   }
 
@@ -364,7 +388,11 @@ export function createThemeSwitcher(options = {}) {
 
         const icon = document.createElement("span");
         icon.className = "vibe-switcher__icon";
-        icon.innerHTML = renderIcon(theme.id, options);
+        const uiScheme =
+          root.getAttribute("data-vibe-scheme") ||
+          flat.find((t) => t.id === committedId)?.type ||
+          "light";
+        icon.innerHTML = renderIcon(theme.id, options, theme, uiScheme);
 
         if (viewMode === "icon") {
           btn.classList.add("vibe-switcher__item--icon");
@@ -417,6 +445,8 @@ export function createThemeSwitcher(options = {}) {
   });
 
   function open() {
+    // Refresh list/icons against the live UI scheme and committed selection.
+    render();
     panel.hidden = false;
     toggle.setAttribute("aria-expanded", "true");
     host.classList.add("is-open");

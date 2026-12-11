@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.16] — 2026-12-11
+
+### Changed
+
+- Theme family Lucide icons are unique (no shared glyphs across families).
+- Opposite-scheme switcher tiles use soft plates `#eee` / `#111` instead of mid-gray or raw windowBg.
+- Selecting a theme syncs the scheme filter and rebuilds the list so the active item and icon plates catch up immediately; opening the panel also refreshes.
+
 ## [1.0.15] — 2026-12-11
 
 ### Added

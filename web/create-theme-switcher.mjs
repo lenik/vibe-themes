@@ -29,6 +29,20 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+const ICON_LIGHT_BG = "#eee";
+const ICON_DARK_BG = "#111";
+
+/**
+ * @param {"light"|"dark"|string|undefined} themeType
+ * @param {"light"|"dark"|string|undefined} uiScheme
+ * @param {string} themeBg
+ */
+function resolveIconTileBg(themeType, uiScheme, themeBg) {
+  const plate = themeType === "dark" ? ICON_DARK_BG : ICON_LIGHT_BG;
+  if (themeType && uiScheme && themeType !== uiScheme) return plate;
+  return themeBg || plate;
+}
+
 /**
  * Theme tile: Lucide stroke mark on a colored rounded square.
  * @param {{ bg: string, fg?: string, accent: string, mark?: string, glyph?: string }} data
@@ -192,8 +206,19 @@ export function createThemeSwitcher(options = {}) {
 
   function renderIcon(themeId) {
     const data = icons[themeId];
-    if (data?.mark || data?.glyph) return iconDataToSvg(data, 24);
-    return ICON_DOT;
+    if (!(data?.mark || data?.glyph)) return ICON_DOT;
+    const theme = flat.find((t) => t.id === themeId);
+    const uiScheme =
+      root.getAttribute("data-vibe-scheme") ||
+      flat.find((t) => t.id === committedId)?.type ||
+      "light";
+    return iconDataToSvg(
+      {
+        ...data,
+        bg: resolveIconTileBg(theme?.type, uiScheme, data.bg),
+      },
+      24,
+    );
   }
 
   function syncGroupPreviews() {
@@ -260,8 +285,16 @@ export function createThemeSwitcher(options = {}) {
     try {
       localStorage.setItem(storageKey, themeId);
     } catch {}
-    markActive(themeId);
-    options.onChange?.(themeId, { scheme: themes[themeId].scheme, preview: false });
+    const scheme = themes[themeId]?.scheme || "light";
+    // Keep the list on the committed theme’s scheme so the active row stays visible.
+    if (scheme !== schemeFilter) {
+      schemeFilter = scheme === "dark" ? "dark" : "light";
+      persistSchemeFilter();
+      syncToolState();
+    }
+    // Rebuild so active highlight + icon plates match the new UI scheme.
+    render();
+    options.onChange?.(themeId, { scheme, preview: false });
   }
 
   function preview(themeId) {
@@ -375,6 +408,8 @@ export function createThemeSwitcher(options = {}) {
   });
 
   function open() {
+    // Refresh list/icons against the live UI scheme and committed selection.
+    render();
     panel.hidden = false;
     toggle.setAttribute("aria-expanded", "true");
     host.classList.add("is-open");

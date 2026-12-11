@@ -8,10 +8,11 @@
 |------|------|
 | `base.css` | Semantic classes (`.vibe-panel`, `.vibe-quote`, `.vibe-git-modified`, …) on top of `--vibe-*` |
 | `switcher.css` | Styles for `createThemeSwitcher` |
-| `themes.css` | **Generated** — one `[data-vibe-theme="id"] { --vibe-… }` block per theme |
-| `themes-data.mjs` / `.json` | **Generated** — grouped catalog + resolved vars |
-| `browser.mjs` | **Generated** — browser ESM: `applyWebTheme`, `createThemeSwitcher` (no Node deps) |
-| `GUIDELINE.md` | **Generated** — human-readable contract |
+| `themes.css` | **Generated** (gitignored) — one `[data-vibe-theme="id"] { --vibe-… }` block per theme |
+| `themes-data.mjs` / `.json` | **Generated** (gitignored) — grouped catalog + resolved vars |
+| `icons-data.mjs` / `.json` | **Generated** (gitignored) — Lucide marks + theme colors |
+| `browser.mjs` | **Generated** (gitignored) — browser ESM: `applyWebTheme`, `createThemeSwitcher` |
+| `GUIDELINE.md` | **Generated** (gitignored) — human-readable contract |
 
 Generate the starred files: `pnpm run generate:web`.
 

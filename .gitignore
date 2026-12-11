@@ -10,8 +10,20 @@ home/dist/
 web/themes.css
 web/themes-data.mjs
 web/themes-data.json
+web/icons-data.mjs
+web/icons-data.json
 web/browser.mjs
 web/GUIDELINE.md
+
+# Generated home site data + lookfeel/composites (pnpm run generate / home)
+home/src/data/
+home/public/lookfeel/
+home/public/lookfeel-div/
+home/public/composites/
+
+# Sidecar noise from photo tooling
+photo/*.xmp
+*.xmp
 
 # Generated app theme trees (README rewritten by generate:apps)
 app/eclipse/

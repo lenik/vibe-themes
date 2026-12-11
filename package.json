@@ -35,7 +35,7 @@
     "generate:docs": "node scripts/generate-docs.mjs",
     "persona:extras": "node scripts/apply-persona-extras.mjs",
     "generate:apps": "node scripts/generate-apps.mjs",
-    "home": "node scripts/generate-web.mjs && node scripts/generate-index.mjs && node scripts/generate-docs.mjs && pnpm --filter vibe-themes-home start",
+    "home": "node scripts/generate-web.mjs && node scripts/generate-index.mjs && node scripts/generate-docs.mjs && node scripts/generate-theme-composites.mjs && node scripts/generate-lookfeel.mjs && pnpm --filter vibe-themes-home start",
     "demo": "pnpm run home",
     "package:eclipse": "node scripts/package-apps.mjs eclipse",
     "package:intellij": "node scripts/package-apps.mjs intellij",

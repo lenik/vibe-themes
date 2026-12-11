@@ -4,10 +4,12 @@ Shared color themes in four groups: **Persona → Vibe → Festival → Country*
 
 | Package | Path | Role |
 |---------|------|------|
-| `vibe-themes` | `/` | Node library — catalog, palettes, generated VS Code `themes/*.json` |
-| `vibe-themes-vscode` | [`app/vscode/`](app/vscode/) | VS Code / Cursor extension |
+| `vibe-themes` | `/` | Node library — catalog, palettes, web switcher, VS Code theme JSON |
+| `vibe-themes-react` | [`packages/vibe-themes-react/`](packages/vibe-themes-react/) | React `ThemeSwitcher` / `ThemeList` |
+| `vibe-themes-vue` | [`packages/vibe-themes-vue/`](packages/vibe-themes-vue/) | Vue 3 `ThemeSwitcher` / `ThemeList` |
+| `vibe-themes-vscode` | [`app/vscode/`](app/vscode/) | VS Code / Cursor extension (`Group: Name` labels) |
 
-Other editor packs live under [`app/`](app/README.md).
+Web usage: [`web/README.md`](web/README.md). Other editor packs: [`app/`](app/README.md).
 
 ## How to read themes
 

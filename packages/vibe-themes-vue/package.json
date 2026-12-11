@@ -1,0 +1,37 @@
+{
+  "name": "vibe-themes-vue",
+  "version": "1.0.17",
+  "description": "Vue 3 bindings for vibe-themes switcher and theme list.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "license": "GPL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lenik/vibe-themes.git",
+    "directory": "packages/vibe-themes-vue"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "dependencies": {
+    "vibe-themes": "workspace:*"
+  },
+  "keywords": [
+    "vibe-themes",
+    "vue",
+    "vue3",
+    "theme-switcher"
+  ]
+}

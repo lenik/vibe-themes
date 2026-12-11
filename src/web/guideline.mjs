@@ -64,19 +64,27 @@ export const WEB_GUIDELINE = {
   switcher: {
     placement: "screen-corner",
     defaultCorner: "bottom-right",
-    control: "icon-only fixed palette FAB; click opens dropdown",
+    control: "icon-only FAB (palette or active theme tile); click opens dropdown; variant inline embeds list",
+    options: {
+      outline: ["rounded", "circle", "none"],
+      icon: ["palette", "theme"],
+      size: ["small", "medium", "large"],
+      variant: ["fab", "inline"],
+    },
     interaction:
       "one-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle; Tab toggles view; hover previews stick across list gaps; Esc closes",
     groupOrder: ["persona", "vibe", "festival", "country"],
     withinGroupOrder: ["light", "dark"],
     persistence: "localStorage",
+    frameworks: ["vibe-themes-react", "vibe-themes-vue"],
   },
   steps: [
     "Import getWebThemeGroups / applyWebTheme / createThemeSwitcher / getThemeIconSvg from 'vibe-themes/web'.",
+    "Or use ThemeSwitcher / ThemeList from 'vibe-themes-react' / 'vibe-themes-vue'.",
     "Link vibe-themes/web/base.css (and switcher.css if using the built-in switcher).",
     "Optionally link the generated web/themes.css and call setWebThemeId(document.documentElement, id).",
     "Or call applyWebTheme(document.documentElement, id) to set inline CSS variables.",
-    "Mount createThemeSwitcher({ corner: 'bottom-right' }) once on the page.",
+    "Mount createThemeSwitcher({ corner: 'bottom-right', outline: 'rounded', icon: 'palette', size: 'small' }) once on the page.",
     "Style your app with var(--vibe-surface-bg), var(--vibe-window-fg), var(--vibe-action-fg), …",
   ],
 };

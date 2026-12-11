@@ -32,11 +32,21 @@ import {
  *   themes: SwitcherTheme[]
  * }} SwitcherGroup
  *
+ * @typedef {"rounded"|"circle"|"none"} SwitcherOutline
+ * @typedef {"palette"|"theme"} SwitcherIconMode
+ * @typedef {"small"|"medium"|"large"} SwitcherSize
+ * @typedef {"fab"|"inline"} SwitcherVariant
+ *
  * @typedef {{
  *   corner?: "bottom-right"|"bottom-left"|"top-right"|"top-left",
  *   storageKey?: string,
  *   defaultThemeId?: string,
  *   root?: Element,
+ *   mount?: Element,
+ *   variant?: SwitcherVariant,
+ *   outline?: SwitcherOutline,
+ *   icon?: SwitcherIconMode,
+ *   size?: SwitcherSize,
  *   groups?: SwitcherGroup[],
  *   stylesheetMode?: boolean,
  *   iconData?: Record<string, { bg: string, fg: string, accent: string, glyph: string, family?: string }>,
@@ -46,6 +56,12 @@ import {
  *   apply?: (root: Element, themeId: string) => void,
  * }} SwitcherOptions
  */
+
+const SIZE_VARS = {
+  small: { cell: "2rem", icon: "1.7rem", cols: "8", toggle: "2.5rem" },
+  medium: { cell: "2.5rem", icon: "2.15rem", cols: "7", toggle: "3rem" },
+  large: { cell: "3.1rem", icon: "2.65rem", cols: "6", toggle: "3.5rem" },
+};
 
 const CORNER_STYLE = {
   "bottom-right": { bottom: "1.25rem", right: "1.25rem", top: "auto", left: "auto" },
@@ -69,27 +85,34 @@ function escapeHtml(s) {
  * @param {{ type?: string } | undefined} theme
  * @param {string} uiScheme
  */
-function renderIcon(themeId, options, theme, uiScheme) {
+/**
+ * @param {string} themeId
+ * @param {SwitcherOptions} options
+ * @param {{ type?: string } | undefined} theme
+ * @param {string} uiScheme
+ * @param {SwitcherOutline} outline
+ */
+function renderIcon(themeId, options, theme, uiScheme, outline) {
+  const iconOpts = { size: 24, outline };
   if (options.iconData?.[themeId]) {
     const data = options.iconData[themeId];
     return iconDataToSvg(
       {
         ...data,
         bg: resolveIconTileBg(theme?.type, uiScheme, data.bg),
+        outline,
       },
       24,
     );
   }
   try {
-    const svg = getThemeIconSvg(themeId, { size: 24 });
-    // getThemeIconSvg already baked windowBg; rebuild with contrast-aware bg when needed.
     if (theme?.type && uiScheme && theme.type !== uiScheme) {
       return getThemeIconSvg(themeId, {
-        size: 24,
+        ...iconOpts,
         bg: resolveIconTileBg(theme.type, uiScheme, undefined),
       });
     }
-    return svg;
+    return getThemeIconSvg(themeId, iconOpts);
   } catch {
     return ICON_DOT;
   }
@@ -108,6 +131,16 @@ export function createThemeSwitcher(options = {}) {
   const viewModeKey = options.viewModeKey || "vibe-theme-view-mode";
   const schemeFilterKey = options.schemeFilterKey || "vibe-theme-scheme-filter";
   const root = options.root || document.documentElement;
+  const mount = options.mount || document.body;
+  const variant = options.variant === "inline" ? "inline" : "fab";
+  const outline =
+    options.outline === "circle" || options.outline === "none"
+      ? options.outline
+      : "rounded";
+  const iconMode = options.icon === "theme" ? "theme" : "palette";
+  const size =
+    options.size === "medium" || options.size === "large" ? options.size : "small";
+  const sizeVars = SIZE_VARS[size];
   let groups = options.groups || getWebThemeGroups();
   let flat = groups.flatMap((g) => g.themes);
   const apply =
@@ -146,11 +179,27 @@ export function createThemeSwitcher(options = {}) {
   const host = document.createElement("div");
   host.className = "vibe-switcher";
   host.dataset.corner = corner;
-  Object.assign(host.style, {
-    position: "fixed",
-    zIndex: "9999",
-    ...CORNER_STYLE[corner],
-  });
+  host.dataset.variant = variant;
+  host.dataset.outline = outline;
+  host.dataset.icon = iconMode;
+  host.dataset.size = size;
+  host.style.setProperty("--sw-cell", sizeVars.cell);
+  host.style.setProperty("--sw-icon", sizeVars.icon);
+  host.style.setProperty("--sw-cols", sizeVars.cols);
+  host.style.setProperty("--sw-toggle", sizeVars.toggle);
+  if (variant === "fab") {
+    Object.assign(host.style, {
+      position: "fixed",
+      zIndex: "9999",
+      ...CORNER_STYLE[corner],
+    });
+  } else {
+    Object.assign(host.style, {
+      position: "relative",
+      zIndex: "auto",
+    });
+    host.classList.add("is-open", "vibe-switcher--inline");
+  }
 
   const toggle = document.createElement("button");
   toggle.type = "button";
@@ -160,10 +209,11 @@ export function createThemeSwitcher(options = {}) {
   toggle.setAttribute("aria-expanded", "false");
   toggle.title = "Themes";
   toggle.innerHTML = ICON_PALETTE;
+  if (variant === "inline") toggle.hidden = true;
 
   const panel = document.createElement("div");
   panel.className = "vibe-switcher__panel";
-  panel.hidden = true;
+  panel.hidden = variant !== "inline";
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "Vibe Themes");
 
@@ -234,6 +284,23 @@ export function createThemeSwitcher(options = {}) {
     render();
   }
 
+  function syncFabIcon() {
+    if (variant !== "fab") return;
+    if (iconMode === "palette") {
+      toggle.innerHTML = ICON_PALETTE;
+      return;
+    }
+    const themeId = committedId || flat.find((t) => t.type === "light")?.id || flat[0]?.id;
+    if (!themeId) {
+      toggle.innerHTML = ICON_PALETTE;
+      return;
+    }
+    const theme = flat.find((t) => t.id === themeId);
+    const uiScheme =
+      root.getAttribute("data-vibe-scheme") || theme?.type || "light";
+    toggle.innerHTML = renderIcon(themeId, options, theme, uiScheme, outline);
+  }
+
   function syncToolState() {
     if (schemeFilter === "dark") {
       schemeBtn.innerHTML = ICON_MOON;
@@ -254,6 +321,7 @@ export function createThemeSwitcher(options = {}) {
       viewBtn.title = "List (click: icons)";
     }
     viewBtn.dataset.view = viewMode;
+    syncFabIcon();
   }
 
   function themeMatches(theme) {
@@ -392,7 +460,7 @@ export function createThemeSwitcher(options = {}) {
           root.getAttribute("data-vibe-scheme") ||
           flat.find((t) => t.id === committedId)?.type ||
           "light";
-        icon.innerHTML = renderIcon(theme.id, options, theme, uiScheme);
+        icon.innerHTML = renderIcon(theme.id, options, theme, uiScheme, outline);
 
         if (viewMode === "icon") {
           btn.classList.add("vibe-switcher__item--icon");
@@ -407,7 +475,7 @@ export function createThemeSwitcher(options = {}) {
 
         btn.addEventListener("click", () => {
           select(theme.id);
-          close();
+          if (variant === "fab") close();
         });
         list.appendChild(btn);
         buttons.push(btn);
@@ -454,6 +522,10 @@ export function createThemeSwitcher(options = {}) {
   }
 
   function close() {
+    if (variant === "inline") {
+      endPreview();
+      return;
+    }
     endPreview();
     panel.hidden = true;
     toggle.setAttribute("aria-expanded", "false");
@@ -477,12 +549,19 @@ export function createThemeSwitcher(options = {}) {
     if (panel.hidden) open();
     else close();
   });
-  document.addEventListener("click", (e) => {
+  /** @param {MouseEvent} e */
+  function onDocClick(e) {
+    if (variant === "inline") return;
     if (!host.contains(/** @type {Node} */ (e.target))) close();
-  });
-  document.addEventListener("keydown", (e) => {
+  }
+  /** @param {KeyboardEvent} e */
+  function onDocKey(e) {
     if (panel.hidden) return;
     if (e.key === "Escape") {
+      if (variant === "inline") {
+        endPreview();
+        return;
+      }
       e.preventDefault();
       close();
       toggle.focus();
@@ -493,11 +572,16 @@ export function createThemeSwitcher(options = {}) {
       e.preventDefault();
       setViewMode(viewMode === "list" ? "icon" : "list");
     }
-  });
+  }
+  document.addEventListener("click", onDocClick);
+  document.addEventListener("keydown", onDocKey);
 
   host.append(panel, toggle);
-  document.body.appendChild(host);
+  mount.appendChild(host);
   render();
+  if (variant === "inline") {
+    toggle.setAttribute("aria-expanded", "true");
+  }
 
   let initial = options.defaultThemeId;
   try {
@@ -558,6 +642,10 @@ export function createThemeSwitcher(options = {}) {
     setGroupViewMode(_groupId, mode) {
       setViewMode(mode === "icon" ? "icon" : "list");
     },
-    destroy: () => host.remove(),
+    destroy: () => {
+      document.removeEventListener("click", onDocClick);
+      document.removeEventListener("keydown", onDocKey);
+      host.remove();
+    },
   };
 }

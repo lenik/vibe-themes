@@ -239,7 +239,17 @@ for (const entry of themeCatalog) {
   if (!themeGroups.includes(entry.group)) {
     throw new Error(`Unknown theme group: ${entry.group}`);
   }
-  buildTheme(entry.label, themePalette(raw), entry.type === "dark", entry.file);
+  const groupTitle =
+    { persona: "Persona", vibe: "Vibe", festival: "Festival", country: "Country" }[
+      entry.group
+    ] || entry.group;
+  // Match VS Code contributes.themes label: "Group: Name"
+  buildTheme(
+    `${groupTitle}: ${entry.label}`,
+    themePalette(raw),
+    entry.type === "dark",
+    entry.file,
+  );
 }
 
 const counts = Object.fromEntries(

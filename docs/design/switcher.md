@@ -8,7 +8,27 @@ order: 40
 
 # Theme switcher
 
-Corner **palette** control (fixed icon — does not change with the active theme). Click opens the panel.
+Corner control opens the panel (`variant: "fab"`, default). Use `variant: "inline"` for an always-visible list (also exposed as `ThemeList` in React/Vue packages).
+
+## Options
+
+| Option | Default | Values |
+|--------|---------|--------|
+| `outline` | `rounded` | `rounded` (round-rect tile), `circle`, `none` |
+| `icon` | `palette` | `palette` (fixed Lucide palette), `theme` (active theme tile on the FAB) |
+| `size` | `small` | `small`, `medium`, `large` |
+| `variant` | `fab` | `fab` (floating), `inline` (embedded list) |
+
+```js
+createThemeSwitcher({
+  corner: "bottom-right",
+  outline: "rounded",
+  icon: "palette",
+  size: "small",
+});
+```
+
+Framework wrappers: `vibe-themes-react`, `vibe-themes-vue` (`<ThemeSwitcher />`, `<ThemeList />`).
 
 ## Toolbar (one row)
 

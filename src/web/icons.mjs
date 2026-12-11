@@ -16,6 +16,10 @@ export {
 } from "../../web/icon-plates.mjs";
 
 /**
+ * @typedef {"rounded"|"circle"|"none"} IconOutline
+ */
+
+/**
  * @param {string} family
  */
 export function getFamilyLucideName(family) {
@@ -23,21 +27,48 @@ export function getFamilyLucideName(family) {
 }
 
 /**
- * @param {{ bg: string, fg: string, accent: string, mark?: string, glyph?: string, style?: string, size?: number }} data
+ * @param {IconOutline} [outline]
+ * @param {string} bg
+ */
+function tileBackground(outline = "rounded", bg) {
+  if (outline === "none") return "";
+  if (outline === "circle") {
+    return `<circle cx="12" cy="12" r="12" fill="${bg}"/>`;
+  }
+  // rounded = round-rect (default)
+  return `<rect width="24" height="24" rx="6" fill="${bg}"/>`;
+}
+
+/**
+ * @param {{
+ *   bg: string,
+ *   fg?: string,
+ *   accent: string,
+ *   mark?: string,
+ *   glyph?: string,
+ *   style?: string,
+ *   size?: number,
+ *   outline?: IconOutline,
+ * }} data
  * @param {number} [size]
  */
 export function iconDataToSvg(data, size = 24) {
   const s = data.size ?? size;
+  const outline = data.outline || "rounded";
   const mark =
     data.mark ||
     (data.glyph ? `<path d="${data.glyph}" />` : `<circle cx="12" cy="12" r="4" />`);
-  // Lucide is 24×24 stroke art; inset into the rounded tile.
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${s}" height="${s}" role="img" aria-hidden="true"><rect width="24" height="24" rx="6" fill="${data.bg}"/><g transform="translate(4 4) scale(0.666)" fill="none" stroke="${data.accent}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${mark}</g></svg>`;
+  // Lucide is 24×24 stroke art; inset into the tile (full bleed when outline is none).
+  const markGroup =
+    outline === "none"
+      ? `<g fill="none" stroke="${data.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${mark}</g>`
+      : `<g transform="translate(4 4) scale(0.666)" fill="none" stroke="${data.accent}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${mark}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${s}" height="${s}" role="img" aria-hidden="true">${tileBackground(outline, data.bg)}${markGroup}</svg>`;
 }
 
 /**
  * @param {string} themeId
- * @param {{ bg?: string, fg?: string, accent?: string, size?: number }} [opts]
+ * @param {{ bg?: string, fg?: string, accent?: string, size?: number, outline?: IconOutline }} [opts]
  * @returns {string} SVG markup
  */
 export function getThemeIconSvg(themeId, opts = {}) {
@@ -64,6 +95,7 @@ export function getThemeIconSvg(themeId, opts = {}) {
       fg: fg || "#222",
       accent: accent || "#888",
       mark,
+      outline: opts.outline || "rounded",
     },
     opts.size ?? 24,
   );

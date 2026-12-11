@@ -243,9 +243,10 @@ for (const entry of themeCatalog) {
     { persona: "Persona", vibe: "Vibe", festival: "Festival", country: "Country" }[
       entry.group
     ] || entry.group;
-  // Match VS Code contributes.themes label: "Group: Name"
+  const scheme = entry.type === "dark" ? "Dark" : "Light";
+  // Match VS Code contributes.themes label: "Group: Name (Light|Dark)"
   buildTheme(
-    `${groupTitle}: ${entry.label}`,
+    `${groupTitle}: ${entry.label} (${scheme})`,
     themePalette(raw),
     entry.type === "dark",
     entry.file,

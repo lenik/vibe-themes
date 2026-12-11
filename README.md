@@ -7,7 +7,7 @@ Shared color themes in four groups: **Persona → Vibe → Festival → Country*
 | `vibe-themes` | `/` | Node library — catalog, palettes, web switcher, VS Code theme JSON |
 | `vibe-themes-react` | [`packages/vibe-themes-react/`](packages/vibe-themes-react/) | React `ThemeSwitcher` / `ThemeList` |
 | `vibe-themes-vue` | [`packages/vibe-themes-vue/`](packages/vibe-themes-vue/) | Vue 3 `ThemeSwitcher` / `ThemeList` |
-| `vibe-themes-vscode` | [`app/vscode/`](app/vscode/) | VS Code / Cursor extension (`Group: Name` labels) |
+| `vibe-themes-vscode` | [`app/vscode/`](app/vscode/) | VS Code / Cursor extension (`Group: Name (Light|Dark)` labels) |
 
 Web usage: [`web/README.md`](web/README.md). Other editor packs: [`app/`](app/README.md).
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Sync app/vscode/package.json contributes.themes from themeCatalog.
- * Labels use "Group: Name" (e.g. Persona: Innocent).
+ * Labels use "Group: Name (Light|Dark)" (e.g. Persona: Innocent (Light)).
  */
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -15,11 +15,12 @@ const root = join(__dirname, "..");
 const pkgPath = join(root, "app/vscode/package.json");
 
 /**
- * @param {{ group: string, label: string }} entry
+ * @param {{ group: string, label: string, type: string }} entry
  */
 export function vscodeThemeLabel(entry) {
   const group = GROUP_LABELS[entry.group] || entry.group;
-  return `${group}: ${entry.label}`;
+  const scheme = entry.type === "dark" ? "Dark" : "Light";
+  return `${group}: ${entry.label} (${scheme})`;
 }
 
 if (!existsSync(pkgPath)) {

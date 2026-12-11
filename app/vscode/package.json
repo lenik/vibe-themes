@@ -3,7 +3,7 @@
   "displayName": "Vibe Themes",
   "description": "VS Code color themes in four groups: Persona, Vibe, Festival, and Country.",
   "icon": "assets/image-512.png",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "publisher": "Lenik",
   "license": "GPL",
   "repository": {
@@ -19,632 +19,632 @@
   "contributes": {
     "themes": [
       {
-        "label": "Persona: Innocent",
+        "label": "Persona: Innocent (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/innocent-color-theme.json"
       },
       {
-        "label": "Persona: Innocent",
+        "label": "Persona: Innocent (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-innocent-color-theme.json"
       },
       {
-        "label": "Persona: Maiden",
+        "label": "Persona: Maiden (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-maiden-color-theme.json"
       },
       {
-        "label": "Persona: Maiden",
+        "label": "Persona: Maiden (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-maiden-color-theme.json"
       },
       {
-        "label": "Persona: LGBTQ",
+        "label": "Persona: LGBTQ (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-lgbtq-color-theme.json"
       },
       {
-        "label": "Persona: LGBTQ",
+        "label": "Persona: LGBTQ (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-lgbtq-color-theme.json"
       },
       {
-        "label": "Persona: Lesbian",
+        "label": "Persona: Lesbian (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-lesbian-color-theme.json"
       },
       {
-        "label": "Persona: Lesbian",
+        "label": "Persona: Lesbian (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-lesbian-color-theme.json"
       },
       {
-        "label": "Persona: Lady",
+        "label": "Persona: Lady (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-lady-color-theme.json"
       },
       {
-        "label": "Persona: Lady",
+        "label": "Persona: Lady (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-lady-color-theme.json"
       },
       {
-        "label": "Persona: Gal",
+        "label": "Persona: Gal (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-gal-color-theme.json"
       },
       {
-        "label": "Persona: Gal",
+        "label": "Persona: Gal (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-gal-color-theme.json"
       },
       {
-        "label": "Persona: Tomboy",
+        "label": "Persona: Tomboy (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-tomboy-color-theme.json"
       },
       {
-        "label": "Persona: Tomboy",
+        "label": "Persona: Tomboy (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-tomboy-color-theme.json"
       },
       {
-        "label": "Persona: Gym Bro",
+        "label": "Persona: Gym Bro (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-gym-bro-color-theme.json"
       },
       {
-        "label": "Persona: Gym Bro",
+        "label": "Persona: Gym Bro (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-gym-bro-color-theme.json"
       },
       {
-        "label": "Persona: Femboy",
+        "label": "Persona: Femboy (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-femboy-color-theme.json"
       },
       {
-        "label": "Persona: Femboy",
+        "label": "Persona: Femboy (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-femboy-color-theme.json"
       },
       {
-        "label": "Persona: Moe Girl",
+        "label": "Persona: Moe Girl (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-moe-girl-color-theme.json"
       },
       {
-        "label": "Persona: Moe Girl",
+        "label": "Persona: Moe Girl (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-moe-girl-color-theme.json"
       },
       {
-        "label": "Persona: Tycoon",
+        "label": "Persona: Tycoon (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-tycoon-color-theme.json"
       },
       {
-        "label": "Persona: Tycoon",
+        "label": "Persona: Tycoon (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-tycoon-color-theme.json"
       },
       {
-        "label": "Persona: Rugged",
+        "label": "Persona: Rugged (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-rugged-color-theme.json"
       },
       {
-        "label": "Persona: Rugged",
+        "label": "Persona: Rugged (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-rugged-color-theme.json"
       },
       {
-        "label": "Persona: Agent",
+        "label": "Persona: Agent (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-agent-color-theme.json"
       },
       {
-        "label": "Persona: Agent",
+        "label": "Persona: Agent (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-agent-color-theme.json"
       },
       {
-        "label": "Persona: Heir",
+        "label": "Persona: Heir (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-heir-color-theme.json"
       },
       {
-        "label": "Persona: Heir",
+        "label": "Persona: Heir (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-heir-color-theme.json"
       },
       {
-        "label": "Persona: Lolita",
+        "label": "Persona: Lolita (Light)",
         "uiTheme": "vs",
         "path": "./themes/persona/light-lolita-color-theme.json"
       },
       {
-        "label": "Persona: Lolita",
+        "label": "Persona: Lolita (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/persona/dark-lolita-color-theme.json"
       },
       {
-        "label": "Vibe: MS-DOS",
+        "label": "Vibe: MS-DOS (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-ms-dos-color-theme.json"
       },
       {
-        "label": "Vibe: MS-DOS",
+        "label": "Vibe: MS-DOS (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/ms-dos-color-theme.json"
       },
       {
-        "label": "Vibe: Matrix II",
+        "label": "Vibe: Matrix II (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/matrix-ii-color-theme.json"
       },
       {
-        "label": "Vibe: Resident Evil",
+        "label": "Vibe: Resident Evil (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/resident-evil-color-theme.json"
       },
       {
-        "label": "Vibe: Windows 95",
+        "label": "Vibe: Windows 95 (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-windows-95-color-theme.json"
       },
       {
-        "label": "Vibe: Windows 95",
+        "label": "Vibe: Windows 95 (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/windows-95-color-theme.json"
       },
       {
-        "label": "Vibe: OSX",
+        "label": "Vibe: OSX (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/osx-color-theme.json"
       },
       {
-        "label": "Vibe: OSX",
+        "label": "Vibe: OSX (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-osx-color-theme.json"
       },
       {
-        "label": "Vibe: X-Files",
+        "label": "Vibe: X-Files (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-x-files-color-theme.json"
       },
       {
-        "label": "Vibe: X-Files",
+        "label": "Vibe: X-Files (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-x-files-color-theme.json"
       },
       {
-        "label": "Vibe: Only Yesterday",
+        "label": "Vibe: Only Yesterday (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-only-yesterday-color-theme.json"
       },
       {
-        "label": "Vibe: Morandi",
+        "label": "Vibe: Morandi (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-morandi-color-theme.json"
       },
       {
-        "label": "Vibe: Morandi",
+        "label": "Vibe: Morandi (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-morandi-color-theme.json"
       },
       {
-        "label": "Vibe: Aroma",
+        "label": "Vibe: Aroma (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-aroma-color-theme.json"
       },
       {
-        "label": "Vibe: Aroma",
+        "label": "Vibe: Aroma (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-aroma-color-theme.json"
       },
       {
-        "label": "Vibe: Ballet",
+        "label": "Vibe: Ballet (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-ballet-color-theme.json"
       },
       {
-        "label": "Vibe: Ballet",
+        "label": "Vibe: Ballet (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-ballet-color-theme.json"
       },
       {
-        "label": "Vibe: Perfume",
+        "label": "Vibe: Perfume (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-perfume-color-theme.json"
       },
       {
-        "label": "Vibe: Perfume",
+        "label": "Vibe: Perfume (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-perfume-color-theme.json"
       },
       {
-        "label": "Vibe: Makeup",
+        "label": "Vibe: Makeup (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-makeup-color-theme.json"
       },
       {
-        "label": "Vibe: Makeup",
+        "label": "Vibe: Makeup (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-makeup-color-theme.json"
       },
       {
-        "label": "Vibe: Grape",
+        "label": "Vibe: Grape (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-grape-color-theme.json"
       },
       {
-        "label": "Vibe: Tomato",
+        "label": "Vibe: Tomato (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-tomato-color-theme.json"
       },
       {
-        "label": "Vibe: Mangosteen",
+        "label": "Vibe: Mangosteen (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-mangosteen-color-theme.json"
       },
       {
-        "label": "Vibe: Knit",
+        "label": "Vibe: Knit (Light)",
         "uiTheme": "vs",
         "path": "./themes/vibe/light-knit-color-theme.json"
       },
       {
-        "label": "Vibe: Knit",
+        "label": "Vibe: Knit (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-knit-color-theme.json"
       },
       {
-        "label": "Vibe: Liaozhai",
+        "label": "Vibe: Liaozhai (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-liaozhai-color-theme.json"
       },
       {
-        "label": "Vibe: Game of Thrones",
+        "label": "Vibe: Game of Thrones (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/vibe/dark-thrones-color-theme.json"
       },
       {
-        "label": "Festival: January",
+        "label": "Festival: January (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-january-color-theme.json"
       },
       {
-        "label": "Festival: January",
+        "label": "Festival: January (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-january-color-theme.json"
       },
       {
-        "label": "Festival: February",
+        "label": "Festival: February (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-february-color-theme.json"
       },
       {
-        "label": "Festival: February",
+        "label": "Festival: February (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-february-color-theme.json"
       },
       {
-        "label": "Festival: March",
+        "label": "Festival: March (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-march-color-theme.json"
       },
       {
-        "label": "Festival: March",
+        "label": "Festival: March (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-march-color-theme.json"
       },
       {
-        "label": "Festival: April",
+        "label": "Festival: April (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-april-color-theme.json"
       },
       {
-        "label": "Festival: April",
+        "label": "Festival: April (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-april-color-theme.json"
       },
       {
-        "label": "Festival: May",
+        "label": "Festival: May (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-may-color-theme.json"
       },
       {
-        "label": "Festival: May",
+        "label": "Festival: May (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-may-color-theme.json"
       },
       {
-        "label": "Festival: June",
+        "label": "Festival: June (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-june-color-theme.json"
       },
       {
-        "label": "Festival: June",
+        "label": "Festival: June (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-june-color-theme.json"
       },
       {
-        "label": "Festival: July",
+        "label": "Festival: July (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-july-color-theme.json"
       },
       {
-        "label": "Festival: July",
+        "label": "Festival: July (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-july-color-theme.json"
       },
       {
-        "label": "Festival: August",
+        "label": "Festival: August (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-august-color-theme.json"
       },
       {
-        "label": "Festival: August",
+        "label": "Festival: August (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-august-color-theme.json"
       },
       {
-        "label": "Festival: September",
+        "label": "Festival: September (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-september-color-theme.json"
       },
       {
-        "label": "Festival: September",
+        "label": "Festival: September (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-september-color-theme.json"
       },
       {
-        "label": "Festival: October",
+        "label": "Festival: October (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-october-color-theme.json"
       },
       {
-        "label": "Festival: October",
+        "label": "Festival: October (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-october-color-theme.json"
       },
       {
-        "label": "Festival: November",
+        "label": "Festival: November (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-november-color-theme.json"
       },
       {
-        "label": "Festival: November",
+        "label": "Festival: November (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-november-color-theme.json"
       },
       {
-        "label": "Festival: December",
+        "label": "Festival: December (Light)",
         "uiTheme": "vs",
         "path": "./themes/festival/light-december-color-theme.json"
       },
       {
-        "label": "Festival: December",
+        "label": "Festival: December (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/festival/dark-december-color-theme.json"
       },
       {
-        "label": "Country: Brasil",
+        "label": "Country: Brasil (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-brasil-color-theme.json"
       },
       {
-        "label": "Country: Brasil",
+        "label": "Country: Brasil (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-brasil-color-theme.json"
       },
       {
-        "label": "Country: Canada",
+        "label": "Country: Canada (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-canada-color-theme.json"
       },
       {
-        "label": "Country: Canada",
+        "label": "Country: Canada (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-canada-color-theme.json"
       },
       {
-        "label": "Country: China",
+        "label": "Country: China (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-china-color-theme.json"
       },
       {
-        "label": "Country: China",
+        "label": "Country: China (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-china-color-theme.json"
       },
       {
-        "label": "Country: German",
+        "label": "Country: German (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-german-color-theme.json"
       },
       {
-        "label": "Country: German",
+        "label": "Country: German (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-german-color-theme.json"
       },
       {
-        "label": "Country: India",
+        "label": "Country: India (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-india-color-theme.json"
       },
       {
-        "label": "Country: India",
+        "label": "Country: India (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-india-color-theme.json"
       },
       {
-        "label": "Country: Italy",
+        "label": "Country: Italy (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-italy-color-theme.json"
       },
       {
-        "label": "Country: Italy",
+        "label": "Country: Italy (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-italy-color-theme.json"
       },
       {
-        "label": "Country: Japan",
+        "label": "Country: Japan (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-japan-color-theme.json"
       },
       {
-        "label": "Country: Japan",
+        "label": "Country: Japan (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-japan-color-theme.json"
       },
       {
-        "label": "Country: Russia",
+        "label": "Country: Russia (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-russia-color-theme.json"
       },
       {
-        "label": "Country: Russia",
+        "label": "Country: Russia (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-russia-color-theme.json"
       },
       {
-        "label": "Country: Taiwan",
+        "label": "Country: Taiwan (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-taiwan-color-theme.json"
       },
       {
-        "label": "Country: Taiwan",
+        "label": "Country: Taiwan (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-taiwan-color-theme.json"
       },
       {
-        "label": "Country: Thai",
+        "label": "Country: Thai (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-thai-color-theme.json"
       },
       {
-        "label": "Country: Thai",
+        "label": "Country: Thai (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-thai-color-theme.json"
       },
       {
-        "label": "Country: UK",
+        "label": "Country: UK (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-uk-color-theme.json"
       },
       {
-        "label": "Country: UK",
+        "label": "Country: UK (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-uk-color-theme.json"
       },
       {
-        "label": "Country: Ukraine",
+        "label": "Country: Ukraine (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-ukraine-color-theme.json"
       },
       {
-        "label": "Country: Ukraine",
+        "label": "Country: Ukraine (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-ukraine-color-theme.json"
       },
       {
-        "label": "Country: USA",
+        "label": "Country: USA (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-usa-color-theme.json"
       },
       {
-        "label": "Country: USA",
+        "label": "Country: USA (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-usa-color-theme.json"
       },
       {
-        "label": "Country: Viet",
+        "label": "Country: Viet (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-viet-color-theme.json"
       },
       {
-        "label": "Country: Viet",
+        "label": "Country: Viet (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-viet-color-theme.json"
       },
       {
-        "label": "Country: France",
+        "label": "Country: France (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-france-color-theme.json"
       },
       {
-        "label": "Country: France",
+        "label": "Country: France (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-france-color-theme.json"
       },
       {
-        "label": "Country: Mexico",
+        "label": "Country: Mexico (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-mexico-color-theme.json"
       },
       {
-        "label": "Country: Mexico",
+        "label": "Country: Mexico (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-mexico-color-theme.json"
       },
       {
-        "label": "Country: Korea",
+        "label": "Country: Korea (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-korea-color-theme.json"
       },
       {
-        "label": "Country: Korea",
+        "label": "Country: Korea (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-korea-color-theme.json"
       },
       {
-        "label": "Country: Arab",
+        "label": "Country: Arab (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-arab-color-theme.json"
       },
       {
-        "label": "Country: Arab",
+        "label": "Country: Arab (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-arab-color-theme.json"
       },
       {
-        "label": "Country: Indonesia",
+        "label": "Country: Indonesia (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-indonesia-color-theme.json"
       },
       {
-        "label": "Country: Indonesia",
+        "label": "Country: Indonesia (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-indonesia-color-theme.json"
       },
       {
-        "label": "Country: Turkey",
+        "label": "Country: Turkey (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-turkey-color-theme.json"
       },
       {
-        "label": "Country: Turkey",
+        "label": "Country: Turkey (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-turkey-color-theme.json"
       },
       {
-        "label": "Country: Greece",
+        "label": "Country: Greece (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-greece-color-theme.json"
       },
       {
-        "label": "Country: Greece",
+        "label": "Country: Greece (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-greece-color-theme.json"
       },
       {
-        "label": "Country: Philippines",
+        "label": "Country: Philippines (Light)",
         "uiTheme": "vs",
         "path": "./themes/country/country-philippines-color-theme.json"
       },
       {
-        "label": "Country: Philippines",
+        "label": "Country: Philippines (Dark)",
         "uiTheme": "vs-dark",
         "path": "./themes/country/dark-country-philippines-color-theme.json"
       }

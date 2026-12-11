@@ -30,10 +30,12 @@ jobs:
       - name: Publish npm packages via Trusted Publishing
         run: |
           set -euo pipefail
-          # OIDC only — setup-node may inject NODE_AUTH_TOKEN; strip it so Trusted
-          # Publishing is not overridden by a bypass-2FA GAT (see skel01).
+          # OIDC only — setup-node injects NODE_AUTH_TOKEN + a tokenized userconfig that
+          # forces bypass-2FA GAT auth and breaks Trusted Publishing (see skel01).
           unset NODE_AUTH_TOKEN NPM_TOKEN || true
+          printf 'registry=https://registry.npmjs.org/\n' > "${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
           echo "Using Trusted Publishing OIDC only (no NPM_TOKEN)."
+          npm config list -l 2>/dev/null | rg -i 'registry|auth|oidc|userconfig' || true
           publish_pkg() {
             local label="$1"
             echo "Publishing ${label} ..."

@@ -151,4 +151,4 @@ import { WEB_STYLECLASSES, BIZ_STYLECLASSES } from "vibe-themes";
 
 ## Demo
 
-Site + lab: [live](https://vibe-themes-demo.vercel.app/) — [`../home/`](../home/) — `pnpm run home` → http://127.0.0.1:4173/
+Site + lab: [live](https://vibe-themes.vercel.app/) — [`../home/`](../home/) — `pnpm run home` → http://127.0.0.1:4173/

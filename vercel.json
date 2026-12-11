@@ -1,9 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "name": "vibe-themes-demo",
   "framework": null,
   "installCommand": "pnpm install",
-  "buildCommand": "pnpm run generate:web && pnpm run generate:index && pnpm run generate:docs && pnpm --filter vibe-themes-home run build",
+  "buildCommand": "node scripts/generate-web.mjs && node scripts/generate-index.mjs && node scripts/generate-docs.mjs && node scripts/generate-theme-composites.mjs && node scripts/generate-lookfeel.mjs && pnpm --filter vibe-themes-home run build",
   "outputDirectory": "home/dist",
   "rewrites": [
     {

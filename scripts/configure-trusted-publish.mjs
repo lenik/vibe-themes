@@ -26,7 +26,7 @@ const WORKFLOW = "publish.yml";
 const PERMISSIONS = ["createPackage", "createStagedPackage", "manageDistTags"];
 const UA = "vibe-themes-configure-trusted-publish";
 
-const PACKAGES = ["vibe-themes"];
+const PACKAGES = ["vibe-themes", "vibe-themes-react", "vibe-themes-vue"];
 
 function die(msg) {
   console.error(msg);

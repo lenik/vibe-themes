@@ -33,8 +33,15 @@ jobs:
           # OIDC only — do not inject NODE_AUTH_TOKEN / bypass-2FA GATs here;
           # they interfere with Trusted Publishing (see skel01).
           echo "Using Trusted Publishing OIDC only (no NPM_TOKEN)."
-          echo "Publishing vibe-themes ..."
-          npm publish --access public --provenance
+          publish_pkg() {
+            local label="$1"
+            echo "Publishing ${label} ..."
+            if ! npm publish --access public --provenance; then
+              echo "Provenance publish failed for ${label}; retrying without --provenance …"
+              npm publish --access public
+            fi
+          }
+          publish_pkg vibe-themes
           echo "Publishing vibe-themes-react ..."
           cd packages/vibe-themes-react
           # workspace:* must resolve to a concrete version for the tarball
@@ -46,7 +53,7 @@ jobs:
               fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
             }
           "
-          npm publish --access public --provenance
+          publish_pkg vibe-themes-react
           cd ../vibe-themes-vue
           node -e "
             const fs=require('fs');
@@ -56,4 +63,4 @@ jobs:
               fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
             }
           "
-          npm publish --access public --provenance
+          publish_pkg vibe-themes-vue

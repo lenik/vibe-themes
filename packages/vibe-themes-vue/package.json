@@ -1,6 +1,6 @@
 {
   "name": "vibe-themes-vue",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "description": "Vue 3 bindings for vibe-themes switcher and theme list.",
   "type": "module",
   "main": "./src/index.mjs",

@@ -219,6 +219,20 @@ async function ensurePackage(name, auth) {
   if (created.status === 409) {
     return { name, ok: true, status: "conflict (exists)" };
   }
+  if (created.status === 404) {
+    return {
+      name,
+      ok: false,
+      step: "create",
+      status: 404,
+      data: {
+        message:
+          "Package not found — npm cannot attach a Trusted Publisher until the package exists. " +
+          `First publish it (npm publish --access public in packages/${name}), then re-run this script.`,
+        upstream: created.data,
+      },
+    };
+  }
   return { name, ok: false, step: "create", status: created.status, data: created.data };
 }
 

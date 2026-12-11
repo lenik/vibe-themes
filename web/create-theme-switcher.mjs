@@ -13,6 +13,7 @@ import {
   ICON_GRID,
   ICON_DOT,
 } from "./chrome-icons.mjs";
+import { resolveIconTileBg } from "./icon-plates.mjs";
 
 const CORNER_STYLE = {
   "bottom-right": { bottom: "1.25rem", right: "1.25rem", top: "auto", left: "auto" },
@@ -27,20 +28,6 @@ function escapeHtml(s) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-const ICON_LIGHT_BG = "#eee";
-const ICON_DARK_BG = "#111";
-
-/**
- * @param {"light"|"dark"|string|undefined} themeType
- * @param {"light"|"dark"|string|undefined} uiScheme
- * @param {string} themeBg
- */
-function resolveIconTileBg(themeType, uiScheme, themeBg) {
-  const plate = themeType === "dark" ? ICON_DARK_BG : ICON_LIGHT_BG;
-  if (themeType && uiScheme && themeType !== uiScheme) return plate;
-  return themeBg || plate;
 }
 
 /**

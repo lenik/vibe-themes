@@ -9,29 +9,17 @@ import {
   DEFAULT_LUCIDE,
 } from "../../scripts/theme-icon-glyphs.mjs";
 import { loadLucideMark } from "../../scripts/lucide-mark.mjs";
+export {
+  ICON_LIGHT_BG,
+  ICON_DARK_BG,
+  resolveIconTileBg,
+} from "../../web/icon-plates.mjs";
 
 /**
  * @param {string} family
  */
 export function getFamilyLucideName(family) {
   return FAMILY_LUCIDE[family] || DEFAULT_LUCIDE;
-}
-
-/** Soft plates when a theme icon’s scheme differs from the active UI scheme. */
-export const ICON_LIGHT_BG = "#eee";
-export const ICON_DARK_BG = "#111";
-
-/**
- * Opposite-scheme tiles use fixed #eee / #111 (not windowBg, not mid-gray)
- * so light icons stay soft on dark chrome and dark icons stay soft on light chrome.
- * @param {"light"|"dark"|string|undefined} themeType
- * @param {"light"|"dark"|string|undefined} uiScheme
- * @param {string} themeBg
- */
-export function resolveIconTileBg(themeType, uiScheme, themeBg) {
-  const plate = themeType === "dark" ? ICON_DARK_BG : ICON_LIGHT_BG;
-  if (themeType && uiScheme && themeType !== uiScheme) return plate;
-  return themeBg || plate;
 }
 
 /**

@@ -2,12 +2,24 @@ Source: vibe-themes
 Section: misc
 Priority: optional
 Maintainer: Lenik (谢继雷) <lenik@bodz.net>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor
 Standards-Version: 4.6.2
 Homepage: https://github.com/lenik/vibe-themes
 Vcs-Git: https://github.com/lenik/vibe-themes.git
 Vcs-Browser: https://github.com/lenik/vibe-themes
 Rules-Requires-Root: no
+
+Package: vibe-themes
+Architecture: all
+Depends: ${misc:Depends}
+Recommends: vibe-themes-gtk
+Suggests: vibe-themes-vim, vibe-themes-emacs, vibe-themes-eclipse,
+ vibe-themes-intellij, vibe-themes-kate, vibe-themes-helix,
+ vibe-themes-bat, vibe-themes-latex, vibe-themes-office,
+ vibe-themes-opendocument
+Description: Vibe Themes documentation and helpers
+ Man page, bash completion, and shared docs for Vibe Themes.
+ Application theme payloads ship in the vibe-themes-* packages.
 
 Package: vibe-themes-gtk
 Architecture: all
@@ -55,10 +67,11 @@ Depends: ${misc:Depends}
 Suggests: kate | kwrite
 Description: Vibe Themes for Kate / KWrite
  Editor color themes under
- /usr/share/org.kde.syntax-highlighting/themes/ and window color
- schemes under /usr/share/color-schemes/. Names are
- Group/Name (Light|Dark). In Kate: View → Window Color Scheme, and
- Settings → Configure Kate → Fonts & Colors → Color Theme.
+ /usr/share/org.kde.syntax-highlighting/themes/ (metadata.group) and
+ window color schemes under /usr/share/color-schemes/ (Group=).
+ Leaf Name is bare for light, with (Dark) for dark. In Kate: View →
+ Window Color Scheme, and Settings → Configure Kate → Fonts & Colors →
+ Color Theme.
 
 Package: vibe-themes-helix
 Architecture: all

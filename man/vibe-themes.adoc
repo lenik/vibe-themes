@@ -1,0 +1,64 @@
+= vibe-themes(1)
+Lenik <vibe-themes@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: User Commands
+:mansource: vibe-themes
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+vibe-themes - color themes for editors, desktops, and documents
+
+== Synopsis
+
+*vibe-themes* is distributed as Debian/RPM packages and editor extensions.
+There is no interactive CLI; this page documents the package layout and how
+to enable themes after install.
+
+== Description
+
+*vibe-themes* ships Persona / Vibe / Country color themes for GTK, Vim,
+Emacs, Eclipse, IntelliJ, Kate/KWrite, Helix, bat, LaTeX, Office, and
+OpenDocument, plus marketplace packages for VS Code and npm web components.
+
+Debian binary packages are named *vibe-themes-<target>* (for example
+*vibe-themes-gtk*, *vibe-themes-kate*). Install the package that matches the
+application you use.
+
+== Kate / KWrite
+
+Window color schemes install under */usr/share/color-schemes/* with
+*[General] Group=* for menu grouping.
+Editor color themes install under
+*/usr/share/org.kde.syntax-highlighting/themes/* with *metadata.group*.
+
+In Kate: *View → Window Color Scheme*, and
+*Settings → Configure Kate → Fonts & Colors → Color Theme*.
+
+== GTK
+
+Themes install under */usr/share/themes/*. Enable via your desktop’s
+appearance settings or *gsettings*.
+
+== Files
+
+*/usr/share/doc/vibe-themes/*::
+  Project license and README copies from the Meson install.
+
+*/usr/share/bash-completion/completions/vibe-themes*::
+  Bash completion helper for package-related shell tooling.
+
+== See also
+
+*kate*(1), *gsettings*(1), *bat*(1), *helix*(1)
+
+== Author
+
+Written by {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright (C) {project-year} {project-author}.
+License AGPL-3.0-or-later: GNU Affero General Public License version 3 or later.

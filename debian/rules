@@ -3,10 +3,14 @@
 export DH_VERBOSE = 1
 
 %:
-	dh $@
+	dh $@ --buildsystem=meson --builddirectory=debian/build
 
-# Themes under app/{gtk,vim,emacs,eclipse,intellij} are generated.
+# Autotools leftovers must not run after Meson conversion.
+override_dh_autoreconf:
+
+# Themes under app/{gtk,vim,emacs,...} are generated.
 # Prefer a pre-generated tree; otherwise build with Node when available.
+# Then run the Meson build (man page, completion, docs).
 override_dh_auto_build:
 	@if [ -f app/gtk/innocent/index.theme ] && [ -f app/vim/colors/innocent.vim ] \
 		&& [ -d app/emacs/themes ] && [ -f app/eclipse/plugin.xml ] \
@@ -26,8 +30,10 @@ override_dh_auto_build:
 		echo "error: app/ themes missing and no pnpm/node to generate them" >&2; \
 		exit 1; \
 	fi
+	dh_auto_build
 
 override_dh_auto_install:
+	dh_auto_install
 	install -d debian/vibe-themes-gtk/usr/share/themes
 	# Theme folders only — skip README.md sitting at app/gtk/
 	for d in app/gtk/*/; do \

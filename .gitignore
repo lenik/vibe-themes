@@ -5,6 +5,9 @@ node_modules/
 themes/
 dist/
 home/dist/
+__pycache__/
+build/
+.cache/
 
 # Generated web runtime (pnpm run generate:web)
 web/themes.css
@@ -60,4 +63,8 @@ debian/debhelper-build-stamp
 debian/files
 debian/*.substvars
 debian/*.debhelper.log
+debian/tmp/
+debian/vibe-themes/
 debian/vibe-themes-*/
+.vercel
+.env*

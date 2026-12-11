@@ -1,0 +1,86 @@
+---
+description: Core X.Y.0 vs satellite X.Y.Z; debian/changelog; release bumps
+alwaysApply: true
+---
+
+# Version
+
+`VERSION` is written by the pre-commit hook from `debian/changelog` — never edit
+it by hand. Prefer `dch` for changelog edits.
+
+## Monorepo version scheme
+
+Two tracks share the same **major.minor**; only the patch digit differs.
+
+| Track | Examples | Form | Who bumps patch |
+|-------|----------|------|-----------------|
+| **Core** | root `package.json`, `debian/changelog`, npm `vibe-themes` | `major.minor.0` | never — patch is always `0` |
+| **Satellites** | `packages/vibe-themes-react`, `packages/vibe-themes-vue`, `app/vscode`, other `app/*/package.json` | `major.minor.patch` | each artifact, independently |
+
+Rules:
+
+1. **Core** only moves by **major** or **minor** (always lands on `X.Y.0`). Never
+   ship core as `X.Y.Z` with `Z ≠ 0`.
+2. **Satellites** keep their own patch for local fixes / republishes while
+   `major.minor` matches core.
+3. **Whenever core upgrades** (`X.Y.0` → `X'.Y'.0`), **every satellite must
+   follow** in the same change: set each to at least `X'.Y'.0` (reset that
+   package’s patch to `0` unless it already needs a higher patch on the new
+   line). Do not leave a satellite on an older `major.minor`.
+4. Satellite-only changes (no core bump): bump **that** package’s patch only;
+   leave core and other satellites alone.
+5. Enforce / apply with `node scripts/sync-versions.mjs` (check) or
+   `node scripts/sync-versions.mjs --write` (align satellites to core
+   `major.minor`, and assert core patch is `0`).
+
+Private trees that are not published artifacts (e.g. `home/`) are exempt.
+
+Root `package.json` version must match the open `debian/changelog` version
+(both `X.Y.0`).
+
+## Debian / git tags
+
+- **Most work**: keep `debian/changelog` in sync (add bullets as you go).
+- **Solidified** (matching `vX.Y.Z` tag exists): never edit that stanza. Bump /
+  open the next version when you need changelog room.
+- **Open (untagged)**: add bullets under the current stanza.
+- After a solidified tag, the next real change opens the next semver in the same
+  feature commit(s). No standalone “open version” commit; no tag until Release.
+- Core bumps open `X.(Y+1).0` or `(X+1).0.0` — never `X.Y.(Z+1)`.
+- **Release**: only when the user asks — follow **Release** below.
+
+## Commits
+
+- Always commit **verbosely** (`git commit -v` / a detailed message).
+- Unrelated changes do not share a commit; related ones may. Count follows
+  the diff, not a fixed “always one” or “always many”.
+- Not after every keystroke — at natural checkpoints (e.g. after a related
+  test suite passes). Prefer committing proactively when the moment fits.
+- Do **not** put version numbers in ordinary commit subjects (e.g. avoid
+  `Open 0.0.3:` / `Open vX.Y.Z:`). Opening a changelog stanza is enough; only
+  **Release** commits need to call out the version being shipped.
+
+## Release
+
+Only when the user asks to release/publish. **Do not bump the version** during
+release (ship the current open changelog version as-is).
+
+1. **Pre-release**: commit remaining work **verbosely** (never `[release]` —
+   that prefix is only for step 2). Run `node scripts/sync-versions.mjs` and
+   fix any drift before tagging.
+2. **Release process** — zero or one `[release]` commit (failures **amend** it;
+   never add a second):
+   - Satisfy `zfr lint -w` (fix until it passes).
+   - If the tree is dirty with release-process fixes: commit or amend
+     `[release] …` (verbose body). If already clean, skip.
+   - Run `zfr publish -f`.
+   - If publish **fails**: fix, amend the `[release]` commit (create it first if
+     none yet), then restart this process from lint.
+   - If publish **succeeds**: stop.
+
+## Large changes
+
+- If the tree is dirty, commit that work first (under the open version, or bump
+  if the current stanza is solidified — never edit a solidified stanza).
+- Then bump **minor** for the large change itself (core → `X.(Y+1).0`), and
+  sync all satellites with `node scripts/sync-versions.mjs --write`.

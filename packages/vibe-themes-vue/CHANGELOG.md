@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] — 2026-12-11
+
+### Changed
+
+- Track core vibe-themes **1.1.0** (`major.minor` follows core; patch owned here).
+
 ## [1.0.19] — 2026-12-11
 
 ### Added
@@ -9,4 +15,3 @@
 ### Changed
 
 - Bumped past staged `1.0.18` on the npm registry (that version could not be republished).
-

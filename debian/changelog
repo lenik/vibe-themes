@@ -1,3 +1,14 @@
+vibe-themes (1.1.0) unstable; urgency=medium
+
+  * Version scheme: core major.minor.0; satellites major.minor.patch
+    (patch owned per package); core bumps sync all satellites. Zephyr
+    packaging alignment (Meson, man, CI workflows); mod/ KF forks; Kate
+    Group=/metadata.group.
+  * Kate: leaf Name omits (Light); keep (Dark) only. Color-scheme
+    grouping needs vibe ConfigWidgets (avoid /usr/local shadow).
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Fri, 11 Dec 2026 18:06:27 +0800
+
 vibe-themes (1.0.16) unstable; urgency=medium
 
   * Add Kate, Helix, bat; LaTeX (TeX Live); Office Word/PowerPoint; ODF Writer/Impress.

@@ -3,7 +3,7 @@
   "displayName": "Vibe Themes",
   "description": "VS Code color themes in four groups: Persona, Vibe, Festival, and Country.",
   "icon": "assets/image-512.png",
-  "version": "1.0.19",
+  "version": "1.1.0",
   "publisher": "Lenik",
   "license": "GPL",
   "repository": {

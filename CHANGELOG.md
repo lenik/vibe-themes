@@ -4,6 +4,34 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-11
+
+Core **1.1.0** (`major.minor.0`). Satellites on the same line:
+`vibe-themes-react` / `vibe-themes-vue` / `vibe-themes-vscode` / `minor-themes`
+**1.1.0**.
+
+### Added
+
+- Version policy: core `major.minor.0`; satellites `major.minor.patch` (patch
+  owned per package); core upgrades sync all satellites via
+  `scripts/sync-versions.mjs` (`pnpm versions:check` / `versions:sync`).
+- Zephyr packaging alignment: Meson build (man page, bash completion, docs),
+  `VERSION`, `packaging/`, `completions/`, GitHub `release-packages` workflow
+  and `scripts/ci/*`.
+- `mod/` symlinks to `build/mod/{kcolorscheme,kconfigwidgets,ktexteditor}` for
+  local Kate grouping forks (not part of the published tree).
+- Debian metapackage `vibe-themes` for man/completion/docs.
+- Home site production deploy on [vibe-themes.vercel.app](https://vibe-themes.vercel.app)
+  (`.vercelignore` keeps uploads small).
+
+### Changed
+
+- Kate window schemes / editor themes use separate `Group=` / `metadata.group`
+  plus leaf `Name` (light bare, dark `Name (Dark)`, e.g. `Tomboy` /
+  `Tomboy (Dark)`) instead of embedding `Group/` in the display name.
+- `debian/rules` uses `dh --buildsystem=meson` while still installing generated
+  `app/*` theme trees into the per-target binary packages.
+
 ## [1.0.17] — 2026-12-11
 
 ### Added

@@ -1,6 +1,6 @@
 {
   "name": "vibe-themes",
-  "version": "1.0.17",
+  "version": "1.1.0",
   "description": "Shared color themes in four groups: Persona, Vibe, Festival, and Country.",
   "type": "module",
   "main": "./src/index.mjs",
@@ -58,7 +58,9 @@
     "trusted-publish:configure": "node scripts/configure-trusted-publish.mjs",
     "package:debs": "node scripts/package-debs.mjs",
     "package:vscode:publish": "pnpm --filter vibe-themes-vscode run publish",
-    "trusted-publish:vscode": "node scripts/configure-vscode-trusted-publish.mjs"
+    "trusted-publish:vscode": "node scripts/configure-vscode-trusted-publish.mjs",
+    "versions:check": "node scripts/sync-versions.mjs",
+    "versions:sync": "node scripts/sync-versions.mjs --write"
   },
   "devDependencies": {
     "lucide-static": "0.511.0"

@@ -795,13 +795,21 @@ function kateGroupTitle(group) {
 }
 
 /**
- * Display name shared by Window Color Scheme and Editor Color Theme.
- * Example: `Persona/Tomboy (Light)`
+ * Leaf display name for Window Color Scheme / Editor Color Theme.
+ * Group is a separate metadata field (not embedded in Name) for i18n.
+ * Light is bare (`Tomboy`); dark is marked (`Tomboy (Dark)`).
  * @param {import('./theme-catalog.mjs').themeCatalog[0]} entry
  */
 function kateDisplayName(entry) {
-  const scheme = entry.type === "dark" ? "Dark" : "Light";
-  return `${kateGroupTitle(entry.group)}/${entry.label} (${scheme})`;
+  return entry.type === "dark" ? `${entry.label} (Dark)` : entry.label;
+}
+
+/**
+ * Catalog group label for menus (e.g. Persona). Stored as Group= / metadata.group.
+ * @param {import('./theme-catalog.mjs').themeCatalog[0]} entry
+ */
+function kateGroupName(entry) {
+  return kateGroupTitle(entry.group);
 }
 
 /**
@@ -825,6 +833,7 @@ function kateStyle(hex, opts = {}) {
 function kateColorsIni(entry, { ui }) {
   const rgb = hexToEclipseRgb;
   const name = kateDisplayName(entry);
+  const group = kateGroupName(entry);
   const accent = rgb(ui.actionFg);
   const inactive = rgb(ui.ratingLabel || ui.chartHighlight || ui.mutedFg);
   const link = rgb(ui.quoteGlow || ui.actionFg);
@@ -849,7 +858,7 @@ ForegroundNormal=${rgb(fgN)}
 ForegroundPositive=${positive}
 ForegroundVisited=${visited}`;
 
-  return `# Vibe Themes — ${name} (generated; do not edit by hand)
+  return `# Vibe Themes — ${group}/${name} (generated; do not edit by hand)
 
 [ColorEffects:Disabled]
 Color=${rgb(ui.panelBg)}
@@ -909,6 +918,7 @@ ${colorSet(ui.windowBg, ui.panelBg, ui.windowFg)}
 [General]
 ColorScheme=${entry.id}
 Name=${name}
+Group=${group}
 shadeSortColumn=true
 
 [KDE]
@@ -932,10 +942,12 @@ function kateThemeJson(entry, { ui, tokens }) {
   const bg = ui.surfaceBg;
   const fg = ui.windowFg;
   const name = kateDisplayName(entry);
+  const group = kateGroupName(entry);
   return JSON.stringify(
     {
       metadata: {
         name,
+        group,
         revision: 1,
         license: "GPL",
         copyright: "Vibe Themes",
@@ -1024,8 +1036,10 @@ function writeKate(catalog) {
     join(base, "README.md"),
     `# Vibe Themes — Kate / KWrite
 
-Two installables per theme, both named \`Group/Name (Light|Dark)\`
-(e.g. \`Persona/Tomboy (Light)\`):
+Two installables per theme. Display \`Name\` is the leaf label; dark
+variants append \` (Dark)\` (e.g. \`Tomboy\` / \`Tomboy (Dark)\`). Catalog
+group is separate metadata (\`Group=Persona\` / \`metadata.group\`) so
+menus can submenu without embedding paths in translatable names.
 
 | Kind | Files | Kate setting |
 |------|-------|----------------|

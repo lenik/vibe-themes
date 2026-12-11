@@ -1,0 +1,4 @@
+# Keep README; ignore anything else dropped here (checkouts belong in build/mod/).
+*
+!.gitignore
+!README.md

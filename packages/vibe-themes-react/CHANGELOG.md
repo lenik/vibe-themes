@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [1.2.0] — 2026-12-28
+
+### Changed
+
+- Track core vibe-themes **1.2.0**. The theme switcher defaults to icon view when core 1.2.0 is used and no view preference is saved.
+
 ## [1.1.0] — 2026-12-11
 
 ### Changed

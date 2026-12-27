@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-28
+
+### Changed
+
+- Theme switcher now opens in icon view by default. Previously saved view preferences are preserved.
+- Core and all satellite packages move to **1.2.0**.
+
 ## [1.1.0] — 2026-12-11
 
 Core **1.1.0** (`major.minor.0`). Satellites on the same line:

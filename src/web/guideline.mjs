@@ -72,7 +72,7 @@ export const WEB_GUIDELINE = {
       variant: ["fab", "inline"],
     },
     interaction:
-      "one-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle; Tab toggles view; hover previews stick across list gaps; Esc closes",
+      "one-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle (default icon); Tab toggles view; hover previews stick across list gaps; Esc closes",
     groupOrder: ["persona", "vibe", "festival", "country"],
     withinGroupOrder: ["light", "dark"],
     persistence: "localStorage",
@@ -106,7 +106,7 @@ ${g.summary}
 
 - Appear as an **icon-only palette control** in a screen corner (default: ${g.switcher.defaultCorner}); the FAB icon stays fixed.
 - Click to open a list grouped **${g.switcher.groupOrder.map((x) => x[0].toUpperCase() + x.slice(1)).join(" → ")}**.
-- Toolbar: **search** · **light/dark** (exclusive, default light) · **list/icon** (global).
+- Toolbar: **search** · **light/dark** (exclusive, default light) · **list/icon** (global, default icon).
 - **Tab** (while the panel is focused) toggles list ↔ icon for all groups.
 - **Hover** a theme entry to preview (sticky across list gaps); **click** to keep. Persist selection (e.g. \`${g.switcher.persistence}\`).
 

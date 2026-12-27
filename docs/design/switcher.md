@@ -34,7 +34,7 @@ Framework wrappers: `vibe-themes-react`, `vibe-themes-vue` (`<ThemeSwitcher />`,
 
 1. **Search** — filter by label / id / family  
 2. **Light / dark toggle** — always selects exactly one scheme (default **light**); click flips  
-3. **List / icon toggle** — global view mode for all groups  
+3. **List / icon toggle** — global view mode for all groups (default **icon**); remembers the user's chosen view in localStorage  
 
 **Tab** (while the panel is focused) flips list ↔ icon. **Esc** closes.
 

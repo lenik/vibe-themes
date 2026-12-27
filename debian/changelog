@@ -1,3 +1,10 @@
+vibe-themes (1.2.0) unstable; urgency=medium
+
+  * Theme switcher: default to icon view while preserving saved view
+    preferences.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Mon, 28 Dec 2026 02:32:36 +0800
+
 vibe-themes (1.1.0) unstable; urgency=medium
 
   * Version scheme: core major.minor.0; satellites major.minor.patch

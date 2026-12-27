@@ -101,7 +101,7 @@ export function createThemeSwitcher(options = {}) {
   let flat = groups.flatMap((g) => g.themes);
 
   /** @type {"icon"|"list"} */
-  let viewMode = "list";
+  let viewMode = "icon";
   try {
     const raw = localStorage.getItem(viewModeKey);
     if (raw === "icon" || raw === "list") viewMode = raw;

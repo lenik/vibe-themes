@@ -100,7 +100,7 @@ Rules encoded there:
 1. Drive UI with `--vibe-*` / `--vibe-token-*`
 2. Icon-only corner control → dropdown grouped **Persona → Vibe → Festival → Country** (`outline` / `icon` / `size` options)
 3. Within each group: **lights first, then darks**
-4. One-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle; FAB is palette or active theme; **Tab** toggles view
+4. One-row toolbar: search + light/dark toggle (exclusive, default light) + list/icon toggle (default icon); FAB is palette or active theme; **Tab** toggles view
 5. Framework packages: `vibe-themes-react`, `vibe-themes-vue` (`ThemeSwitcher`, `ThemeList`)
 
 ## Theme icons

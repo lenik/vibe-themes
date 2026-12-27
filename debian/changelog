@@ -4,6 +4,7 @@ vibe-themes (1.3.0) unstable; urgency=medium
     building so clean checkouts can produce the binary packages.
   * i386 packaging CI: disable the default Docker seccomp profile so
     qemu-i386 apt can open sockets.
+  * Release packaging: skip the UCRT job when that matrix is empty.
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Mon, 28 Dec 2026 03:54:15 +0800
 

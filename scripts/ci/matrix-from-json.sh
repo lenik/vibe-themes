@@ -10,5 +10,5 @@ import json, sys
 path, kind = sys.argv[1], sys.argv[2]
 data = json.load(open(path, encoding="utf-8"))
 cells = data.get(kind) or []
-print(json.dumps({"include": cells}))
+print(json.dumps({"include": cells}, separators=(",", ":")))
 PY

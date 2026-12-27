@@ -9,6 +9,7 @@ All notable changes to this project are documented in this file.
 ### Fixed
 
 - Debian packaging CI now generates the gitignored theme and app trees before building, so release jobs can produce the editor, office, and template packages from a clean checkout.
+- i386 Debian packaging CI runs the build container without the default seccomp profile, so qemu-i386 can open sockets for apt.
 - Core and all satellite packages move to **1.3.0**.
 
 ## [1.2.0] — 2026-12-28

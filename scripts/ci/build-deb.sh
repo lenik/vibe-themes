@@ -132,7 +132,11 @@ HTTPS_PROXY_D=$(_proxy_for_docker "${https_proxy:-${HTTPS_PROXY:-}}")
 
 # qemu-user i386 containers often cannot use Docker embedded DNS (127.0.0.11).
 DNS_ARGS=()
+SECCOMP_ARGS=()
 if [ "$ARCH" = "i386" ] || [ "$PLATFORM" = "linux/386" ]; then
+  # Docker's default seccomp profile makes qemu-i386 socket() fail with
+  # ENOSYS ("Function not implemented"), so apt never reaches the mirrors.
+  SECCOMP_ARGS+=(--security-opt seccomp=unconfined)
   DNS_ARGS+=(--dns 8.8.8.8 --dns 1.1.1.1)
   # Resolve on the host: emulated i386 containers may be unable to query any
   # DNS server, including public resolvers. /etc/hosts bypasses that failure.
@@ -179,6 +183,7 @@ fi
 
 docker run --rm --platform "$PLATFORM" \
   "${DNS_ARGS[@]}" \
+  "${SECCOMP_ARGS[@]}" \
   -v "$STAGE:/work" \
   -w "/work/zfr" \
   --add-host=host.docker.internal:host-gateway \

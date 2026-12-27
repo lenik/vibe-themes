@@ -15,6 +15,47 @@ if [ -f "$ROOT/debian/control" ]; then
   src=$(sed -n 's/^Source:[[:space:]]*//p' "$ROOT/debian/control" | head -n1 | tr -d '[:space:]')
   [ -n "$src" ] && NAME=$src
 fi
+
+# themes/ and app/{gtk,vim,...} are gitignored. A release checkout therefore
+# has none of the trees debian/rules copies into the binary packages, and the
+# distro containers have no Node to generate them. Generate on the host first.
+_app_trees_ready() {
+  [ -f "$ROOT/app/gtk/innocent/index.theme" ] \
+    && [ -f "$ROOT/app/vim/colors/innocent.vim" ] \
+    && [ -d "$ROOT/app/emacs/themes" ] \
+    && [ -f "$ROOT/app/eclipse/plugin.xml" ] \
+    && [ -f "$ROOT/app/intellij/META-INF/plugin.xml" ] \
+    && [ -d "$ROOT/app/kate/themes" ] \
+    && [ -d "$ROOT/app/kate/color-schemes" ] \
+    && [ -d "$ROOT/app/helix/themes" ] \
+    && [ -d "$ROOT/app/bat/themes" ] \
+    && [ -f "$ROOT/app/latex/tex/latex/vibe-themes/vibe-themes.sty" ] \
+    && [ -d "$ROOT/app/office/word" ] \
+    && [ -d "$ROOT/app/opendocument/writer" ]
+}
+_ensure_generated_app_trees() {
+  if _app_trees_ready; then
+    return 0
+  fi
+  if ! command -v node >/dev/null 2>&1; then
+    echo "build-deb: app/ theme trees missing and node is not available to generate them" >&2
+    exit 1
+  fi
+  if ! command -v zip >/dev/null 2>&1; then
+    echo "build-deb: zip is required to generate office/opendocument templates" >&2
+    exit 1
+  fi
+  echo "build-deb: generating themes and app trees"
+  node "$ROOT/scripts/generate-themes.mjs"
+  node "$ROOT/scripts/generate-apps.mjs"
+  node "$ROOT/scripts/generate-templates.mjs"
+  if ! _app_trees_ready; then
+    echo "build-deb: generation finished but app/ theme trees are still incomplete" >&2
+    exit 1
+  fi
+}
+_ensure_generated_app_trees
+
 STAGE=$(mktemp -d)
 _cleanup_stage() {
   # Build runs as root inside Docker; clear root-owned files via a container.

@@ -340,8 +340,8 @@ jobs:
 
   ucrt:
     needs: matrix
-    # Skip when matrix.json has no UCRT cells. Accept both compact and spaced JSON.
-    if: needs.matrix.outputs.ucrt != '{"include":[]}' && needs.matrix.outputs.ucrt != '{"include": []}'
+    # Skip when matrix.json has no UCRT cells.
+    if: needs.matrix.outputs.ucrt != '{"include":[]}'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
